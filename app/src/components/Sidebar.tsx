@@ -135,7 +135,7 @@ export function Sidebar({ meetings, selectedId, canCreate, starting, importingId
         <span className="flex-1 text-left">{t("newMeeting")}</span>
         <kbd className="font-sans text-[11px] font-medium opacity-60">{shortcut("⌘N")}</kbd>
       </button>
-      <div className="-mt-1.5 mb-2 px-2">
+      <div className="-mt-1.5 mb-2 px-3">
         <StartOptionsCompact value={startChoice} onChange={onStartChoice} />
       </div>
       <div className="px-3">
