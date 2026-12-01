@@ -41,6 +41,7 @@ let state: ModelsState = {
         llm: fakeStatus("llm", 5_154_941_280),
         whisper: { ...fakeStatus("whisper", 574_041_195), installed: true, downloaded: 574_041_195 },
         "whisper-ca": fakeStatus("whisper-ca", 1_081_140_203),
+        basque: fakeStatus("basque", 498_826_201),
       }
     : {},
   downloading: {},

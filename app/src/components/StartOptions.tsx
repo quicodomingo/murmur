@@ -47,6 +47,16 @@ const field =
 /** Meeting languages still in beta: the menu says so (Basque, docs/ROADMAP.md › Euskera). */
 const BETA = new Set<Language>(["eu-es"]);
 
+/** "Beta", beside a meeting language that's still being tried out. */
+function BetaBadge({ className }: { className?: string }) {
+  const { t } = useTranslation("start");
+  return (
+    <span className={cn("shrink-0 rounded-[4px] px-1.5 py-px text-[10px] font-semibold text-muted-foreground shadow-[inset_0_0_0_1px_var(--mm-separator)]", className)}>
+      {t("beta")}
+    </span>
+  );
+}
+
 const languageKey = (l: Language) => (MEETING_LANGUAGES.find((m) => m.value === l) ?? MEETING_LANGUAGES[2]).key;
 
 /**
@@ -85,7 +95,7 @@ function LanguageItems({ value, onChange }: { value: Language; onChange: (l: Lan
         {ready.map((l) => (
           <DropdownMenuRadioItem key={l.value} value={l.value} className="text-[13px]">
             {ts(`transcription.languages.${l.key}`)}
-            {BETA.has(l.value) && <span className="ml-auto pl-3 text-[11px] text-muted-foreground">{t("beta")}</span>}
+            {BETA.has(l.value) && <BetaBadge className="ml-auto" />}
           </DropdownMenuRadioItem>
         ))}
       </DropdownMenuRadioGroup>
@@ -107,10 +117,12 @@ function LanguageItems({ value, onChange }: { value: Language; onChange: (l: Lan
           >
             <span className="flex w-4 shrink-0 justify-center pt-0.5">{chosen && <Check className="size-3.5" aria-hidden />}</span>
             <span className="flex min-w-0 flex-1 flex-col">
-              {ts(`transcription.languages.${l.key}`)}
+              <span className="flex items-center gap-1.5">
+                {ts(`transcription.languages.${l.key}`)}
+                {BETA.has(l.value) && <BetaBadge />}
+              </span>
               <span className="text-[11px] text-muted-foreground">
                 {busy ? t("languageDownloading", { done: bytes(busy.done), total: bytes(busy.total || status.bytes) }) : t("languageMissing", { size: bytes(status.bytes) })}
-                {BETA.has(l.value) && ` · ${t("beta")}`}
               </span>
               {busy && (
                 <span className="mt-1 h-[3px] overflow-hidden rounded-full bg-mm-meter-off" aria-hidden>
