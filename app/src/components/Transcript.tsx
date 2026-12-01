@@ -4,13 +4,13 @@ import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
 import { ScreenThumbs } from "@/components/Screens";
-import { Flag, isYou, SpeakerFlag, toneOrder } from "@/components/SpeakerFlag";
+import { isYou, SpeakerFlag, toneOrder } from "@/components/SpeakerFlag";
 import { clock, speakerIds, speakerName } from "@/lib/format";
 import { meetingWhen, pauseLabel, pauses } from "@/lib/parts";
 import { notesDoc, notesFromDoc } from "@/lib/notes";
 import { hasAudio, playAt, usePlayer } from "@/lib/player";
 import type { Jump, State } from "@/lib/store";
-import { SYSTEM_SPEAKER_BASE, type Channel, type Meeting, type PostStage, type Screen, type Translation, type Utterance } from "@/lib/types";
+import { type Channel, type Meeting, type PostStage, type Screen, type Translation, type Utterance } from "@/lib/types";
 import { Segmented } from "@/components/SettingsDialog";
 import { cn } from "@/lib/utils";
 import { copyText } from "@/lib/clipboard";
@@ -247,10 +247,11 @@ export function Transcript(props: Props) {
             ))}
 
             {live.map(([channel, text]) => {
-              const speaker = channel === "mic" ? 0 : SYSTEM_SPEAKER_BASE;
+              // Who says it is only known once the sentence ends: until then, "…" in grey (as a
+              // fragment), not "Tu" or anyone's colour.
               return (
                 <div key={channel} className="mt-3 px-3">
-                  <Flag speaker={speaker} you={channel === "mic" && isYou(meeting, 0)} order={order} name={channel === "mic" ? speakerName(meeting, 0) : "…"} className="opacity-60" />
+                  <span className="inline-flex h-5 items-center rounded-[5px] bg-mm-fill-subtle px-1.5 text-[12px] font-semibold text-mm-text-secondary">…</span>
                   <p className="mt-1 text-[16px] leading-[1.65] text-muted-foreground" aria-live="off">
                     {text}
                     <span className="mm-caret ml-0.5 inline-block h-[18px] w-[2px] translate-y-[3px] bg-mm-caret" />
