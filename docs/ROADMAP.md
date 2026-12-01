@@ -151,6 +151,8 @@ Entre reunions (bloc 5):
 - [x] Models i llengües ([`docs/mockups/models.html`](mockups/models.html)): la pestanya Models (quant ocupen, «En ús» / «No el fas servir», Allibera), l'avís en canviar de llengua, el total a l'onboarding, el selector de llengua més visible, «Descarrega» al mateix menú i gravar sense text en directe mentre es baixa.
   - Descartat: que el text en directe comenci a mitja reunió quan arriba el model. Canviar de model enmig d'una gravació és massa arriscat; la reunió es transcriu sencera en acabar.
   - [ ] Provar-ho a l'app: Models, l'avís en canviar de llengua, el menú amb «Descarrega» i una gravació sense text en directe amb l'anglès encara baixant.
+- [x] La teva veu desada ja no es barreja amb la d'una altra persona que parla primer, i es reconeix amb una mica de marge (`KNOWN_SLACK` 0,10, `KNOWN_MARGIN` 0,15).
+- [ ] Mesurar el reconeixement de la teva veu amb més reunions (`examples/voice_probe.rs`), i que la verificació de parlants del final també revisi el micròfon quan hi ha més gent a la sala en una trucada.
 - [ ] Confirmar el Whisper frase a frase amb una reunió real barrejada (no només amb el programa de ràdio), i mirar quant tarda en un PC sense GPU.
 - [ ] Mesurar els models «Recomanats» d'OpenRouter (`RECOMMENDED`, `lib/cloud.ts`) amb el banc de proves abans de deixar-los com a recomanació: ara són un model conegut per empresa.
 - [ ] Vocabulari personalitzat (marques i noms propis: WordPress, WooCommerce, noms de l'equip…).
