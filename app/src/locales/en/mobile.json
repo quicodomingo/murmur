@@ -23,7 +23,11 @@
     "ca": "Catalan",
     "es": "Spanish",
     "caEs": "Catalan + Spanish",
-    "en": "English"
+    "en": "English",
+    "euEs": "Basque + Spanish",
+    "beta": "Beta",
+    "notReady": "The Basque model isn't on the phone yet. Once it has downloaded, you can record in Basque.",
+    "failed": "The Basque model couldn't be downloaded. Try again with a connection."
   },
   "rec": {
     "defaultTitle": "{{time}} meeting",
@@ -101,7 +105,17 @@
     "modeDark": "Dark",
     "analytics": "Send Anonymous Usage Statistics",
     "analyticsHint": "Which features are used, how long meetings last and which version and system you have, with no identifier. Never titles, text, names, notes or audio. They help us decide what to improve.",
-    "privacySection": "Privacy"
+    "privacySection": "Privacy",
+    "basqueModel": "Basque model",
+    "basqueReady": "On the phone · {{size}}",
+    "basqueDownloading": "Downloading… {{percent}} %",
+    "basqueMissing": "Not downloaded · {{size}}",
+    "basqueDownload": "Download",
+    "basqueStop": "Stop",
+    "basqueDelete": "Delete",
+    "basqueHint": "In beta. The model downloads to the phone when you choose «Basque + Spanish». The text comes without punctuation, and the computer writes the summary but doesn't run Whisper on it. Model by HiTZ, at the UPV/EHU.",
+    "help": "Help",
+    "feedback": "Send Feedback"
   },
   "mic": {
     "denied": "Murmur needs the microphone to record. Turn it on in Settings › Murmur."
@@ -115,7 +129,8 @@
     "languageTitle": "Meeting language",
     "roomTitle": "At the microphone",
     "onlyMe": "Just me",
-    "moreInRoom": "More people in the room"
+    "moreInRoom": "More people in the room",
+    "downloading": "downloading {{percent}} %"
   },
   "speakers": {
     "rename": "Rename…",
@@ -290,5 +305,41 @@
     "channelName": "Recording in progress",
     "channelText": "The pinned notification while Murmur records a meeting, with Mark, Pause and Stop.",
     "loading": "Getting Murmur ready…"
+  },
+  "feedback": {
+    "title": "Send Feedback",
+    "intro": "Quico, who makes Murmur, reads it. Every message helps decide what comes next.",
+    "kinds": {
+      "bug": "Something's wrong",
+      "idea": "An idea",
+      "other": "Something else"
+    },
+    "question": {
+      "bug": "What happened?",
+      "idea": "What would you like?",
+      "other": "What would you like to tell us?"
+    },
+    "placeholder": {
+      "bug": "What you were doing, what you expected and what happened. If it always happens, how to make it happen again.",
+      "idea": "What you'd like Murmur to do, and what it would help you with.",
+      "other": "Anything you like."
+    },
+    "email": "Your email (optional)",
+    "emailPlaceholder": "name@example.com",
+    "emailHint": "Only to answer you. If you leave it empty, the message arrives without knowing who sent it.",
+    "goesWith": "Sent with it: {{details}}",
+    "never": "Never anything from your meetings: no titles, text, names or audio.",
+    "tooShort": "A little more, please",
+    "send": "Send",
+    "sending": "Sending…",
+    "cancel": "Cancel",
+    "close": "Close",
+    "sentTitle": "Thanks, it's arrived",
+    "sentText": "I read everything, even if I can't always answer.",
+    "sentWithEmail": "I read everything. If needed, I'll answer at the email you left.",
+    "queuedTitle": "It'll be sent when there's a connection",
+    "queuedText": "The phone has no connection right now. The message stays here and is sent by itself the next time you open Murmur with a connection.",
+    "tooMany": "You've sent a few in a row. Wait a while and try again.",
+    "failed": "It couldn't be sent. Try again in a while."
   }
 }

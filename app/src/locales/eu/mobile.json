@@ -23,7 +23,11 @@
     "ca": "Katalana",
     "es": "Gaztelania",
     "caEs": "Katalana + gaztelania",
-    "en": "Ingelesa"
+    "en": "Ingelesa",
+    "euEs": "Euskara + gaztelania",
+    "beta": "Beta",
+    "notReady": "Euskararen eredua ez dago oraindik telefonoan. Deskargatzen amaitzen denean, euskaraz grabatu ahal izango duzu.",
+    "failed": "Ezin izan da euskararen eredua deskargatu. Saiatu berriro konexioarekin."
   },
   "rec": {
     "defaultTitle": "{{time}}etako bilera",
@@ -101,7 +105,17 @@
     "modeDark": "Iluna",
     "analytics": "Bidali erabilera-estatistika anonimoak",
     "analyticsHint": "Zer funtzio erabiltzen diren, bilerek zenbat irauten duten eta zer bertsio eta sistema duzun, identifikatzailerik gabe. Inoiz ez izenbururik, testurik, izenik, oharrik edo audiorik. Zer hobetu erabakitzen laguntzen digute.",
-    "privacySection": "Pribatutasuna"
+    "privacySection": "Pribatutasuna",
+    "basqueModel": "Euskararen eredua",
+    "basqueReady": "Telefonoan · {{size}}",
+    "basqueDownloading": "Deskargatzen… {{percent}} %",
+    "basqueMissing": "Deskargatu gabe · {{size}}",
+    "basqueDownload": "Deskargatu",
+    "basqueStop": "Gelditu",
+    "basqueDelete": "Ezabatu",
+    "basqueHint": "Probetan. Eredua telefonora deskargatzen da «Euskara + gaztelania» aukeratzen duzunean. Testua puntuaziorik gabe ateratzen da, eta ordenagailuak laburpena egiten du, baina ez du Whisperretik pasatzen. HiTZen eredua, UPV/EHUkoa.",
+    "help": "Laguntza",
+    "feedback": "Bidali iruzkin bat"
   },
   "mic": {
     "denied": "Murmurrek mikrofonoa behar du grabatzeko. Aktibatu Ezarpenak › Murmur atalean."
@@ -115,7 +129,8 @@
     "languageTitle": "Bileraren hizkuntza",
     "roomTitle": "Mikrofonoan",
     "onlyMe": "Ni bakarrik",
-    "moreInRoom": "Jende gehiago gelan"
+    "moreInRoom": "Jende gehiago gelan",
+    "downloading": "deskargatzen: {{percent}} %"
   },
   "speakers": {
     "rename": "Aldatu izena…",
@@ -290,5 +305,41 @@
     "channelName": "Grabazioa abian",
     "channelText": "Murmur bilera bat grabatzen ari den bitartean finko dagoen jakinarazpena, Markatu, Pausatu eta Gelditu aukerekin.",
     "loading": "Murmur prestatzen…"
+  },
+  "feedback": {
+    "title": "Bidali iruzkin bat",
+    "intro": "Quicok irakurtzen du, Murmur egiten duenak. Mezu bakoitzak laguntzen du hurrengo zer egin erabakitzen.",
+    "kinds": {
+      "bug": "Zerbaitek ez du funtzionatzen",
+      "idea": "Ideia bat",
+      "other": "Beste zerbait"
+    },
+    "question": {
+      "bug": "Zer gertatu da?",
+      "idea": "Zer gustatuko litzaizuke?",
+      "other": "Zer esan nahi diguzu?"
+    },
+    "placeholder": {
+      "bug": "Zer ari zinen egiten, zer espero zenuen eta zer gertatu den. Beti gertatzen bada, nola errepikatzen den.",
+      "idea": "Zer gustatuko litzaizukeen Murmur-ek egitea, eta zertarako balioko lizukeen.",
+      "other": "Nahi duzuna."
+    },
+    "email": "Zure helbide elektronikoa (aukerakoa)",
+    "emailPlaceholder": "izena@adibidea.eus",
+    "emailHint": "Erantzuteko bakarrik. Hutsik uzten baduzu, mezua nork bidali duen jakin gabe iritsiko da.",
+    "goesWith": "Honekin batera bidaltzen da: {{details}}",
+    "never": "Bileretako ezer ez inoiz: ez izenbururik, ez testurik, ez izenik, ez audiorik.",
+    "tooShort": "Pixka bat gehiago, mesedez",
+    "send": "Bidali",
+    "sending": "Bidaltzen…",
+    "cancel": "Utzi",
+    "close": "Itxi",
+    "sentTitle": "Eskerrik asko, iritsi da",
+    "sentText": "Dena irakurtzen dut, beti erantzun ezin badut ere.",
+    "sentWithEmail": "Dena irakurtzen dut. Behar izanez gero, utzi duzun helbidera erantzungo dizut.",
+    "queuedTitle": "Konexioa dagoenean bidaliko da",
+    "queuedText": "Telefonoak ez du konexiorik orain. Mezua hemen geratuko da, eta bere kabuz bidaliko da Murmur konexioarekin irekitzen duzun hurrengoan.",
+    "tooMany": "Hainbat bidali dituzu jarraian. Itxaron pixka bat eta saiatu berriro.",
+    "failed": "Ezin izan da bidali. Saiatu berriro geroxeago."
   }
 }

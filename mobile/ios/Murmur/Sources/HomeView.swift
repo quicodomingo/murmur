@@ -161,7 +161,7 @@ struct Dock: View {
                 Button(action: openRecording) {
                     TimelineView(.periodic(from: .now, by: 0.1)) { _ in
                         HStack(spacing: 10) {
-                            LevelBars(level: live.paused ? 0 : store.meter.level)
+                            LevelBars(level: { live.paused ? 0 : store.meter.level })
                             Text(clock(store.meter.seconds)).font(.tabular(17, weight: .semibold))
                         }
                     }
@@ -393,19 +393,21 @@ struct VoiceGlow: View {
 /// people in the room. What's chosen here is also the default (Configuració).
 struct StartOptions: View {
     @Environment(\.murmur) private var palette
+    @EnvironmentObject private var store: Store
     @AppStorage("language") private var language = "ca-es"
     @AppStorage("moreInRoom") private var moreInRoom = true
 
     var body: some View {
         HStack(spacing: 8) {
             Menu {
-                Picker(L("start.languageTitle"), selection: $language) {
-                    Text(L("language.caEs")).tag("ca-es")
-                    Text(L("language.ca")).tag("ca")
-                    Text(L("language.es")).tag("es")
-                }
+                Picker(L("start.languageTitle"), selection: $language) { LanguageOptions() }
             } label: {
-                HStack(spacing: 4) { Text(languageName(language)); Image(systemName: "chevron.down").font(.system(size: 10, weight: .semibold)) }
+                HStack(spacing: 4) {
+                    Text(languageName(language))
+                    // Basque, while its model downloads.
+                    if language == "eu-es", store.downloadingBasque { Text("· " + L("start.downloading", store.basquePercent)) }
+                    Image(systemName: "chevron.down").font(.system(size: 10, weight: .semibold))
+                }
             }
             Text("·")
             Menu {
@@ -432,7 +434,18 @@ func languageName(_ code: String) -> String {
     case "ca": return L("language.ca")
     case "es": return L("language.es")
     case "en": return L("language.en")
+    case "eu-es": return L("language.euEs")
     default: return L("language.caEs")
+    }
+}
+
+/// The meeting languages, in every picker: Basque in beta (its model downloads when it's picked).
+struct LanguageOptions: View {
+    static let all = ["ca-es", "ca", "es", "eu-es"]
+    var body: some View {
+        ForEach(Self.all, id: \.self) { code in
+            Text(code == "eu-es" ? "\(languageName(code)) · \(L("language.beta"))" : languageName(code)).tag(code)
+        }
     }
 }
 
@@ -444,7 +457,7 @@ struct LiveCard: View {
         HStack(alignment: .top, spacing: 13) {
             TimelineView(.periodic(from: .now, by: 0.1)) { _ in
                 Circle().fill(palette.recordingPill).frame(width: 40, height: 40)
-                    .overlay(LevelBars(level: live.paused ? 0 : store.meter.level, count: 3, height: 15))
+                    .overlay(LevelBars(level: { live.paused ? 0 : store.meter.level }, count: 3, height: 15))
             }
             VStack(alignment: .leading, spacing: 4) {
                 HStack {

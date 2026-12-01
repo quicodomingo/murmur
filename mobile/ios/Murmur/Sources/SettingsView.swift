@@ -18,6 +18,7 @@ struct SettingsView: View {
     @AppStorage("theme") private var theme = MurmurTheme.acid.rawValue
     @AppStorage("appearance") private var appearance = "system"
     @State private var pairing = false
+    @State private var feedback = false
     @State private var confirmUnpair = false
 
     /// The computer: connect one, or the one connected, how it's syncing, and what to do with it.
@@ -113,10 +114,9 @@ struct SettingsView: View {
             .listRowBackground(palette.fillSubtle)
 
             Section(L("settings.transcription")) {
-                Picker(L("settings.language"), selection: $language) {
-                    Text(L("language.caEs")).tag("ca-es")
-                    Text(L("language.ca")).tag("ca")
-                    Text(L("language.es")).tag("es")
+                Picker(L("settings.language"), selection: $language) { LanguageOptions() }
+                if language == "eu-es" || store.basque?.installed == true || store.downloadingBasque {
+                    BasqueModelRow()
                 }
                 NavigationLink {
                     VoiceSettingsView()
@@ -137,6 +137,13 @@ struct SettingsView: View {
                         Text(L("settings.partials"))
                         Text(L("settings.partialsHint")).font(.system(size: 13)).foregroundStyle(palette.textSecondary)
                     }
+                }
+            }
+            .listRowBackground(palette.fillSubtle)
+
+            Section(L("settings.help")) {
+                Button { feedback = true } label: {
+                    Label(L("settings.feedback"), systemImage: "bubble.left").foregroundStyle(palette.textPrimary)
                 }
             }
             .listRowBackground(palette.fillSubtle)
@@ -176,6 +183,7 @@ struct SettingsView: View {
         }
         .contentMargins(.bottom, 110, for: .scrollContent)
         .fullScreenCover(isPresented: $pairing) { PairView() }
+        .sheet(isPresented: $feedback) { FeedbackSheet().presentationDetents([.large]) }
         .confirmationDialog(L("sync.unpairConfirm"), isPresented: $confirmUnpair, titleVisibility: .visible) {
             Button(L("sync.unpair"), role: .destructive) { store.unpair() }
             Button(L("meeting.cancel"), role: .cancel) {}
@@ -185,6 +193,39 @@ struct SettingsView: View {
             guard store.live == nil, Microphone.simulated == nil else { return }
             let bluetooth: Set<AVAudioSession.Port> = [.bluetoothHFP, .bluetoothLE, .bluetoothA2DP]
             inputs = Microphone.available().map { ($0.uid, $0.portName, bluetooth.contains($0.portType)) }
+        }
+    }
+}
+
+/// The Basque model under the language (Configuració): on the phone, downloading, or not.
+struct BasqueModelRow: View {
+    @Environment(\.murmur) private var palette
+    @EnvironmentObject private var store: Store
+    var body: some View {
+        let status = store.basque
+        let size = ByteCountFormatter.string(fromByteCount: Int64(status?.bytes ?? 0), countStyle: .file)
+        VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(L("settings.basqueModel"))
+                    Text(store.downloadingBasque ? L("settings.basqueDownloading", store.basquePercent)
+                         : status?.installed == true ? L("settings.basqueReady", size) : L("settings.basqueMissing", size))
+                        .font(.system(size: 13)).foregroundStyle(palette.textSecondary).monospacedDigit()
+                }
+                Spacer()
+                if store.downloadingBasque {
+                    Button(L("settings.basqueStop")) { store.stopBasqueDownload() }
+                } else if status?.installed == true {
+                    Button(L("settings.basqueDelete"), role: .destructive) { store.deleteBasque() }
+                } else {
+                    Button(L("settings.basqueDownload")) { store.downloadBasque() }
+                }
+            }
+            .buttonStyle(.borderless)
+            if store.downloadingBasque, let status, status.bytes > 0 {
+                ProgressView(value: Double(status.downloaded), total: Double(status.bytes)).tint(palette.textPrimary)
+            }
+            Text(L("settings.basqueHint")).font(.system(size: 13)).foregroundStyle(palette.textSecondary)
         }
     }
 }

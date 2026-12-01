@@ -21,6 +21,12 @@
             "state": "translated",
             "value": "Decisions"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erabakiak"
+          }
         }
       }
     },
@@ -43,6 +49,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No explicit decision was made."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ez da erabaki espliziturik hartu."
           }
         }
       }
@@ -67,6 +79,12 @@
             "state": "translated",
             "value": "No tasks were requested in this meeting."
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilera honetan ez da zereginik eskatu."
+          }
         }
       }
     },
@@ -89,6 +107,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Parts of the meeting"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bileraren zatiak"
           }
         }
       }
@@ -113,6 +137,12 @@
             "state": "translated",
             "value": "Summary"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laburpena"
+          }
         }
       }
     },
@@ -135,6 +165,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Who spoke"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nork hitz egin duen"
           }
         }
       }
@@ -159,6 +195,12 @@
             "state": "translated",
             "value": "Tasks"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zereginak"
+          }
         }
       }
     },
@@ -181,6 +223,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tone"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tonua"
           }
         }
       }
@@ -205,6 +253,12 @@
             "state": "translated",
             "value": "Confrontational"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gatazkatsua"
+          }
         }
       }
     },
@@ -227,6 +281,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Constructive"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eraikitzailea"
           }
         }
       }
@@ -251,6 +311,12 @@
             "state": "translated",
             "value": "Formal"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Formala"
+          }
         }
       }
     },
@@ -273,6 +339,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Neutral"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neutroa"
           }
         }
       }
@@ -297,6 +369,12 @@
             "state": "translated",
             "value": "Relaxed"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lasaia"
+          }
         }
       }
     },
@@ -319,6 +397,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tense"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tirabiratsua"
           }
         }
       }
@@ -343,6 +427,12 @@
             "state": "translated",
             "value": "Meetings"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilerak"
+          }
         }
       }
     },
@@ -365,6 +455,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "New meeting"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilera berria"
           }
         }
       }
@@ -389,6 +485,12 @@
             "state": "translated",
             "value": "Recording %@"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grabatzen %@"
+          }
         }
       }
     },
@@ -411,6 +513,824 @@
           "stringUnit": {
             "state": "translated",
             "value": "Settings"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ezarpenak"
+          }
+        }
+      }
+    },
+    "feedback.cancel": {
+      "extractionState": "manual",
+      "localizations": {
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel·la"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utzi"
+          }
+        }
+      }
+    },
+    "feedback.close": {
+      "extractionState": "manual",
+      "localizations": {
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tanca"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerrar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Itxi"
+          }
+        }
+      }
+    },
+    "feedback.email": {
+      "extractionState": "manual",
+      "localizations": {
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El teu correu (opcional)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu correo (opcional)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your email (optional)"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zure helbide elektronikoa (aukerakoa)"
+          }
+        }
+      }
+    },
+    "feedback.emailHint": {
+      "extractionState": "manual",
+      "localizations": {
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Només per respondre't. Si el deixes buit, el missatge arriba sense saber qui l'envia."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo para responderte. Si lo dejas vacío, el mensaje llega sin saber quién lo envía."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only to answer you. If you leave it empty, the message arrives without knowing who sent it."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erantzuteko bakarrik. Hutsik uzten baduzu, mezua nork bidali duen jakin gabe iritsiko da."
+          }
+        }
+      }
+    },
+    "feedback.emailPlaceholder": {
+      "extractionState": "manual",
+      "localizations": {
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nom@exemple.cat"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nombre@ejemplo.es"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "name@example.com"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "izena@adibidea.eus"
+          }
+        }
+      }
+    },
+    "feedback.failed": {
+      "extractionState": "manual",
+      "localizations": {
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No s'ha pogut enviar. Torna-ho a provar d'aquí a una estona."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha podido enviar. Vuelve a intentarlo dentro de un rato."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It couldn't be sent. Try again in a while."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ezin izan da bidali. Saiatu berriro geroxeago."
+          }
+        }
+      }
+    },
+    "feedback.goesWith": {
+      "extractionState": "manual",
+      "localizations": {
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "S'hi afegeix: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se añade: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sent with it: %@"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Honekin batera bidaltzen da: %@"
+          }
+        }
+      }
+    },
+    "feedback.intro": {
+      "extractionState": "manual",
+      "localizations": {
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ho llegeix en Quico, que fa Murmur. Cada missatge ajuda a decidir què es fa després."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo lee Quico, que hace Murmur. Cada mensaje ayuda a decidir qué se hace después."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quico, who makes Murmur, reads it. Every message helps decide what comes next."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quicok irakurtzen du, Murmur egiten duenak. Mezu bakoitzak laguntzen du hurrengo zer egin erabakitzen."
+          }
+        }
+      }
+    },
+    "feedback.kinds.bug": {
+      "extractionState": "manual",
+      "localizations": {
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alguna cosa no va"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Algo no va"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Something's wrong"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zerbaitek ez du funtzionatzen"
+          }
+        }
+      }
+    },
+    "feedback.kinds.idea": {
+      "extractionState": "manual",
+      "localizations": {
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una idea"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una idea"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An idea"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ideia bat"
+          }
+        }
+      }
+    },
+    "feedback.kinds.other": {
+      "extractionState": "manual",
+      "localizations": {
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una altra cosa"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otra cosa"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Something else"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beste zerbait"
+          }
+        }
+      }
+    },
+    "feedback.never": {
+      "extractionState": "manual",
+      "localizations": {
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mai res de les reunions: ni títols, ni text, ni noms, ni àudio."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nunca nada de las reuniones: ni títulos, ni texto, ni nombres, ni audio."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Never anything from your meetings: no titles, text, names or audio."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bileretako ezer ez inoiz: ez izenbururik, ez testurik, ez izenik, ez audiorik."
+          }
+        }
+      }
+    },
+    "feedback.placeholder.bug": {
+      "extractionState": "manual",
+      "localizations": {
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Què feies, què esperaves que passés i què ha passat. Si passa sempre, com es repeteix."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qué hacías, qué esperabas que pasara y qué ha pasado. Si pasa siempre, cómo se repite."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What you were doing, what you expected and what happened. If it always happens, how to make it happen again."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zer ari zinen egiten, zer espero zenuen eta zer gertatu den. Beti gertatzen bada, nola errepikatzen den."
+          }
+        }
+      }
+    },
+    "feedback.placeholder.idea": {
+      "extractionState": "manual",
+      "localizations": {
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Què t'agradaria que fes Murmur, i per a què et serviria."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qué te gustaría que hiciera Murmur, y para qué te serviría."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What you'd like Murmur to do, and what it would help you with."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zer gustatuko litzaizukeen Murmur-ek egitea, eta zertarako balioko lizukeen."
+          }
+        }
+      }
+    },
+    "feedback.placeholder.other": {
+      "extractionState": "manual",
+      "localizations": {
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El que vulguis."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo que quieras."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anything you like."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nahi duzuna."
+          }
+        }
+      }
+    },
+    "feedback.question.bug": {
+      "extractionState": "manual",
+      "localizations": {
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Què ha passat?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Qué ha pasado?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What happened?"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zer gertatu da?"
+          }
+        }
+      }
+    },
+    "feedback.question.idea": {
+      "extractionState": "manual",
+      "localizations": {
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Què t'agradaria?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Qué te gustaría?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What would you like?"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zer gustatuko litzaizuke?"
+          }
+        }
+      }
+    },
+    "feedback.question.other": {
+      "extractionState": "manual",
+      "localizations": {
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Què ens vols dir?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Qué nos quieres decir?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What would you like to tell us?"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zer esan nahi diguzu?"
+          }
+        }
+      }
+    },
+    "feedback.queuedText": {
+      "extractionState": "manual",
+      "localizations": {
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ara el telèfon no té connexió. El missatge es queda aquí i s'enviarà sol el proper cop que obris Murmur amb connexió."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ahora el teléfono no tiene conexión. El mensaje se queda aquí y se enviará solo la próxima vez que abras Murmur con conexión."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The phone has no connection right now. The message stays here and is sent by itself the next time you open Murmur with a connection."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Telefonoak ez du konexiorik orain. Mezua hemen geratuko da, eta bere kabuz bidaliko da Murmur konexioarekin irekitzen duzun hurrengoan."
+          }
+        }
+      }
+    },
+    "feedback.queuedTitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "S'enviarà quan hi hagi connexió"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se enviará cuando haya conexión"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It'll be sent when there's a connection"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konexioa dagoenean bidaliko da"
+          }
+        }
+      }
+    },
+    "feedback.send": {
+      "extractionState": "manual",
+      "localizations": {
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envia"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bidali"
+          }
+        }
+      }
+    },
+    "feedback.sending": {
+      "extractionState": "manual",
+      "localizations": {
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviant…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviando…"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sending…"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bidaltzen…"
+          }
+        }
+      }
+    },
+    "feedback.sentText": {
+      "extractionState": "manual",
+      "localizations": {
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ho llegeixo tot, encara que no sempre pugui respondre."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo leo todo, aunque no siempre pueda responder."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I read everything, even if I can't always answer."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dena irakurtzen dut, beti erantzun ezin badut ere."
+          }
+        }
+      }
+    },
+    "feedback.sentTitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gràcies, ja ha arribat"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gracias, ya ha llegado"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thanks, it's arrived"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eskerrik asko, iritsi da"
+          }
+        }
+      }
+    },
+    "feedback.sentWithEmail": {
+      "extractionState": "manual",
+      "localizations": {
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ho llegeixo tot. Si cal, et respondré al correu que hi has deixat."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo leo todo. Si hace falta, te responderé al correo que has dejado."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I read everything. If needed, I'll answer at the email you left."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dena irakurtzen dut. Behar izanez gero, utzi duzun helbidera erantzungo dizut."
+          }
+        }
+      }
+    },
+    "feedback.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envia un comentari"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviar un comentario"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send Feedback"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bidali iruzkin bat"
+          }
+        }
+      }
+    },
+    "feedback.tooMany": {
+      "extractionState": "manual",
+      "localizations": {
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "N'has enviat uns quants seguits. Espera una estona i torna-ho a provar."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Has enviado unos cuantos seguidos. Espera un rato y vuelve a intentarlo."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You've sent a few in a row. Wait a while and try again."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hainbat bidali dituzu jarraian. Itxaron pixka bat eta saiatu berriro."
+          }
+        }
+      }
+    },
+    "feedback.tooShort": {
+      "extractionState": "manual",
+      "localizations": {
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una mica més, si us plau"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un poco más, por favor"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A little more, please"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pixka bat gehiago, mesedez"
           }
         }
       }
@@ -435,6 +1355,12 @@
             "state": "translated",
             "value": "Recording requires the consent of everyone taking part."
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grabatzeko, parte hartzen duten guztien baimena behar da."
+          }
         }
       }
     },
@@ -457,6 +1383,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Delete"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ezabatu"
           }
         }
       }
@@ -481,6 +1413,12 @@
             "state": "translated",
             "value": "Earlier"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lehenago"
+          }
         }
       }
     },
@@ -503,6 +1441,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Murmur transcribes as you talk and tells who says what. Everything stays on your phone."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Murmurrek hitz egin ahala transkribatzen du, eta nork zer esaten duen bereizten du. Dena mugikorrean geratzen da."
           }
         }
       }
@@ -527,6 +1471,12 @@
             "state": "translated",
             "value": "Record your first meeting"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grabatu zure lehen bilera"
+          }
         }
       }
     },
@@ -549,6 +1499,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "recorded on the computer"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ordenagailuan grabatua"
           }
         }
       }
@@ -573,6 +1529,12 @@
             "state": "translated",
             "value": "Recovering a meeting that was cut off while recording…"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grabatzen ari zela eten zen bilera bat berreskuratzen…"
+          }
         }
       }
     },
@@ -595,6 +1557,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "revised on the computer"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ordenagailuan berrikusia"
           }
         }
       }
@@ -619,6 +1587,12 @@
             "state": "translated",
             "value": "Search"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilatu"
+          }
         }
       }
     },
@@ -641,6 +1615,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This week"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aste honetan"
           }
         }
       }
@@ -665,6 +1645,12 @@
             "state": "translated",
             "value": "Today"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gaur"
+          }
         }
       }
     },
@@ -687,6 +1673,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yesterday"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atzo"
           }
         }
       }
@@ -711,6 +1703,12 @@
             "state": "translated",
             "value": "%@ is now %@"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ orain %@ da"
+          }
         }
       }
     },
@@ -733,6 +1731,41 @@
           "stringUnit": {
             "state": "translated",
             "value": "Undo"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desegin"
+          }
+        }
+      }
+    },
+    "language.beta": {
+      "extractionState": "manual",
+      "localizations": {
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beta"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beta"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beta"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beta"
           }
         }
       }
@@ -757,6 +1790,12 @@
             "state": "translated",
             "value": "Catalan"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Katalana"
+          }
         }
       }
     },
@@ -779,6 +1818,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Catalan + Spanish"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Katalana + gaztelania"
           }
         }
       }
@@ -803,6 +1848,12 @@
             "state": "translated",
             "value": "English"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingelesa"
+          }
         }
       }
     },
@@ -825,6 +1876,99 @@
           "stringUnit": {
             "state": "translated",
             "value": "Spanish"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gaztelania"
+          }
+        }
+      }
+    },
+    "language.euEs": {
+      "extractionState": "manual",
+      "localizations": {
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Euskera + castellà"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Euskera + castellano"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Basque + Spanish"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Euskara + gaztelania"
+          }
+        }
+      }
+    },
+    "language.failed": {
+      "extractionState": "manual",
+      "localizations": {
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No s'ha pogut baixar el model d'euskera. Torna-ho a provar amb connexió."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se ha podido descargar el modelo de euskera. Vuelve a intentarlo con conexión."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Basque model couldn't be downloaded. Try again with a connection."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ezin izan da euskararen eredua deskargatu. Saiatu berriro konexioarekin."
+          }
+        }
+      }
+    },
+    "language.notReady": {
+      "extractionState": "manual",
+      "localizations": {
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El model d'euskera encara no és al telèfon. Quan s'acabi de baixar, ja podràs gravar en euskera."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El modelo de euskera aún no está en el teléfono. Cuando acabe de descargarse, ya podrás grabar en euskera."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Basque model isn't on the phone yet. Once it has downloaded, you can record in Basque."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Euskararen eredua ez dago oraindik telefonoan. Deskargatzen amaitzen denean, euskaraz grabatu ahal izango duzu."
           }
         }
       }
@@ -849,6 +1993,12 @@
             "state": "translated",
             "value": "Cancel"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utzi"
+          }
         }
       }
     },
@@ -871,6 +2021,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Delete meeting"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ezabatu bilera"
           }
         }
       }
@@ -895,6 +2051,12 @@
             "state": "translated",
             "value": "The meeting and its audio will be deleted from this phone."
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilera eta haren audioa mugikor honetatik ezabatuko dira."
+          }
         }
       }
     },
@@ -917,6 +2079,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "It will be deleted from this phone and won't come back. It stays on the computer."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mugikor honetatik ezabatuko da eta ez da berriro iritsiko. Ordenagailuan geratzen da."
           }
         }
       }
@@ -941,6 +2109,12 @@
             "state": "translated",
             "value": "Nothing was heard."
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ez da ezer entzun."
+          }
         }
       }
     },
@@ -963,6 +2137,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Recorded on the computer. Here you have the text, the speakers and the summary; the audio stays on the computer."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordenagailuan grabatua. Hemen dituzu testua, hizlariak eta laburpena; audioa ordenagailuan geratzen da."
           }
         }
       }
@@ -987,6 +2167,12 @@
             "state": "translated",
             "value": "When the phone finds your computer, it will add the title, the summary and the Whisper pass. For now this is the quick transcript."
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mugikorrak ordenagailua aurkitzen duenean, izenburua, laburpena eta Whisperren pasada gehituko ditu. Oraingoz, transkripzio azkarra da."
+          }
         }
       }
     },
@@ -1009,6 +2195,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This is the phone's quick transcript. Connect your computer in Settings and it'll go there on its own: it listens to it again with Whisper and writes the summary."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hau mugikorraren transkripzio azkarra da. Konektatu ordenagailua Ezarpenetan eta bera bakarrik pasatuko da hara: Whisperrekin berriro entzungo du eta laburpena egingo du."
           }
         }
       }
@@ -1033,6 +2225,12 @@
             "state": "translated",
             "value": "Rename"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aldatu izena"
+          }
         }
       }
     },
@@ -1055,6 +2253,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Meeting name"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bileraren izena"
           }
         }
       }
@@ -1079,6 +2283,12 @@
             "state": "translated",
             "value": "Revised on the computer: Whisper, speakers and summary."
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordenagailuan berrikusia: Whisper, hizlariak eta laburpena."
+          }
         }
       }
     },
@@ -1101,6 +2311,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Save"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gorde"
           }
         }
       }
@@ -1125,6 +2341,12 @@
             "state": "translated",
             "value": "It's on the computer now, which will listen to it again with Whisper. When it's done, the revised version will arrive here."
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordenagailuan dago jada, eta Whisperrekin berriro entzungo du. Amaitzen duenean, berrikusitako bertsioa hona iritsiko da."
+          }
         }
       }
     },
@@ -1147,6 +2369,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Share"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partekatu"
           }
         }
       }
@@ -1171,6 +2399,12 @@
             "state": "translated",
             "value": "Summary"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laburpena"
+          }
         }
       }
     },
@@ -1193,6 +2427,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ voices"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ahots"
           }
         }
       }
@@ -1217,6 +2457,12 @@
             "state": "translated",
             "value": "1 voice"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ahots 1"
+          }
         }
       }
     },
@@ -1239,6 +2485,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Murmur needs the microphone to record. Turn it on in Settings › Murmur."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Murmurrek mikrofonoa behar du grabatzeko. Aktibatu Ezarpenak › Murmur atalean."
           }
         }
       }
@@ -1263,6 +2515,12 @@
             "state": "translated",
             "value": "Add"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gehitu"
+          }
         }
       }
     },
@@ -1285,6 +2543,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Delete Photo"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ezabatu argazkia"
           }
         }
       }
@@ -1309,6 +2573,12 @@
             "state": "translated",
             "value": "Done"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eginda"
+          }
         }
       }
     },
@@ -1331,6 +2601,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Heading"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Izenburua"
           }
         }
       }
@@ -1355,6 +2631,12 @@
             "state": "translated",
             "value": "List"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zerrenda"
+          }
         }
       }
     },
@@ -1377,6 +2659,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Murmur needs the camera to take photos. You can allow it in the iPhone's Settings."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Murmurrek kamera behar du argazkiak ateratzeko. Baimena iPhonearen Ezarpenetan eman diezaiokezu."
           }
         }
       }
@@ -1401,6 +2689,12 @@
             "state": "translated",
             "value": "Take a Photo"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atera argazki bat"
+          }
         }
       }
     },
@@ -1423,6 +2717,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Photo · %@"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Argazkia · %@"
           }
         }
       }
@@ -1447,6 +2747,12 @@
             "state": "translated",
             "value": "Write a note…"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Idatzi ohar bat…"
+          }
         }
       }
     },
@@ -1469,6 +2775,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Checkbox"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrol-laukia"
           }
         }
       }
@@ -1493,6 +2805,12 @@
             "state": "translated",
             "value": "Don't have it yet? murmur.quicodomingo.com, for macOS, Windows and Linux."
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oraindik ez duzu? murmur.quicodomingo.com, macOS, Windows eta Linuxerako."
+          }
         }
       }
     },
@@ -1515,6 +2833,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Scan the Code"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eskaneatu kodea"
           }
         }
       }
@@ -1539,6 +2863,12 @@
             "state": "translated",
             "value": "Optional"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aukerakoa"
+          }
         }
       }
     },
@@ -1561,6 +2891,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Connect them with the QR code in Settings › Phone, and meetings will go there on their own when both are on the same network."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konektatu biak Ezarpenak › Mugikorra ataleko QR kodearekin, eta bilerak bakarrik pasatuko dira hara sare berean daudenean."
           }
         }
       }
@@ -1585,6 +2921,12 @@
             "state": "translated",
             "value": "Do you have Murmur on your computer?"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Murmur baduzu ordenagailuan?"
+          }
         }
       }
     },
@@ -1607,6 +2949,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Recording a meeting needs the consent of everyone taking part."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilera bat grabatzeko, parte hartzen duten guztien baimena behar da."
           }
         }
       }
@@ -1631,6 +2979,12 @@
             "state": "translated",
             "value": "Computer"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordenagailua"
+          }
         }
       }
     },
@@ -1653,6 +3007,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Whisper and the summary"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whisper eta laburpena"
           }
         }
       }
@@ -1677,6 +3037,12 @@
             "state": "translated",
             "value": "encrypted"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "zifratuta"
+          }
         }
       }
     },
@@ -1696,6 +3062,12 @@
           }
         },
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jordi"
+          }
+        },
+        "eu": {
           "stringUnit": {
             "state": "translated",
             "value": "Jordi"
@@ -1723,6 +3095,12 @@
             "state": "translated",
             "value": "So if you agree, we close the budget on Thursday"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beraz, ondo iruditzen bazaizue, aurrekontua ostegunean itxiko dugu"
+          }
         }
       }
     },
@@ -1746,6 +3124,12 @@
             "state": "translated",
             "value": "And send it on Friday"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eta ostiralean bidaliko dugu"
+          }
         }
       }
     },
@@ -1765,6 +3149,12 @@
           }
         },
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marta"
+          }
+        },
+        "eu": {
           "stringUnit": {
             "state": "translated",
             "value": "Marta"
@@ -1792,6 +3182,12 @@
             "state": "translated",
             "value": "Meeting at 10:00"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "10:00etako bilera"
+          }
         }
       }
     },
@@ -1814,6 +3210,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Budget closed on Thursday"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aurrekontua ostegunean itxita"
           }
         }
       }
@@ -1838,6 +3240,12 @@
             "state": "translated",
             "value": "Check the legal texts"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berrikusi lege-testuak"
+          }
         }
       }
     },
@@ -1860,6 +3268,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "to the client so they"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bezeroari, horrela"
           }
         }
       }
@@ -1884,6 +3298,12 @@
             "state": "translated",
             "value": "Phone"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mugikorra"
+          }
         }
       }
     },
@@ -1906,6 +3326,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The meeting, live"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilera zuzenean"
           }
         }
       }
@@ -1930,6 +3356,12 @@
             "state": "translated",
             "value": "Live"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zuzenean"
+          }
         }
       }
     },
@@ -1952,6 +3384,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Murmur transcribes the meeting as it happens, in Catalan and Spanish, on the phone."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Murmurrek bilera unean bertan transkribatzen du, katalanez eta gaztelaniaz, mugikorraren barruan."
           }
         }
       }
@@ -1976,6 +3414,12 @@
             "state": "translated",
             "value": "See the text as you speak"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testua hitz egin ahala ikusten duzu"
+          }
         }
       }
     },
@@ -1998,6 +3442,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Speakers and notes"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hizlariak eta oharrak"
           }
         }
       }
@@ -2022,6 +3472,12 @@
             "state": "translated",
             "value": "It tells the voices apart, and the notes, photos and moments you mark keep their exact minute."
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ahotsak bereizten ditu, eta markatzen dituzun oharrak, argazkiak eta uneak minutu zehatzean geratzen dira."
+          }
         }
       }
     },
@@ -2044,6 +3500,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Who speaks and what you note"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nork hitz egiten duen eta zer idazten duzun"
           }
         }
       }
@@ -2068,6 +3530,12 @@
             "state": "translated",
             "value": "On the table"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mahai gainean"
+          }
         }
       }
     },
@@ -2090,6 +3558,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Leave it on the table: the meeting goes on, and from the lock screen you mark, pause or stop."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utzi mahai gainean: bilerak jarraitzen du, eta blokeo-pantailatik markatu, pausatu edo gelditu dezakezu."
           }
         }
       }
@@ -2114,6 +3588,12 @@
             "state": "translated",
             "value": "Record with the phone locked"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grabatu mugikorra blokeatuta dagoela"
+          }
         }
       }
     },
@@ -2136,6 +3616,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "And on the computer"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eta ordenagailuan"
           }
         }
       }
@@ -2160,6 +3646,12 @@
             "state": "translated",
             "value": "With Murmur on your computer and on the same network, every meeting goes there on its own. The computer listens to it again, writes the summary and sends it back to the phone."
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Murmur ordenagailuan eta sare berean baduzu, bilera bakoitza bakarrik pasatzen da hara. Ordenagailuak berriro entzuten du, laburpena egiten du eta mugikorrera itzultzen dizu."
+          }
         }
       }
     },
@@ -2182,6 +3674,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The meeting, revised and summarised"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilera, berrikusita eta laburtuta"
           }
         }
       }
@@ -2206,6 +3704,12 @@
             "state": "translated",
             "value": "Allow the Microphone"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baimendu mikrofonoa"
+          }
         }
       }
     },
@@ -2228,6 +3732,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Without the microphone it can't record. You can allow it in the iPhone's Settings."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mikrofonorik gabe ezin da grabatu. iPhonearen Ezarpenetan aktiba dezakezu."
           }
         }
       }
@@ -2252,6 +3762,12 @@
             "state": "translated",
             "value": "One permission"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baimen bat"
+          }
         }
       }
     },
@@ -2274,6 +3790,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "To listen to the meeting and transcribe it. The audio stays on the phone: nothing goes to any server."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilera entzuteko eta transkribatzeko. Audioa mugikorrean geratzen da: ezer ez doa inolako zerbitzarira."
           }
         }
       }
@@ -2298,6 +3820,12 @@
             "state": "translated",
             "value": "Murmur needs the microphone"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Murmurrek mikrofonoa behar du"
+          }
         }
       }
     },
@@ -2320,6 +3848,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Continue"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jarraitu"
           }
         }
       }
@@ -2344,6 +3878,12 @@
             "state": "translated",
             "value": "Not Now"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orain ez"
+          }
         }
       }
     },
@@ -2366,6 +3906,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "How you record"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nola grabatzen duzun"
           }
         }
       }
@@ -2390,6 +3936,12 @@
             "state": "translated",
             "value": "What language do you speak?"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zer hizkuntzatan hitz egiten duzue?"
+          }
         }
       }
     },
@@ -2412,6 +3964,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Who's in the room?"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nor dago gelan?"
           }
         }
       }
@@ -2436,6 +3994,12 @@
             "state": "translated",
             "value": "You can change it for each meeting"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilera bakoitzean alda dezakezu"
+          }
         }
       }
     },
@@ -2458,6 +4022,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Skip"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saltatu"
           }
         }
       }
@@ -2482,6 +4052,12 @@
             "state": "translated",
             "value": "Get Started"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hasi"
+          }
         }
       }
     },
@@ -2504,6 +4080,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Read the Sentence"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Irakurri esaldia"
           }
         }
       }
@@ -2528,6 +4110,12 @@
             "state": "translated",
             "value": "Optional"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aukerakoa"
+          }
         }
       }
     },
@@ -2550,6 +4138,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "A print of your voice, not a recording: biometric data. It stays on this phone and you can delete it in Settings."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zure ahotsaren aztarna bat, ez grabazio bat: datu biometrikoa. Mugikor honetan geratzen da, eta Ezarpenetan ezaba dezakezu."
           }
         }
       }
@@ -2574,6 +4168,12 @@
             "state": "translated",
             "value": "Let Murmur recognise you"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Egin Murmurrek ezagut zaitzan"
+          }
         }
       }
     },
@@ -2596,6 +4196,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Private, because it all happens on the phone. Nothing leaves it unless you want it to."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pribatua, dena mugikorrean gertatzen delako. Ezer ez da hemendik ateratzen zuk nahi ez baduzu."
           }
         }
       }
@@ -2620,6 +4226,12 @@
             "state": "translated",
             "value": "Transcribe your meetings live, with Catalan at the centre."
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transkribatu zure bilerak zuzenean, katalana erdigunean dela."
+          }
         }
       }
     },
@@ -2642,6 +4254,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Welcome to Murmur"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ongi etorri Murmurrera"
           }
         }
       }
@@ -2666,6 +4284,12 @@
             "state": "translated",
             "value": "Then every meeting you record on the phone goes to the computer, encrypted, when both are on the same network. The computer listens to it again and sends you back the summary."
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gero, mugikorrarekin egiten duzun bilera bakoitza ordenagailura pasatuko da sare berean daudenean, zifratuta. Ordenagailuak berriro entzungo du eta laburpena itzuliko dizu."
+          }
         }
       }
     },
@@ -2688,6 +4312,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Connecting to %@…"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ gailuarekin konektatzen…"
           }
         }
       }
@@ -2712,6 +4342,12 @@
             "state": "translated",
             "value": "Connected to %@"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ gailuarekin konektatuta"
+          }
         }
       }
     },
@@ -2734,6 +4370,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The code isn't on the computer's screen any more. Open Connect a Phone again."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kodea ez dago jada ordenagailuaren pantailan. Ireki berriro Konektatu mugikor bat."
           }
         }
       }
@@ -2758,6 +4400,12 @@
             "state": "translated",
             "value": "Scan the code on your computer"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eskaneatu ordenagailuko kodea"
+          }
         }
       }
     },
@@ -2780,6 +4428,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Murmur needs the camera to read the code. You can allow it in the iPhone's Settings."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Murmurrek kamera behar du kodea irakurtzeko. Baimena iPhonearen Ezarpenetan eman diezaiokezu."
           }
         }
       }
@@ -2804,6 +4458,12 @@
             "state": "translated",
             "value": "This isn't a Murmur code."
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kode hau ez da Murmurrena."
+          }
         }
       }
     },
@@ -2826,6 +4486,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Open Settings"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ireki Ezarpenak"
           }
         }
       }
@@ -2850,6 +4516,12 @@
             "state": "translated",
             "value": "Open Murmur on your computer."
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ireki Murmur ordenagailuan."
+          }
         }
       }
     },
@@ -2872,6 +4544,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Go to Settings › Phone › Connect a Phone."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Joan Ezarpenak › Mugikorra › Konektatu mugikor bat atalera."
           }
         }
       }
@@ -2896,6 +4574,12 @@
             "state": "translated",
             "value": "Point your phone at it."
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zuzendu mugikorra kodera."
+          }
         }
       }
     },
@@ -2918,6 +4602,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Connect your computer"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konektatu ordenagailua"
           }
         }
       }
@@ -2942,6 +4632,12 @@
             "state": "translated",
             "value": "Can't find the computer. Check both are on the same Wi-Fi."
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ez dut ordenagailua aurkitzen. Egiaztatu biak wifi berean daudela."
+          }
         }
       }
     },
@@ -2964,6 +4660,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Back to the list"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Itzuli zerrendara"
           }
         }
       }
@@ -2988,6 +4690,12 @@
             "state": "translated",
             "value": "Open the app: the meeting is recovered from the audio it had."
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ireki aplikazioa: bilera zuen audioarekin berreskuratuko da."
+          }
         }
       }
     },
@@ -3010,6 +4718,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Murmur closed and isn't recording"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Murmur itxi egin da eta ez dago grabatzen"
           }
         }
       }
@@ -3034,6 +4748,12 @@
             "state": "translated",
             "value": "%@ meeting"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@etako bilera"
+          }
         }
       }
     },
@@ -3056,6 +4776,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Important"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Garrantzitsua"
           }
         }
       }
@@ -3080,6 +4806,12 @@
             "state": "translated",
             "value": "Listening… start talking."
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entzuten… hasi hitz egiten."
+          }
         }
       }
     },
@@ -3102,6 +4834,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mark"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Markatu"
           }
         }
       }
@@ -3126,6 +4864,12 @@
             "state": "translated",
             "value": "Important moment"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une garrantzitsua"
+          }
         }
       }
     },
@@ -3148,6 +4892,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Notes"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oharrak"
           }
         }
       }
@@ -3172,6 +4922,12 @@
             "state": "translated",
             "value": "Pause"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pausatu"
+          }
         }
       }
     },
@@ -3194,6 +4950,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Photo"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Argazkia"
           }
         }
       }
@@ -3218,6 +4980,12 @@
             "state": "translated",
             "value": "Recording"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grabatzen"
+          }
         }
       }
     },
@@ -3240,6 +5008,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Resume"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jarraitu"
           }
         }
       }
@@ -3264,6 +5038,12 @@
             "state": "translated",
             "value": "Saving…"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gordetzen…"
+          }
         }
       }
     },
@@ -3286,6 +5066,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Speaker %@"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@. hizlaria"
           }
         }
       }
@@ -3310,6 +5096,12 @@
             "state": "translated",
             "value": "Stop"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gelditu"
+          }
         }
       }
     },
@@ -3332,6 +5124,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tap to stop"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sakatu gelditzeko"
           }
         }
       }
@@ -3356,6 +5154,12 @@
             "state": "translated",
             "value": "Transcript"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transkripzioa"
+          }
         }
       }
     },
@@ -3378,6 +5182,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "You"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zu"
           }
         }
       }
@@ -3402,6 +5212,12 @@
             "state": "translated",
             "value": "Discard Meeting"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baztertu bilera"
+          }
         }
       }
     },
@@ -3424,6 +5240,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Discard"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baztertu"
           }
         }
       }
@@ -3448,6 +5270,12 @@
             "state": "translated",
             "value": "It will stop and be deleted from the phone, with its audio and notes. This can't be undone."
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gelditu egingo da eta mugikorretik ezabatuko da, audioarekin eta oharrekin. Ezin da desegin."
+          }
         }
       }
     },
@@ -3470,6 +5298,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Discard the meeting?"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilera baztertu nahi duzu?"
           }
         }
       }
@@ -3494,6 +5328,12 @@
             "state": "translated",
             "value": "More Options"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aukera gehiago"
+          }
         }
       }
     },
@@ -3516,6 +5356,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Close Search"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Itxi bilaketa"
           }
         }
       }
@@ -3540,6 +5386,12 @@
             "state": "translated",
             "value": "No meeting says “%@”."
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ez dago «%@» dioen bilerarik."
+          }
         }
       }
     },
@@ -3562,6 +5414,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Searches titles, what was said and the notes."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Izenburuetan, esandakoan eta oharretan bilatzen du."
           }
         }
       }
@@ -3586,6 +5444,12 @@
             "state": "translated",
             "value": "Search meetings"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilatu bileretan"
+          }
         }
       }
     },
@@ -3608,6 +5472,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Search"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilatu"
           }
         }
       }
@@ -3632,6 +5502,12 @@
             "state": "translated",
             "value": "Send Anonymous Usage Statistics"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bidali erabilera-estatistika anonimoak"
+          }
         }
       }
     },
@@ -3654,6 +5530,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Which features are used, how long meetings last and which version and system you have, with no identifier. Never titles, text, names, notes or audio. They help us decide what to improve."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zer funtzio erabiltzen diren, bilerek zenbat irauten duten eta zer bertsio eta sistema duzun, identifikatzailerik gabe. Inoiz ez izenbururik, testurik, izenik, oharrik edo audiorik. Zer hobetu erabakitzen laguntzen digute."
           }
         }
       }
@@ -3678,6 +5560,12 @@
             "state": "translated",
             "value": "Appearance"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Itxura"
+          }
         }
       }
     },
@@ -3700,6 +5588,244 @@
           "stringUnit": {
             "state": "translated",
             "value": "Audio"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audioa"
+          }
+        }
+      }
+    },
+    "settings.basqueDelete": {
+      "extractionState": "manual",
+      "localizations": {
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esborra"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borrar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ezabatu"
+          }
+        }
+      }
+    },
+    "settings.basqueDownload": {
+      "extractionState": "manual",
+      "localizations": {
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descarrega"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descargar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deskargatu"
+          }
+        }
+      }
+    },
+    "settings.basqueDownloading": {
+      "extractionState": "manual",
+      "localizations": {
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baixant… %@ %%"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descargando… %@ %%"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloading… %@ %%"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deskargatzen… %@ %%"
+          }
+        }
+      }
+    },
+    "settings.basqueHint": {
+      "extractionState": "manual",
+      "localizations": {
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En proves. El model es baixa al telèfon quan tries «Euskera + castellà». El text surt sense puntuació, i l'ordinador hi fa el resum però no hi passa Whisper. Model de HiTZ, de la UPV/EHU."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En pruebas. El modelo se descarga en el teléfono cuando eliges «Euskera + castellano». El texto sale sin puntuación, y el ordenador hace el resumen pero no le pasa Whisper. Modelo de HiTZ, de la UPV/EHU."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In beta. The model downloads to the phone when you choose «Basque + Spanish». The text comes without punctuation, and the computer writes the summary but doesn't run Whisper on it. Model by HiTZ, at the UPV/EHU."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Probetan. Eredua telefonora deskargatzen da «Euskara + gaztelania» aukeratzen duzunean. Testua puntuaziorik gabe ateratzen da, eta ordenagailuak laburpena egiten du, baina ez du Whisperretik pasatzen. HiTZen eredua, UPV/EHUkoa."
+          }
+        }
+      }
+    },
+    "settings.basqueMissing": {
+      "extractionState": "manual",
+      "localizations": {
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No baixat · %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No descargado · %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not downloaded · %@"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deskargatu gabe · %@"
+          }
+        }
+      }
+    },
+    "settings.basqueModel": {
+      "extractionState": "manual",
+      "localizations": {
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model d'euskera"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modelo de euskera"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Basque model"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Euskararen eredua"
+          }
+        }
+      }
+    },
+    "settings.basqueReady": {
+      "extractionState": "manual",
+      "localizations": {
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Al telèfon · %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En el teléfono · %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On the phone · %@"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Telefonoan · %@"
+          }
+        }
+      }
+    },
+    "settings.basqueStop": {
+      "extractionState": "manual",
+      "localizations": {
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atura"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detener"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gelditu"
           }
         }
       }
@@ -3724,6 +5850,12 @@
             "state": "translated",
             "value": "Computer"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordenagailua"
+          }
         }
       }
     },
@@ -3746,6 +5878,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "Meetings go to it on their own when both are on the same network: the computer listens to them again with Whisper and writes the summary."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilerak bakarrik pasatuko dira hara sare berean daudenean: ordenagailuak Whisperrekin berriro entzuten ditu eta laburpena egiten du."
+          }
+        }
+      }
+    },
+    "settings.feedback": {
+      "extractionState": "manual",
+      "localizations": {
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envia un comentari"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviar un comentario"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send Feedback"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bidali iruzkin bat"
+          }
+        }
+      }
+    },
+    "settings.help": {
+      "extractionState": "manual",
+      "localizations": {
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajuda"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayuda"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Help"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laguntza"
           }
         }
       }
@@ -3770,6 +5966,12 @@
             "state": "translated",
             "value": "Keep the audio on the phone"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gorde audioa mugikorrean"
+          }
         }
       }
     },
@@ -3792,6 +5994,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "When off, the audio is deleted from the phone once the computer has all of it, to save space. The computer needs it to redo the meeting."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desaktibatuta, audioa mugikorretik ezabatzen da ordenagailuak oso-osorik duenean, lekua egiteko. Ordenagailuak behar du bilera berriro egiteko."
           }
         }
       }
@@ -3816,6 +6024,12 @@
             "state": "translated",
             "value": "Language"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hizkuntza"
+          }
         }
       }
     },
@@ -3838,6 +6052,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Automatic"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatikoa"
           }
         }
       }
@@ -3862,6 +6082,12 @@
             "state": "translated",
             "value": "Automatic uses a wired or USB microphone if there is one, otherwise the iPhone's. Bluetooth headphones only if you pick them: they only hear whoever is wearing them, not the room."
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatikoak kablez edo USB bidez konektatutako mikrofonoa erabiltzen du, eta, halakorik ez badago, iPhonearena. Bluetooth entzungailuak zuk aukeratzen badituzu bakarrik: daramatzana bakarrik entzuten dute, ez gela."
+          }
         }
       }
     },
@@ -3884,6 +6110,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Microphone"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mikrofonoa"
           }
         }
       }
@@ -3908,6 +6140,12 @@
             "state": "translated",
             "value": "Mode"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modua"
+          }
         }
       }
     },
@@ -3930,6 +6168,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dark"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iluna"
           }
         }
       }
@@ -3954,6 +6198,12 @@
             "state": "translated",
             "value": "Light"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Argia"
+          }
         }
       }
     },
@@ -3976,6 +6226,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "System"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sistema"
           }
         }
       }
@@ -4000,6 +6256,12 @@
             "state": "translated",
             "value": "Connect your computer"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konektatu ordenagailua"
+          }
         }
       }
     },
@@ -4022,6 +6284,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Text as you speak"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testua hitz egin ahala"
           }
         }
       }
@@ -4046,6 +6314,12 @@
             "state": "translated",
             "value": "Every %@ s"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ s-ro behin"
+          }
         }
       }
     },
@@ -4068,6 +6342,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Uses more battery"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bateria gehiago kontsumitzen du"
           }
         }
       }
@@ -4092,6 +6372,12 @@
             "state": "translated",
             "value": "Never"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inoiz ez"
+          }
         }
       }
     },
@@ -4114,6 +6400,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Meetings stay on your phone and on the computer you connect. They never go through any server."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilerak mugikorrean eta konektatzen duzun ordenagailuan geratzen dira. Ez dira inoiz zerbitzaririk igarotzen."
           }
         }
       }
@@ -4138,6 +6430,12 @@
             "state": "translated",
             "value": "Privacy"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pribatutasuna"
+          }
         }
       }
     },
@@ -4160,6 +6458,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Theme"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gaia"
           }
         }
       }
@@ -4184,6 +6488,12 @@
             "state": "translated",
             "value": "Settings"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ezarpenak"
+          }
         }
       }
     },
@@ -4206,6 +6516,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Transcription"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transkripzioa"
           }
         }
       }
@@ -4230,6 +6546,12 @@
             "state": "translated",
             "value": "All of “%@”'s lines are from"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«%@»(r)en esaldi guztiak honenak dira:"
+          }
         }
       }
     },
@@ -4252,6 +6574,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "For example, Laia"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adibidez, Laia"
           }
         }
       }
@@ -4276,6 +6604,12 @@
             "state": "translated",
             "value": "Speaker's name"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hizlariaren izena"
+          }
         }
       }
     },
@@ -4298,6 +6632,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rename…"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aldatu izena…"
           }
         }
       }
@@ -4322,6 +6662,41 @@
             "state": "translated",
             "value": "This line is from"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esaldi hau honena da:"
+          }
+        }
+      }
+    },
+    "start.downloading": {
+      "extractionState": "manual",
+      "localizations": {
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "baixant %@ %%"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "descargando %@ %%"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "downloading %@ %%"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "deskargatzen: %@ %%"
+          }
         }
       }
     },
@@ -4344,6 +6719,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Meeting language"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bileraren hizkuntza"
           }
         }
       }
@@ -4368,6 +6749,12 @@
             "state": "translated",
             "value": "More people in the room"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jende gehiago gelan"
+          }
         }
       }
     },
@@ -4390,6 +6777,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Just me"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ni bakarrik"
           }
         }
       }
@@ -4414,6 +6807,12 @@
             "state": "translated",
             "value": "At the microphone"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mikrofonoan"
+          }
         }
       }
     },
@@ -4436,6 +6835,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Computer: %@"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordenagailua: %@"
           }
         }
       }
@@ -4460,6 +6865,12 @@
             "state": "translated",
             "value": "Send meetings on their own"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bidali bilerak bakarrik"
+          }
         }
       }
     },
@@ -4482,6 +6893,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "When the phone and the computer are on the same network and Murmur is open on both."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mugikorra eta ordenagailua sare berean daudenean eta Murmur bietan irekita dagoenean."
           }
         }
       }
@@ -4506,6 +6923,12 @@
             "state": "translated",
             "value": "Couldn't sync: %@"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ezin izan da sinkronizatu: %@"
+          }
         }
       }
     },
@@ -4528,6 +6951,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Last sync"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Azken sinkronizazioa"
           }
         }
       }
@@ -4552,6 +6981,12 @@
             "state": "translated",
             "value": "Not yet"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oraindik ez"
+          }
         }
       }
     },
@@ -4574,6 +7009,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Not synced yet"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oraindik ez da sinkronizatu"
           }
         }
       }
@@ -4598,6 +7039,12 @@
             "state": "translated",
             "value": "This computer isn't connected any more. Connect it again with the QR code."
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordenagailu hau ez dago konektatuta jada. Konektatu berriro QR kodearekin."
+          }
         }
       }
     },
@@ -4620,6 +7067,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sync now"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sinkronizatu orain"
           }
         }
       }
@@ -4644,6 +7097,12 @@
             "state": "translated",
             "value": "Computer settings"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordenagailuaren ezarpenak"
+          }
         }
       }
     },
@@ -4666,6 +7125,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Synced %@"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sinkronizatuta: %@"
           }
         }
       }
@@ -4690,6 +7155,12 @@
             "state": "translated",
             "value": "Syncing…"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sinkronizatzen…"
+          }
         }
       }
     },
@@ -4712,6 +7183,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "To send: %@"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bidaltzeko: %@"
           }
         }
       }
@@ -4736,6 +7213,12 @@
             "state": "translated",
             "value": "To send"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bidaltzeko"
+          }
         }
       }
     },
@@ -4758,6 +7241,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Disconnect the computer"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deskonektatu ordenagailua"
           }
         }
       }
@@ -4782,6 +7271,12 @@
             "state": "translated",
             "value": "Meetings already there stay there. To connect it again you'll need the QR code."
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Han dauden bilerak han geratzen dira. Berriro konektatzeko, QR kodea beharko da."
+          }
         }
       }
     },
@@ -4804,6 +7299,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Can't find it on the network. Check it's on the same Wi-Fi and Murmur is open."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ez dut sarean aurkitzen. Egiaztatu wifi berean dagoela eta Murmur irekita dagoela."
           }
         }
       }
@@ -4828,6 +7329,12 @@
             "state": "translated",
             "value": "Up to date"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Egunean"
+          }
         }
       }
     },
@@ -4850,6 +7357,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Waiting for the final pass"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Azken pasadaren zain"
           }
         }
       }
@@ -4874,6 +7387,12 @@
             "state": "translated",
             "value": "Tag"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etiketa"
+          }
         }
       }
     },
@@ -4896,6 +7415,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Add “%@”"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gehitu «%@»"
           }
         }
       }
@@ -4920,6 +7445,12 @@
             "state": "translated",
             "value": "Done"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eginda"
+          }
         }
       }
     },
@@ -4942,6 +7473,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "To sort meetings by client or project. They're the same as on the computer."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilerak bezeroaren edo proiektuaren arabera antolatzeko. Ordenagailukoak berak dira."
           }
         }
       }
@@ -4966,6 +7503,12 @@
             "state": "translated",
             "value": "New tag"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etiketa berria"
+          }
         }
       }
     },
@@ -4988,6 +7531,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tags"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etiketak"
           }
         }
       }
@@ -5012,6 +7561,12 @@
             "state": "translated",
             "value": "Black and Acid"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beltza eta azidoa"
+          }
         }
       }
     },
@@ -5034,6 +7589,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Concrete and Red"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hormigoia eta gorria"
           }
         }
       }
@@ -5058,6 +7619,12 @@
             "state": "translated",
             "value": "Monochrome"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monokromoa"
+          }
         }
       }
     },
@@ -5080,6 +7647,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Record It Again"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grabatu berriro"
           }
         }
       }
@@ -5104,6 +7677,12 @@
             "state": "translated",
             "value": "This is biometric data: a print of how your voice sounds, not a recording. It stays only on this phone and never goes to the computer."
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datu biometrikoa da: zure ahotsa nola entzuten den adierazten duen aztarna bat, ez grabazio bat. Mugikor honetan bakarrik geratzen da eta ez da inoiz ordenagailura pasatzen."
+          }
         }
       }
     },
@@ -5126,6 +7705,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cancel"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utzi"
           }
         }
       }
@@ -5150,6 +7735,12 @@
             "state": "translated",
             "value": "Delete Your Voice…"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ezabatu zure ahotsa…"
+          }
         }
       }
     },
@@ -5172,6 +7763,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Delete"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ezabatu"
           }
         }
       }
@@ -5196,6 +7793,12 @@
             "state": "translated",
             "value": "Murmur will stop recognising you automatically. You can record it again whenever you like."
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Murmurrek ez zaitu automatikoki ezagutuko. Nahi duzunean grabatu dezakezu berriro."
+          }
         }
       }
     },
@@ -5218,6 +7821,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Delete your voice?"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zure ahotsa ezabatu nahi duzu?"
           }
         }
       }
@@ -5242,6 +7851,12 @@
             "state": "translated",
             "value": "Listening · read it aloud"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entzuten · irakurri ozen"
+          }
         }
       }
     },
@@ -5264,6 +7879,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Read a sentence and Murmur will know you as “You”, also when there are more of you in the room."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Irakurri esaldi bat eta Murmurrek «Zu» gisa ezagutuko zaitu, gelan jende gehiago zaudetenean ere."
           }
         }
       }
@@ -5288,6 +7909,12 @@
             "state": "translated",
             "value": "Not saved"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gorde gabe"
+          }
         }
       }
     },
@@ -5310,6 +7937,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Read the Sentence"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Irakurri esaldia"
           }
         }
       }
@@ -5334,6 +7967,12 @@
             "state": "translated",
             "value": "Press the button and read the sentence aloud."
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sakatu botoia eta irakurri esaldia ozen."
+          }
         }
       }
     },
@@ -5356,6 +7995,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Saved on %@"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gordeta: %@"
           }
         }
       }
@@ -5380,6 +8025,12 @@
             "state": "translated",
             "value": "Murmur knows you as “You” in every meeting you record with this phone, also when there are more of you in the room."
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Murmurrek «Zu» gisa ezagutzen zaitu mugikor honekin grabatzen dituzun bilera guztietan, gelan jende gehiago zaudetenean ere."
+          }
         }
       }
     },
@@ -5402,6 +8053,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Saving…"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gordetzen…"
           }
         }
       }
@@ -5426,6 +8083,12 @@
             "state": "translated",
             "value": "Good morning. I'm the one who uses this phone, and this is my voice when I speak in a meeting."
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Egun on. Mugikor hau erabiltzen dudana naiz, eta hau da nire ahotsa bilera batean hitz egiten dudanean."
+          }
         }
       }
     },
@@ -5449,6 +8112,12 @@
             "state": "translated",
             "value": "Stop"
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gelditu"
+          }
         }
       }
     },
@@ -5471,6 +8140,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your Voice"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zure ahotsa"
           }
         }
       }

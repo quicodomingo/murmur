@@ -132,6 +132,11 @@ final class Store: ObservableObject {
     @Published var toast: Toast?
     /// Recordings cut off (the app closed or killed in the middle) being made meetings again.
     @Published var recovering = 0
+    /// The Basque model (not in the app: it's downloaded when someone picks Euskera + castellà).
+    @Published var basque: ModelStatus?
+    @Published var downloadingBasque = false
+    private var basqueStopped = false
+    private var defaultsObserver: NSObjectProtocol?
     /// Sync runs on its own queue: it can take a while (the audio), and the recording can't wait.
     let syncQueue = DispatchQueue(label: "murmur.sync", qos: .utility)
     /// The lock screen's Atura was tapped once: a second tap within 4 s stops.
@@ -158,11 +163,20 @@ final class Store: ObservableObject {
         reload()
         // The models load in the background, so the first recording starts at once.
         let engine = engine
-        queue.async { try? engine?.prepare() }
+        let language = language
+        queue.async { try? engine?.prepare(language: language) }
+        basque = engine?.modelStatus(language: "eu-es")
+        // Picking Euskera + castellà anywhere (the start options, Configuració, the onboarding)
+        // starts its download.
+        defaultsObserver = NotificationCenter.default.addObserver(forName: UserDefaults.didChangeNotification, object: nil, queue: .main) { [weak self] _ in
+            Task { @MainActor in self?.languageChanged() }
+        }
         // A Live Activity left from a recording this process never had (the app was killed in the
         // middle): its buttons would reach nothing.
         Self.endStaleActivities()
         recoverUnfinished()
+        // Comments that couldn't go without a connection (Feedback.swift).
+        Task { await Feedback.Outbox.flush() }
         // The Live Activity's buttons (lock screen, Dynamic Island) land here.
         RecordingControls.handler = { [weak self] command in
             guard let self else { return }
@@ -194,6 +208,72 @@ final class Store: ObservableObject {
             stopArmed = false
             updateActivity()
         }
+    }
+
+    // MARK: The Basque model
+
+    private var lastLanguage = UserDefaults.standard.string(forKey: "language") ?? "ca-es"
+
+    private func languageChanged() {
+        let now = language
+        guard now != lastLanguage else { return }
+        lastLanguage = now
+        if now == "eu-es", basque?.installed == false { downloadBasque() }
+        let engine = engine
+        queue.async { try? engine?.prepare(language: now) }
+    }
+
+    /// Downloads the Basque model (142 MB), resuming where it stopped; the progress comes from
+    /// what's on disk, read twice a second.
+    func downloadBasque() {
+        guard let engine, !downloadingBasque, basque?.installed != true else { return }
+        downloadingBasque = true
+        basqueStopped = false
+        // A model can be downloaded again: it doesn't go into the phone's iCloud backup.
+        var folder = dataDir.appendingPathComponent("models", isDirectory: true)
+        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        var values = URLResourceValues()
+        values.isExcludedFromBackup = true
+        try? folder.setResourceValues(values)
+        let poll = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: true) { [weak self] _ in
+            Task { @MainActor in self?.basque = self?.engine?.modelStatus(language: "eu-es") }
+        }
+        DispatchQueue.global(qos: .utility).async { [weak self] in
+            let failed = (try? engine.downloadModel(language: "eu-es")) == nil
+            Task { @MainActor in
+                guard let self else { return }
+                poll.invalidate()
+                self.downloadingBasque = false
+                self.basque = engine.modelStatus(language: "eu-es")
+                if self.basque?.installed == true {
+                    Analytics.track("model_downloaded", ["model": "basque"])
+                    let language = self.language
+                    self.queue.async { try? engine.prepare(language: language) }
+                    // Recordings in Basque cut off before it was here.
+                    self.recoverUnfinished()
+                } else if failed && !self.basqueStopped {
+                    self.error = L("language.failed")
+                }
+            }
+        }
+    }
+
+    /// How much of it is on the phone, as "34".
+    var basquePercent: String {
+        guard let b = basque, b.bytes > 0 else { return "0" }
+        return String(Int(Double(b.downloaded) / Double(b.bytes) * 100))
+    }
+
+    func stopBasqueDownload() {
+        basqueStopped = true
+        engine?.cancelModelDownload()
+    }
+
+    /// Frees the phone of it; meetings in Basque go back to Catalan and Spanish.
+    func deleteBasque() {
+        try? engine?.deleteModel(language: "eu-es")
+        basque = engine?.modelStatus(language: "eu-es")
+        if language == "eu-es" { UserDefaults.standard.set("ca-es", forKey: "language") }
     }
 
     /// Recordings whose meeting was never saved: the same live transcription runs over their
@@ -302,6 +382,12 @@ final class Store: ObservableObject {
         let allowed = Microphone.simulated != nil ? true : await AVAudioApplication.requestRecordPermission()
         guard allowed else {
             error = L("mic.denied")
+            return false
+        }
+        // Basque until its model is here: it can't transcribe.
+        if language == "eu-es", basque?.installed != true {
+            error = L("language.notReady")
+            if !downloadingBasque { downloadBasque() }
             return false
         }
         let time = Date().formatted(date: .omitted, time: .shortened)

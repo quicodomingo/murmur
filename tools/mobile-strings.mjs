@@ -1,10 +1,10 @@
 // The phone apps' texts come from the same place as the computer's: app/src/locales/<lang>/mobile.json
-// (Catalan is the source; check-locales keeps the three in step). This writes the iOS String
+// (Catalan is the source; check-locales keeps the four in step). This writes the iOS String
 // Catalog from them, with {{placeholders}} turned into %@ in the order they appear.
 //   node tools/mobile-strings.mjs
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
-const LANGS = ["ca", "es", "en"];
+const LANGS = ["ca", "es", "en", "eu"];
 const root = new URL("../", import.meta.url).pathname;
 const out = `${root}mobile/ios/Murmur/Resources/Localizable.xcstrings`;
 
@@ -16,7 +16,8 @@ const flatten = (obj, prefix = "", acc = {}) => {
   }
   return acc;
 };
-const toIOS = (s) => s.replace(/\{\{\s*[\w.]+\s*\}\}/g, "%@");
+// With placeholders the text goes through String(format:), where a literal % is %%.
+const toIOS = (s) => (/\{\{\s*[\w.]+\s*\}\}/.test(s) ? s.replace(/%/g, "%%") : s).replace(/\{\{\s*[\w.]+\s*\}\}/g, "%@");
 
 const byLang = Object.fromEntries(LANGS.map((l) => [l, flatten(JSON.parse(readFileSync(`${root}app/src/locales/${l}/mobile.json`, "utf8")))]));
 const strings = {};
@@ -39,7 +40,7 @@ writeFileSync(out.replace("Localizable", "InfoPlist"), JSON.stringify({ sourceLa
 console.log(`${Object.keys(strings).length} strings → ${out.replace(root, "")}`);
 
 // Android: res/values*/strings.xml. English is the default (phones in any other language), with
-// Catalan and Spanish beside it. Keys lose their dots ("home.empty" → "home_empty"), placeholders
+// Catalan, Spanish and Basque beside it. Keys lose their dots ("home.empty" → "home_empty"), placeholders
 // become %1$s, %2$s… and the iOS-only texts (infoPlist.*) stay out.
 const androidRes = `${root}mobile/android/app/src/main/res`;
 const toAndroidName = (key) => key.replace(/[^A-Za-z0-9_]/g, "_");
@@ -57,7 +58,7 @@ const toAndroid = (s) => {
   return { value, formatted: !hasArgs && s.includes("%") ? ' formatted="false"' : "" };
 };
 const androidKeys = Object.keys(byLang.ca).filter((k) => !k.startsWith("infoPlist.")).sort();
-for (const [lang, dir] of [["en", "values"], ["ca", "values-ca"], ["es", "values-es"]]) {
+for (const [lang, dir] of [["en", "values"], ["ca", "values-ca"], ["es", "values-es"], ["eu", "values-eu"]]) {
   const lines = androidKeys.map((k) => {
     const { value, formatted } = toAndroid(byLang[lang][k] ?? byLang.ca[k]);
     return `    <string name="${toAndroidName(k)}"${formatted}>${value}</string>`;

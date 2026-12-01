@@ -21,6 +21,12 @@
             "state": "translated",
             "value": "Murmur uses the camera only to read your computer's QR code."
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Murmurrek kamera ordenagailuaren QR kodea irakurtzeko bakarrik erabiltzen du."
+          }
         }
       }
     },
@@ -44,6 +50,12 @@
             "state": "translated",
             "value": "Murmur looks for your computer on the local network to pass it your meetings, encrypted."
           }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Murmurrek zure ordenagailua bilatzen du sare lokalean, bilerak hara pasatzeko, zifratuta."
+          }
         }
       }
     },
@@ -66,6 +78,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Murmur listens to the microphone to transcribe the meeting. Everything stays on your phone."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Murmurrek mikrofonoa entzuten du bilera transkribatzeko. Dena mugikorrean geratzen da."
           }
         }
       }

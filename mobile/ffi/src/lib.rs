@@ -5,7 +5,7 @@
 //! Swift (and later Kotlin) see one object, `Murmur`: the list of meetings, and a recording that
 //! starts, takes the microphone's 16 kHz samples and stops into a saved meeting.
 
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 use std::sync::Mutex;
 use std::time::{SystemTime, UNIX_EPOCH};
 
@@ -54,6 +54,31 @@ pub enum MurmurError {
     /// A sync is already running.
     #[error("already syncing")]
     Busy,
+    /// The meeting's language needs a model that isn't on the phone yet (Basque: `download_model`).
+    #[error("the model for this language isn't downloaded")]
+    ModelMissing,
+}
+
+/// The live model of a meeting in `language` on the phone: Basque has its own; everything else
+/// goes through AINA's Conformer, the one in the app (the phone has no English model).
+fn phone_model(language: &str) -> LiveModel {
+    if language == "eu-es" { LiveModel::Basque } else { LiveModel::CatalanSpanish }
+}
+
+/// What a language needs downloaded, if anything.
+fn download_for(language: &str) -> Option<&'static murmur_core::models::OptionalModel> {
+    (phone_model(language) == LiveModel::Basque).then_some(&murmur_core::models::BASQUE_INT8)
+}
+
+/// A language's model on this phone, for the language menu.
+#[derive(uniffi::Record)]
+pub struct ModelStatus {
+    /// It has to be downloaded (Basque); false: it's in the app.
+    pub downloadable: bool,
+    pub installed: bool,
+    pub bytes: u64,
+    /// On the phone so far (a download stopped halfway carries on from here).
+    pub downloaded: u64,
 }
 
 impl From<anyhow::Error> for MurmurError {
@@ -145,7 +170,10 @@ unsafe impl Send for Live {}
 pub struct Murmur {
     models_dir: PathBuf,
     data_dir: PathBuf,
-    models: Mutex<Option<SharedModels>>,
+    /// The live models loaded, one per kind (the app's Conformer and, if used, Basque).
+    models: Mutex<Vec<(LiveModel, SharedModels)>>,
+    /// Set to stop a model download (it carries on next time).
+    cancel_download: std::sync::atomic::AtomicBool,
     db: Mutex<Db>,
     live: Mutex<Option<Live>>,
     /// Held while syncing with the computer: one sync at a time.
@@ -172,12 +200,49 @@ impl Murmur {
     pub fn new(models_dir: String, data_dir: String) -> Result<std::sync::Arc<Self>> {
         let data_dir = PathBuf::from(data_dir);
         let db = Db::open(&data_dir.join("murmur.db"))?;
-        Ok(std::sync::Arc::new(Self { models_dir: PathBuf::from(models_dir), data_dir, models: Mutex::new(None), db: Mutex::new(db), live: Mutex::new(None), syncing: Mutex::new(()) }))
+        Ok(std::sync::Arc::new(Self { models_dir: PathBuf::from(models_dir), data_dir, models: Mutex::new(vec![]), cancel_download: Default::default(), db: Mutex::new(db), live: Mutex::new(None), syncing: Mutex::new(()) }))
     }
 
-    /// Loads the models now (they load on the first recording otherwise): about half a second.
-    pub fn prepare(&self) -> Result<()> {
-        self.models().map(|_| ())
+    /// Loads the models for meetings in `language` now (they load on the first recording
+    /// otherwise): about half a second. Nothing if its model isn't downloaded.
+    pub fn prepare(&self, language: String) -> Result<()> {
+        match self.models_for(&language) {
+            Err(MurmurError::ModelMissing) => Ok(()),
+            other => other.map(|_| ()),
+        }
+    }
+
+    /// Whether meetings in `language` can be recorded now, or its model has to be downloaded.
+    pub fn model_status(&self, language: String) -> ModelStatus {
+        match download_for(&language) {
+            None => ModelStatus { downloadable: false, installed: true, bytes: 0, downloaded: 0 },
+            Some(model) => {
+                let s = model.status(&self.downloaded_models());
+                ModelStatus { downloadable: true, installed: s.installed, bytes: s.bytes, downloaded: s.downloaded }
+            }
+        }
+    }
+
+    /// Downloads the model of `language` (Basque), resuming a partial one and checking each
+    /// file's SHA-256. Blocks until it's done, fails, or `cancel_model_download` stops it; the
+    /// app follows it with `model_status`.
+    pub fn download_model(&self, language: String) -> Result<()> {
+        let Some(model) = download_for(&language) else { return Ok(()) };
+        self.cancel_download.store(false, std::sync::atomic::Ordering::SeqCst);
+        model.download(&self.downloaded_models(), &self.cancel_download, |_, _| {}).map_err(Into::into)
+    }
+
+    pub fn cancel_model_download(&self) {
+        self.cancel_download.store(true, std::sync::atomic::Ordering::SeqCst);
+    }
+
+    /// Frees the phone of the model of `language` (Configuració). If it's loaded, it stays usable
+    /// until the app closes.
+    pub fn delete_model(&self, language: String) -> Result<()> {
+        if let Some(model) = download_for(&language) {
+            model.delete(&self.downloaded_models())?;
+        }
+        Ok(())
     }
 
     /// The meetings, newest first.
@@ -319,7 +384,7 @@ impl Murmur {
     /// it's only the user: one speaker), and how often the provisional text is redone (0: never).
     /// Returns the meeting's id.
     pub fn start(&self, title: String, language: String, more_in_room: bool, partial_every: f32) -> Result<String> {
-        let models = self.models()?;
+        let models = self.models_for(&language)?;
         let created = now_ms();
         let id = format!("phone-{}", created as u64);
         let audio = self.data_dir.join("recordings").join(format!("{id}.ogg"));
@@ -368,7 +433,7 @@ impl Murmur {
             let _ = std::fs::remove_file(&audio);
             return Ok(false);
         }
-        let models = self.models()?;
+        let models = self.models_for(&language)?;
         let whole = audio.with_extension("ogg.recovered");
         let mut pipeline = self.pipeline(models, more_in_room, Some(Recorder::create(&whole, 1)?))?;
         let mut events = vec![];
@@ -531,14 +596,32 @@ impl Murmur {
         Ok(())
     }
 
+    /// The app's Conformer (the voice, and meetings in every language but Basque).
     fn models(&self) -> Result<&'static Models> {
-        let mut slot = lock(&self.models);
-        if let Some(SharedModels(m)) = slot.as_ref() {
+        self.models_for("ca-es")
+    }
+
+    /// Where downloaded models go: in the data folder, as the app's own can't change.
+    pub(crate) fn downloaded_models(&self) -> PathBuf {
+        self.data_dir.join("models")
+    }
+
+    /// The live models for meetings in `language`, loaded once and kept (each one is ~150 MB in
+    /// memory, so Basque only loads when someone records in it).
+    fn models_for(&self, language: &str) -> Result<&'static Models> {
+        let kind = phone_model(language);
+        let mut loaded = lock(&self.models);
+        if let Some((_, SharedModels(m))) = loaded.iter().find(|(k, _)| *k == kind) {
             return Ok(m);
         }
-        let loaded: &'static Models = Box::leak(Box::new(Models::load_with(Path::new(&self.models_dir), LiveModel::CatalanSpanish, load_options())?));
-        *slot = Some(SharedModels(loaded));
-        Ok(loaded)
+        let asr_root = match download_for(language) {
+            Some(model) if !model.installed(&self.downloaded_models()) => return Err(MurmurError::ModelMissing),
+            Some(_) => self.downloaded_models(),
+            None => self.models_dir.clone(),
+        };
+        let models: &'static Models = Box::leak(Box::new(Models::load_split(&self.models_dir, &asr_root, kind, load_options())?));
+        loaded.push((kind, SharedModels(models)));
+        Ok(models)
     }
 }
 
@@ -595,6 +678,22 @@ mod tests {
         // Too short to hold anything: gone, without loading the models.
         assert!(!m.recover_recording("phone-2000".into(), "Reunió".into(), "ca".into(), true).unwrap());
         assert!(m.unfinished_recordings().unwrap().is_empty());
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn basque_waits_for_its_model() {
+        let dir = std::env::temp_dir().join(format!("murmur-mobile-basque-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let m = Murmur::new("/nowhere".into(), dir.to_string_lossy().into_owned()).unwrap();
+        // Catalan and Spanish come with the app; Basque is downloaded, 142 MB.
+        assert!(!m.model_status("ca-es".into()).downloadable);
+        let eu = m.model_status("eu-es".into());
+        assert!(eu.downloadable && !eu.installed && eu.downloaded == 0);
+        assert_eq!(eu.bytes, 141_801_357);
+        assert!(matches!(m.start("Bilera".into(), "eu-es".into(), true, 0.0), Err(MurmurError::ModelMissing)));
+        // Preparing for it isn't an error: it just waits.
+        assert!(m.prepare("eu-es".into()).is_ok());
         let _ = std::fs::remove_dir_all(&dir);
     }
 

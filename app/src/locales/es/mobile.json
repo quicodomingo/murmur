@@ -23,7 +23,11 @@
     "ca": "Catalán",
     "es": "Castellano",
     "caEs": "Catalán + castellano",
-    "en": "Inglés"
+    "en": "Inglés",
+    "euEs": "Euskera + castellano",
+    "beta": "Beta",
+    "notReady": "El modelo de euskera aún no está en el teléfono. Cuando acabe de descargarse, ya podrás grabar en euskera.",
+    "failed": "No se ha podido descargar el modelo de euskera. Vuelve a intentarlo con conexión."
   },
   "rec": {
     "defaultTitle": "Reunión de las {{time}}",
@@ -101,7 +105,17 @@
     "modeDark": "Oscuro",
     "analytics": "Enviar estadísticas de uso anónimas",
     "analyticsHint": "Qué funciones se usan, cuánto duran las reuniones y qué versión y sistema tienes, sin ningún identificador. Nunca títulos, texto, nombres, notas ni audio. Nos ayudan a decidir qué mejorar.",
-    "privacySection": "Privacidad"
+    "privacySection": "Privacidad",
+    "basqueModel": "Modelo de euskera",
+    "basqueReady": "En el teléfono · {{size}}",
+    "basqueDownloading": "Descargando… {{percent}} %",
+    "basqueMissing": "No descargado · {{size}}",
+    "basqueDownload": "Descargar",
+    "basqueStop": "Detener",
+    "basqueDelete": "Borrar",
+    "basqueHint": "En pruebas. El modelo se descarga en el teléfono cuando eliges «Euskera + castellano». El texto sale sin puntuación, y el ordenador hace el resumen pero no le pasa Whisper. Modelo de HiTZ, de la UPV/EHU.",
+    "help": "Ayuda",
+    "feedback": "Enviar un comentario"
   },
   "mic": {
     "denied": "Murmur necesita el micrófono para grabar. Actívalo en Ajustes › Murmur."
@@ -115,7 +129,8 @@
     "languageTitle": "Idioma de la reunión",
     "roomTitle": "En el micrófono",
     "onlyMe": "Solo yo",
-    "moreInRoom": "Más gente en la sala"
+    "moreInRoom": "Más gente en la sala",
+    "downloading": "descargando {{percent}} %"
   },
   "speakers": {
     "rename": "Cambiar el nombre…",
@@ -290,5 +305,41 @@
     "channelName": "Grabación en curso",
     "channelText": "La notificación fija mientras Murmur graba una reunión, con Marca, Pausa y Detener.",
     "loading": "Preparando Murmur…"
+  },
+  "feedback": {
+    "title": "Enviar un comentario",
+    "intro": "Lo lee Quico, que hace Murmur. Cada mensaje ayuda a decidir qué se hace después.",
+    "kinds": {
+      "bug": "Algo no va",
+      "idea": "Una idea",
+      "other": "Otra cosa"
+    },
+    "question": {
+      "bug": "¿Qué ha pasado?",
+      "idea": "¿Qué te gustaría?",
+      "other": "¿Qué nos quieres decir?"
+    },
+    "placeholder": {
+      "bug": "Qué hacías, qué esperabas que pasara y qué ha pasado. Si pasa siempre, cómo se repite.",
+      "idea": "Qué te gustaría que hiciera Murmur, y para qué te serviría.",
+      "other": "Lo que quieras."
+    },
+    "email": "Tu correo (opcional)",
+    "emailPlaceholder": "nombre@ejemplo.es",
+    "emailHint": "Solo para responderte. Si lo dejas vacío, el mensaje llega sin saber quién lo envía.",
+    "goesWith": "Se añade: {{details}}",
+    "never": "Nunca nada de las reuniones: ni títulos, ni texto, ni nombres, ni audio.",
+    "tooShort": "Un poco más, por favor",
+    "send": "Enviar",
+    "sending": "Enviando…",
+    "cancel": "Cancelar",
+    "close": "Cerrar",
+    "sentTitle": "Gracias, ya ha llegado",
+    "sentText": "Lo leo todo, aunque no siempre pueda responder.",
+    "sentWithEmail": "Lo leo todo. Si hace falta, te responderé al correo que has dejado.",
+    "queuedTitle": "Se enviará cuando haya conexión",
+    "queuedText": "Ahora el teléfono no tiene conexión. El mensaje se queda aquí y se enviará solo la próxima vez que abras Murmur con conexión.",
+    "tooMany": "Has enviado unos cuantos seguidos. Espera un rato y vuelve a intentarlo.",
+    "failed": "No se ha podido enviar. Vuelve a intentarlo dentro de un rato."
   }
 }

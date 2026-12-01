@@ -36,6 +36,6 @@ Després, l'adreça del Worker va a `URL_DEFAULT` de `app/src-tauri/src/feedback
 
 Per llegir-los tots: `npx wrangler d1 execute murmur-feedback --remote --command "SELECT created_at, kind, app, message FROM feedback ORDER BY created_at DESC LIMIT 20"`.
 
-## Al mòbil (pendent)
+## Al mòbil
 
-Un full a Configuració › Ajuda amb els mateixos tres tipus i el mateix Worker (`app: "iphone 1.1"`), sense registre a la primera versió.
+Des de la 1.2 de l'iPhone: un full a Configuració › Ajuda (`mobile/ios/Murmur/Sources/Feedback.swift`) amb els mateixos tres tipus, el missatge i el correu opcional, al mateix Worker (`app: "iphone 1.2"`), sense registre. Hi va el sistema, el model de telèfon (`iPhone15,2`), la memòria i la llengua de la interfície, i la línia del full diu exactament què. Sense connexió es desa a `feedback-outbox/` i s'envia en tornar a obrir l'app.

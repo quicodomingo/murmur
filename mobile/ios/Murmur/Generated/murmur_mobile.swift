@@ -481,6 +481,22 @@ fileprivate struct FfiConverterUInt32: FfiConverterPrimitive {
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
+fileprivate struct FfiConverterUInt64: FfiConverterPrimitive {
+    typealias FfiType = UInt64
+    typealias SwiftType = UInt64
+
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> UInt64 {
+        return try lift(readInt(&buf))
+    }
+
+    public static func write(_ value: SwiftType, into buf: inout [UInt8]) {
+        writeInt(&buf, lower(value))
+    }
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
 fileprivate struct FfiConverterInt64: FfiConverterPrimitive {
     typealias FfiType = Int64
     typealias SwiftType = Int64
@@ -619,7 +635,15 @@ fileprivate struct FfiConverterData: FfiConverterRustBuffer {
 
 public protocol MurmurProtocol: AnyObject, Sendable {
     
+    func cancelModelDownload() 
+    
     func deleteMeeting(id: String) throws 
+    
+    /**
+     * Frees the phone of the model of `language` (Configuració). If it's loaded, it stays usable
+     * until the app closes.
+     */
+    func deleteModel(language: String) throws 
     
     func deleteVoice() throws 
     
@@ -627,6 +651,13 @@ public protocol MurmurProtocol: AnyObject, Sendable {
      * Throws the recording away: nothing is saved, and its audio and photos are deleted.
      */
     func discard() throws 
+    
+    /**
+     * Downloads the model of `language` (Basque), resuming a partial one and checking each
+     * file's SHA-256. Blocks until it's done, fails, or `cancel_model_download` stops it; the
+     * app follows it with `model_status`.
+     */
+    func downloadModel(language: String) throws 
     
     /**
      * Makes and saves the print from the user reading the sentence. Fails (translated) with too
@@ -655,9 +686,15 @@ public protocol MurmurProtocol: AnyObject, Sendable {
     func mergeSpeakers(id: String, from: Int64, into: Int64) throws 
     
     /**
-     * Loads the models now (they load on the first recording otherwise): about half a second.
+     * Whether meetings in `language` can be recorded now, or its model has to be downloaded.
      */
-    func prepare() throws 
+    func modelStatus(language: String)  -> ModelStatus
+    
+    /**
+     * Loads the models for meetings in `language` now (they load on the first recording
+     * otherwise): about half a second. Nothing if its model isn't downloaded.
+     */
+    func prepare(language: String) throws 
     
     /**
      * 16 kHz mono samples from the microphone.
@@ -837,11 +874,32 @@ public convenience init(modelsDir: String, dataDir: String)throws  {
     
 
     
+open func cancelModelDownload()  {try! rustCall() {
+        uniffiCallStatus in
+    uniffi_murmur_mobile_fn_method_murmur_cancel_model_download(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+}
+}
+    
 open func deleteMeeting(id: String)throws   {try rustCallWithError(FfiConverterTypeMurmurError_lift) {
         uniffiCallStatus in
     uniffi_murmur_mobile_fn_method_murmur_delete_meeting(
             self.uniffiCloneHandle(),
         FfiConverterString.lower(id),uniffiCallStatus
+    )
+}
+}
+    
+    /**
+     * Frees the phone of the model of `language` (Configuració). If it's loaded, it stays usable
+     * until the app closes.
+     */
+open func deleteModel(language: String)throws   {try rustCallWithError(FfiConverterTypeMurmurError_lift) {
+        uniffiCallStatus in
+    uniffi_murmur_mobile_fn_method_murmur_delete_model(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(language),uniffiCallStatus
     )
 }
 }
@@ -861,6 +919,20 @@ open func discard()throws   {try rustCallWithError(FfiConverterTypeMurmurError_l
         uniffiCallStatus in
     uniffi_murmur_mobile_fn_method_murmur_discard(
             self.uniffiCloneHandle(),uniffiCallStatus
+    )
+}
+}
+    
+    /**
+     * Downloads the model of `language` (Basque), resuming a partial one and checking each
+     * file's SHA-256. Blocks until it's done, fails, or `cancel_model_download` stops it; the
+     * app follows it with `model_status`.
+     */
+open func downloadModel(language: String)throws   {try rustCallWithError(FfiConverterTypeMurmurError_lift) {
+        uniffiCallStatus in
+    uniffi_murmur_mobile_fn_method_murmur_download_model(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(language),uniffiCallStatus
     )
 }
 }
@@ -931,12 +1003,27 @@ open func mergeSpeakers(id: String, from: Int64, into: Int64)throws   {try rustC
 }
     
     /**
-     * Loads the models now (they load on the first recording otherwise): about half a second.
+     * Whether meetings in `language` can be recorded now, or its model has to be downloaded.
      */
-open func prepare()throws   {try rustCallWithError(FfiConverterTypeMurmurError_lift) {
+open func modelStatus(language: String) -> ModelStatus  {
+    return try!  FfiConverterTypeModelStatus_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_murmur_mobile_fn_method_murmur_model_status(
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(language),uniffiCallStatus
+    )
+})
+}
+    
+    /**
+     * Loads the models for meetings in `language` now (they load on the first recording
+     * otherwise): about half a second. Nothing if its model isn't downloaded.
+     */
+open func prepare(language: String)throws   {try rustCallWithError(FfiConverterTypeMurmurError_lift) {
         uniffiCallStatus in
     uniffi_murmur_mobile_fn_method_murmur_prepare(
-            self.uniffiCloneHandle(),uniffiCallStatus
+            self.uniffiCloneHandle(),
+        FfiConverterString.lower(language),uniffiCallStatus
     )
 }
 }
@@ -1591,6 +1678,83 @@ public func FfiConverterTypeMeetingRow_lower(_ value: MeetingRow) -> RustBuffer 
 
 
 /**
+ * A language's model on this phone, for the language menu.
+ */
+public struct ModelStatus: Equatable, Hashable {
+    /**
+     * It has to be downloaded (Basque); false: it's in the app.
+     */
+    public var downloadable: Bool
+    public var installed: Bool
+    public var bytes: UInt64
+    /**
+     * On the phone so far (a download stopped halfway carries on from here).
+     */
+    public var downloaded: UInt64
+
+    // Default memberwise initializers are never public by default, so we
+    // declare one manually.
+    public init(
+        /**
+         * It has to be downloaded (Basque); false: it's in the app.
+         */downloadable: Bool, installed: Bool, bytes: UInt64, 
+        /**
+         * On the phone so far (a download stopped halfway carries on from here).
+         */downloaded: UInt64) {
+        self.downloadable = downloadable
+        self.installed = installed
+        self.bytes = bytes
+        self.downloaded = downloaded
+    }
+
+    
+
+    
+}
+
+#if compiler(>=6)
+extension ModelStatus: Sendable {}
+#endif
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public struct FfiConverterTypeModelStatus: FfiConverterRustBuffer {
+    public static func read(from buf: inout (data: Data, offset: Data.Index)) throws -> ModelStatus {
+        return
+            try ModelStatus(
+                downloadable: FfiConverterBool.read(from: &buf), 
+                installed: FfiConverterBool.read(from: &buf), 
+                bytes: FfiConverterUInt64.read(from: &buf), 
+                downloaded: FfiConverterUInt64.read(from: &buf)
+        )
+    }
+
+    public static func write(_ value: ModelStatus, into buf: inout [UInt8]) {
+        FfiConverterBool.write(value.downloadable, into: &buf)
+        FfiConverterBool.write(value.installed, into: &buf)
+        FfiConverterUInt64.write(value.bytes, into: &buf)
+        FfiConverterUInt64.write(value.downloaded, into: &buf)
+    }
+}
+
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeModelStatus_lift(_ buf: RustBuffer) throws -> ModelStatus {
+    return try FfiConverterTypeModelStatus.lift(buf)
+}
+
+#if swift(>=5.8)
+@_documentation(visibility: private)
+#endif
+public func FfiConverterTypeModelStatus_lower(_ value: ModelStatus) -> RustBuffer {
+    return FfiConverterTypeModelStatus.lower(value)
+}
+
+
+/**
  * What's in a pairing code, to show before pairing.
  */
 public struct PairingCodeInfo: Equatable, Hashable {
@@ -1921,6 +2085,10 @@ enum MurmurError: Swift.Error, Equatable, Hashable, Foundation.LocalizedError {
      * A sync is already running.
      */
     case Busy
+    /**
+     * The meeting's language needs a model that isn't on the phone yet (Basque: `download_model`).
+     */
+    case ModelMissing
 
     
 
@@ -1958,6 +2126,7 @@ public struct FfiConverterTypeMurmurError: FfiConverterRustBuffer {
         case 4: return .Unreachable
         case 5: return .NotPaired
         case 6: return .Busy
+        case 7: return .ModelMissing
 
          default: throw UniffiInternalError.unexpectedEnumCase
         }
@@ -1993,6 +2162,10 @@ public struct FfiConverterTypeMurmurError: FfiConverterRustBuffer {
         
         case .Busy:
             writeInt(&buf, Int32(6))
+        
+        
+        case .ModelMissing:
+            writeInt(&buf, Int32(7))
         
         }
     }
@@ -2253,13 +2426,22 @@ private let initializationResult: InitializationResult = {
     if (uniffi_murmur_mobile_checksum_func_read_pairing_code() != 22571) {
         return InitializationResult.apiChecksumMismatch
     }
+    if (uniffi_murmur_mobile_checksum_method_murmur_cancel_model_download() != 32271) {
+        return InitializationResult.apiChecksumMismatch
+    }
     if (uniffi_murmur_mobile_checksum_method_murmur_delete_meeting() != 57961) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_murmur_mobile_checksum_method_murmur_delete_model() != 47697) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_murmur_mobile_checksum_method_murmur_delete_voice() != 13459) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_murmur_mobile_checksum_method_murmur_discard() != 35759) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_murmur_mobile_checksum_method_murmur_download_model() != 813) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_murmur_mobile_checksum_method_murmur_enroll_voice() != 22361) {
@@ -2277,7 +2459,10 @@ private let initializationResult: InitializationResult = {
     if (uniffi_murmur_mobile_checksum_method_murmur_merge_speakers() != 56595) {
         return InitializationResult.apiChecksumMismatch
     }
-    if (uniffi_murmur_mobile_checksum_method_murmur_prepare() != 7086) {
+    if (uniffi_murmur_mobile_checksum_method_murmur_model_status() != 35549) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_murmur_mobile_checksum_method_murmur_prepare() != 32804) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_murmur_mobile_checksum_method_murmur_push() != 881) {

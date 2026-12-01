@@ -144,7 +144,8 @@ Entre reunions (bloc 5):
   - [x] Les llicències noves a «Quant a» (HiTZ).
   - [x] A l'app, en proves (0.19.2): «Euskera + castellà», amb el model a `quicodomingo/murmur-models`, sense Whisper i sense puntuació.
   - [x] La interfície de l'ordinador en euskera (0.19.2), traduïda amb un model de llenguatge.
-  - [ ] Que la revisi algú que en sàpiga, i el mòbil, la landing i l'App Store en euskera.
+  - [x] El mòbil en euskera (1.2): la llengua de reunió, amb el model en int8 que es baixa en triar-la, i la interfície.
+  - [ ] Que la revisi algú que en sàpiga, i la landing i l'App Store en euskera.
   - [ ] Posar la puntuació a l'euskera: copiar la del Whisper basc sobre les paraules del Conformer, o entrenar un model.
 - [ ] Gallec: `proxectonos/stt_gl_conformer_ctc_large_v1.0` (CTC, només gallec, sense WER publicat) i `HiTZ/whisper-large-v3-gl`, per mesurar.
 - [x] Models i llengües ([`docs/mockups/models.html`](mockups/models.html)): la pestanya Models (quant ocupen, «En ús» / «No el fas servir», Allibera), l'avís en canviar de llengua, el total a l'onboarding, el selector de llengua més visible, «Descarrega» al mateix menú i gravar sense text en directe mentre es baixa.
@@ -242,6 +243,8 @@ Entre reunions (bloc 5):
   - [x] Enviar la 1.1.2 a Apple (la 1.1.1 es va retirar de la revisió).
   - [x] Si iOS tanca l'app a mitja gravació, en tornar-la a obrir la reunió es refà amb el seu àudio (la mateixa transcripció del directe, les fotos hi tornen; les notes es perden), i la Live Activity que s'havia quedat penjada es tanca.
   - [ ] Provar la trucada i la recuperació a l'iPhone de debò.
+  - [x] La 1.2 de l'iPhone: l'euskera en proves (el model es baixa en triar-lo) i la interfície en euskera, «Envia un comentari», les barres de nivell suaus i el «…» a la frase provisional.
+  - [ ] Gravar en euskera mentre el model es baixa, i transcriure-ho en acabar (com l'ordinador).
   - [ ] Les edicions després de revisar en tots dos sentits (avui el mòbil només conserva el títol i els noms que hi canvies).
   - [ ] iPad i iPhone Duo.
   - [ ] Android (`mobile/android/`, en curs; què hi ha i què falta a [`docs/MOBIL.md`](MOBIL.md#android-on-som)):

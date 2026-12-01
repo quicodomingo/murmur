@@ -39,29 +39,57 @@ struct FlagChip: View {
     }
 }
 
-/// The two or three level bars of the recording pill: they move with the voice.
+/// The two or three level bars of the recording pill, as the desktop's (LevelBars.tsx): they
+/// follow the microphone's level in decibels, smoothed like a VU meter (quick up, slow down), with
+/// a gentle sway between them while there's sound, instead of jumping with every syllable. Drawn
+/// every frame; `level` is read each time. With Reduce Motion, still.
 struct LevelBars: View {
     @Environment(\.murmur) private var palette
-    var level: Float
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    var level: () -> Float
     var count = 2
     var height: CGFloat = 16
+    @State private var vu = VU()
+
+    /// Quiet: the bars rest at this share of their height.
+    static let rest = 0.45
 
     var body: some View {
-        HStack(spacing: 3) {
-            ForEach(0..<count, id: \.self) { i in
-                Capsule()
-                    .fill(palette.recordingLevel)
-                    .frame(width: 4, height: barHeight(i))
+        TimelineView(.animation(paused: reduceMotion)) { context in
+            let t = context.date.timeIntervalSinceReferenceDate
+            let smooth = reduceMotion ? 0 : vu.step(to: Self.loudness(level()), at: t)
+            let sway = sin(t * 1000 / 160)
+            HStack(spacing: 3) {
+                ForEach(0..<count, id: \.self) { i in
+                    // Neighbours sway half a cycle apart.
+                    let s = i % 2 == 0 ? sway : -sway
+                    Capsule()
+                        .fill(palette.recordingLevel)
+                        .frame(width: 4, height: height * (Self.rest + (1 - Self.rest) * smooth * (0.78 + 0.22 * s)))
+                }
             }
+            .frame(height: height)
         }
-        .frame(height: height)
-        .animation(.easeOut(duration: 0.15), value: level)
     }
 
-    private func barHeight(_ i: Int) -> CGFloat {
-        let v = CGFloat(min(1, max(0, (log10(Double(max(level, 0.0001))) + 3) / 2.5)))
-        let shape: [CGFloat] = [0.65, 1, 0.8]
-        return max(5, height * v * shape[i % 3])
+    /// The level as heard: from about −50 dB (silence) to −12 dB (a loud voice), 0 to 1.
+    static func loudness(_ rms: Float) -> Double {
+        guard rms > 0 else { return 0 }
+        return min(1, max(0, (20 * log10(Double(rms)) + 50) / 38))
+    }
+
+    /// The smoothed level between frames: rises in τ = 0.07 s, falls in τ = 0.35 s.
+    final class VU {
+        private var value = 0.0
+        private var last: Double?
+
+        func step(to goal: Double, at t: Double) -> Double {
+            let dt = min(0.1, max(0, t - (last ?? t)))
+            last = t
+            let tau = goal > value ? 0.07 : 0.35
+            value += (goal - value) * (1 - exp(-dt / tau))
+            return value
+        }
     }
 }
 

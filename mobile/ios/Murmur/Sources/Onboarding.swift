@@ -220,7 +220,7 @@ struct OnboardingView: View {
         VStack(alignment: .leading, spacing: 8) {
             Text(L("onboarding.setupLanguage")).font(.system(size: 13)).foregroundStyle(palette.textSecondary).padding(.leading, 16)
             VStack(spacing: 0) {
-                ForEach([("ca-es", L("language.caEs")), ("ca", L("language.ca")), ("es", L("language.es"))], id: \.0) { value, name in
+                ForEach(LanguageOptions.all.map { ($0, $0 == "eu-es" ? "\(languageName($0)) · \(L("language.beta"))" : languageName($0)) }, id: \.0) { value, name in
                     Button { language = value } label: {
                         HStack {
                             Text(name).font(.system(size: 17))
@@ -231,7 +231,7 @@ struct OnboardingView: View {
                     }
                     .buttonStyle(.plain)
                     .accessibilityAddTraits(language == value ? .isSelected : [])
-                    if value != "es" { Divider().padding(.leading, 16) }
+                    if value != LanguageOptions.all.last { Divider().padding(.leading, 16) }
                 }
             }
             .background(palette.fillSubtle, in: RoundedRectangle(cornerRadius: 22, style: .continuous))

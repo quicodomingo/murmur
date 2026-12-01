@@ -5,7 +5,7 @@ Tot el que demana l'App Store Connect per publicar l'app de l'iPhone (`mobile/io
 ## Abans d'enviar-la
 
 - **Només iPhone** en aquesta primera versió (`TARGETED_DEVICE_FAMILY: "1"`): l'iPad encara no té disposició pròpia, i Apple la provaria també a l'iPad.
-- **Versió 1.1.2 (4)** als dos `Info.plist` (la 1.0 va ser la 1, la 1.1 la 2, la 1.1.1, retirada, la 3). Cada pujada nova necessita un número de compilació (`CFBundleVersion`) més alt.
+- **Versió 1.2 (5)** als dos `Info.plist` (la 1.0 va ser la 1, la 1.1 la 2, la 1.1.1, retirada, la 3, la 1.1.2 la 4). Cada pujada nova necessita un número de compilació (`CFBundleVersion`) més alt.
 - **La pàgina de privadesa de la web** (`murmur.quicodomingo.com/privacitat`): l'App Store en demana una. El text és més avall.
 - **La prova de bateria** de mitja hora encara està pendent (docs/MOBIL.md).
 
@@ -54,7 +54,7 @@ L'App Store Connect accepta el català com a idioma de la fitxa; si no hi sortí
 >
 > Per gravar una reunió cal el consentiment de tothom qui hi participa.
 
-- **Novetats d'aquesta versió:** Les reunions de l'ordinador, també al mòbil. Si fas servir Murmur a l'ordinador, ara en pots tenir les reunions al telèfon: el text, els parlants, les notes i el resum, sense l'àudio. Tria quines a l'app de l'ordinador (Configuració › Mòbil: l'última setmana, l'últim mes, els últims 3 mesos o totes) i arriben quan el mòbil se sincronitza, amb la icona de l'ordinador. Les trobaràs a la llista i a la cerca, i si n'esborres una del mòbil, no hi torna. Cal Murmur 0.19 o posterior a l'ordinador.
+- **Novetats d'aquesta versió:** Euskera, en proves. Tria «Euskera + castellà» al menú de llengua i Murmur baixa el model d'euskera (142 MB) per transcriure reunions en euskera i castellà, també barrejats. La interfície també és en euskera. Nou «Envia un comentari», a Configuració › Ajuda, per dir-nos què no va o què t'agradaria. I les barres de nivell es mouen més suaus mentre graves.
 
 ### Castellano
 
@@ -85,7 +85,7 @@ L'App Store Connect accepta el català com a idioma de la fitxa; si no hi sortí
 >
 > Para grabar una reunión hace falta el consentimiento de todas las personas que participan.
 
-- **Novedades:** Las reuniones del ordenador, también en el móvil. Si usas Murmur en el ordenador, ahora puedes tener sus reuniones en el teléfono: el texto, los hablantes, las notas y el resumen, sin el audio. Elige cuáles en la app del ordenador (Configuración › Móvil: la última semana, el último mes, los últimos 3 meses o todas) y llegan cuando el móvil se sincroniza, con el icono del ordenador. Las encontrarás en la lista y en la búsqueda, y si borras una del móvil, no vuelve. Necesitas Murmur 0.19 o posterior en el ordenador.
+- **Novedades:** Euskera, en pruebas. Elige «Euskera + castellano» en el menú de idioma y Murmur descarga el modelo de euskera (142 MB) para transcribir reuniones en euskera y castellano, también mezclados. La interfaz también está en euskera. Nuevo «Enviar un comentario», en Configuración › Ayuda, para decirnos qué no va o qué te gustaría. Y las barras de nivel se mueven más suaves mientras grabas.
 
 ### English
 
@@ -116,11 +116,12 @@ L'App Store Connect accepta el català com a idioma de la fitxa; si no hi sortí
 >
 > Recording a meeting needs the consent of everyone taking part.
 
-- **What's new:** Your computer's meetings, on your phone too. If you use Murmur on your computer, you can now have its meetings on your phone: the text, speakers, notes and summary, without the audio. Choose which ones in the desktop app (Settings › Phone: the last week, the last month, the last 3 months or all of them) and they arrive the next time your phone syncs, with the computer icon. You'll find them in the list and in search, and if you delete one from your phone, it doesn't come back. Requires Murmur 0.19 or later on your computer.
+- **What's new:** Basque, in beta. Choose «Basque + Spanish» in the language menu and Murmur downloads the Basque model (142 MB) to transcribe meetings in Basque and Spanish, also mixed. The interface is in Basque too. New «Send Feedback», in Settings › Help, to tell us what's wrong or what you'd like. And the level bars move more smoothly while you record.
 
 ## Privadesa (App Privacy)
 
 - **Dades recollides:** només **Dades d'ús › Interacció amb el producte** (les estadístiques anònimes d'Aptabase, `Sources/Analytics.swift`), **no vinculades** a la persona, **sense seguiment**, per a **Anàlisi**. Es poden desactivar.
+- **Des de la 1.2, «Envia un comentari»:** **Contingut de l'usuari › Assistència al client** (el missatge) i **Informació de contacte › Adreça electrònica** (només si la persona l'hi posa), per a **Funcionalitat de l'app** (respondre-li), sense seguiment. Només s'envia quan la persona prem «Envia», amb el model de telèfon, el sistema i la llengua. El correu la identifica: declara'ls **vinculats a la persona**. És una declaració legal: la confirma qui publica.
 - **Cap altra dada:** l'àudio, el text, les notes, les fotos i l'empremta de la veu es queden al telèfon. El que passa a l'ordinador va directament entre els dos aparells de la persona, xifrat, sense passar per cap servidor: no és una recollida de dades.
 - **Política de privadesa:** https://murmur.quicodomingo.com/privacitat/ (a murmur-web, en tres idiomes, amb l'avís legal a `/avis-legal/`).
 

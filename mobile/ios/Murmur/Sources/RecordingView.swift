@@ -168,9 +168,19 @@ struct RecordingView: View {
                                  marked: live?.isMarked(line) ?? false, actions: actions(live))
                     }
                     if let partial = live?.partial, !partial.isEmpty {
-                        (Text(partial).foregroundColor(palette.textTertiary) + Text(" |").foregroundColor(palette.caret))
-                            .font(.system(size: 17)).lineSpacing(4)
-                            .frame(maxWidth: .infinity, alignment: .leading)
+                        VStack(alignment: .leading, spacing: 5) {
+                            // Whose it is isn't known until the sentence ends: "…" in grey, as on
+                            // the desktop, not the colour of whoever spoke last.
+                            Text("…")
+                                .font(.system(size: 12, weight: .semibold))
+                                .padding(.horizontal, 8).padding(.vertical, 3)
+                                .background(palette.fillSubtle, in: RoundedRectangle(cornerRadius: 6, style: .continuous))
+                                .foregroundStyle(palette.textSecondary)
+                                .accessibilityHidden(true)
+                            (Text(partial).foregroundColor(palette.textTertiary) + Text(" |").foregroundColor(palette.caret))
+                                .font(.system(size: 17)).lineSpacing(4)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
                     }
                     Color.clear.frame(height: 20).id("end")
                 }

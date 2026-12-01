@@ -23,7 +23,11 @@
     "ca": "Català",
     "es": "Castellà",
     "caEs": "Català + castellà",
-    "en": "Anglès"
+    "en": "Anglès",
+    "euEs": "Euskera + castellà",
+    "beta": "Beta",
+    "notReady": "El model d'euskera encara no és al telèfon. Quan s'acabi de baixar, ja podràs gravar en euskera.",
+    "failed": "No s'ha pogut baixar el model d'euskera. Torna-ho a provar amb connexió."
   },
   "rec": {
     "defaultTitle": "Reunió de les {{time}}",
@@ -101,7 +105,17 @@
     "modeDark": "Fosc",
     "analytics": "Envia estadístiques d'ús anònimes",
     "analyticsHint": "Quines funcions es fan servir, quant duren les reunions i quina versió i sistema tens, sense cap identificador. Mai títols, text, noms, notes ni àudio. Ens ajuden a decidir què millorar.",
-    "privacySection": "Privadesa"
+    "privacySection": "Privadesa",
+    "basqueModel": "Model d'euskera",
+    "basqueReady": "Al telèfon · {{size}}",
+    "basqueDownloading": "Baixant… {{percent}} %",
+    "basqueMissing": "No baixat · {{size}}",
+    "basqueDownload": "Descarrega",
+    "basqueStop": "Atura",
+    "basqueDelete": "Esborra",
+    "basqueHint": "En proves. El model es baixa al telèfon quan tries «Euskera + castellà». El text surt sense puntuació, i l'ordinador hi fa el resum però no hi passa Whisper. Model de HiTZ, de la UPV/EHU.",
+    "help": "Ajuda",
+    "feedback": "Envia un comentari"
   },
   "mic": {
     "denied": "Murmur necessita el micròfon per gravar. Activa'l a Configuració › Murmur."
@@ -115,7 +129,8 @@
     "languageTitle": "Idioma de la reunió",
     "roomTitle": "Al micròfon",
     "onlyMe": "Només jo",
-    "moreInRoom": "Més gent a la sala"
+    "moreInRoom": "Més gent a la sala",
+    "downloading": "baixant {{percent}} %"
   },
   "speakers": {
     "rename": "Canvia el nom…",
@@ -290,5 +305,41 @@
     "channelName": "Gravació en curs",
     "channelText": "La notificació fixa mentre Murmur grava una reunió, amb Marca, Pausa i Atura.",
     "loading": "Preparant Murmur…"
+  },
+  "feedback": {
+    "title": "Envia un comentari",
+    "intro": "Ho llegeix en Quico, que fa Murmur. Cada missatge ajuda a decidir què es fa després.",
+    "kinds": {
+      "bug": "Alguna cosa no va",
+      "idea": "Una idea",
+      "other": "Una altra cosa"
+    },
+    "question": {
+      "bug": "Què ha passat?",
+      "idea": "Què t'agradaria?",
+      "other": "Què ens vols dir?"
+    },
+    "placeholder": {
+      "bug": "Què feies, què esperaves que passés i què ha passat. Si passa sempre, com es repeteix.",
+      "idea": "Què t'agradaria que fes Murmur, i per a què et serviria.",
+      "other": "El que vulguis."
+    },
+    "email": "El teu correu (opcional)",
+    "emailPlaceholder": "nom@exemple.cat",
+    "emailHint": "Només per respondre't. Si el deixes buit, el missatge arriba sense saber qui l'envia.",
+    "goesWith": "S'hi afegeix: {{details}}",
+    "never": "Mai res de les reunions: ni títols, ni text, ni noms, ni àudio.",
+    "tooShort": "Una mica més, si us plau",
+    "send": "Envia",
+    "sending": "Enviant…",
+    "cancel": "Cancel·la",
+    "close": "Tanca",
+    "sentTitle": "Gràcies, ja ha arribat",
+    "sentText": "Ho llegeixo tot, encara que no sempre pugui respondre.",
+    "sentWithEmail": "Ho llegeixo tot. Si cal, et respondré al correu que hi has deixat.",
+    "queuedTitle": "S'enviarà quan hi hagi connexió",
+    "queuedText": "Ara el telèfon no té connexió. El missatge es queda aquí i s'enviarà sol el proper cop que obris Murmur amb connexió.",
+    "tooMany": "N'has enviat uns quants seguits. Espera una estona i torna-ho a provar.",
+    "failed": "No s'ha pogut enviar. Torna-ho a provar d'aquí a una estona."
   }
 }

@@ -98,7 +98,7 @@ class Store(private val context: Context) {
 
     init {
         engineThread.execute {
-            runCatching { Murmur(modelsDir.path, dataDir.path).also { it.prepare() } }
+            runCatching { Murmur(modelsDir.path, dataDir.path).also { it.prepare(language) } }
                 .onSuccess { e -> engine = e; main.post { ready = true; reload() } }
                 .onFailure { e -> main.post { error = e.message } }
         }

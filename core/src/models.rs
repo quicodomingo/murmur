@@ -174,6 +174,20 @@ pub const BASQUE: OptionalModel = OptionalModel {
     ],
 };
 
+/// The same Basque model in int8 (142 MB instead of 499), for the phone, which downloads it when
+/// someone picks Basque (it isn't in the app). Not in `ALL`: the computer uses the full one.
+pub const BASQUE_INT8: OptionalModel = OptionalModel {
+    id: "basque-int8",
+    dir: "conformer-eu-es-sherpa",
+    required: false,
+    files: &[
+        ModelFile { name: "encoder.int8.onnx", url: Some("https://huggingface.co/quicodomingo/murmur-models/resolve/main/conformer-eu-es-sherpa/encoder.int8.onnx"), bytes: 137_421_274, sha256: "28077bfbe5035952f6fcfadee74a3cacb78f67d6e60826a67fb037ab260fb6a4" },
+        ModelFile { name: "decoder.int8.onnx", url: Some("https://huggingface.co/quicodomingo/murmur-models/resolve/main/conformer-eu-es-sherpa/decoder.int8.onnx"), bytes: 3_464_343, sha256: "479eecbeadf87eccb63a7d1af8befaeeba30e1142607969e0af106417db8fc69" },
+        ModelFile { name: "joiner.int8.onnx", url: Some("https://huggingface.co/quicodomingo/murmur-models/resolve/main/conformer-eu-es-sherpa/joiner.int8.onnx"), bytes: 913_590, sha256: "572b7b4dd753ec2241cdfcef2269db10b8a7cb75cdd0f50826e2f2d4b7e5cdb8" },
+        ModelFile { name: "tokens.txt", url: Some("https://huggingface.co/quicodomingo/murmur-models/resolve/main/conformer-eu-es-sherpa/tokens.txt"), bytes: 2_150, sha256: "76b685a2c7374f0787b97552cefd6a112fd78eedd6ecd2a6c6163f4b184b2dda" },
+    ],
+};
+
 pub const ALL: [&OptionalModel; 7] = [&TRANSCRIPTION, &PUNCTUATION, &LLM, &ENGLISH, &WHISPER, &WHISPER_CA, &BASQUE];
 
 pub fn find(id: &str) -> Result<&'static OptionalModel> {

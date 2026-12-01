@@ -258,9 +258,19 @@ void uniffi_murmur_mobile_fn_free_murmur(uint64_t handle, RustCallStatus *_Nonnu
 uint64_t uniffi_murmur_mobile_fn_constructor_murmur_new(RustBuffer models_dir, RustBuffer data_dir, RustCallStatus *_Nonnull out_status
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_MURMUR_MOBILE_FN_METHOD_MURMUR_CANCEL_MODEL_DOWNLOAD
+#define UNIFFI_FFIDEF_UNIFFI_MURMUR_MOBILE_FN_METHOD_MURMUR_CANCEL_MODEL_DOWNLOAD
+void uniffi_murmur_mobile_fn_method_murmur_cancel_model_download(uint64_t ptr, RustCallStatus *_Nonnull out_status
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_MURMUR_MOBILE_FN_METHOD_MURMUR_DELETE_MEETING
 #define UNIFFI_FFIDEF_UNIFFI_MURMUR_MOBILE_FN_METHOD_MURMUR_DELETE_MEETING
 void uniffi_murmur_mobile_fn_method_murmur_delete_meeting(uint64_t ptr, RustBuffer id, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_MURMUR_MOBILE_FN_METHOD_MURMUR_DELETE_MODEL
+#define UNIFFI_FFIDEF_UNIFFI_MURMUR_MOBILE_FN_METHOD_MURMUR_DELETE_MODEL
+void uniffi_murmur_mobile_fn_method_murmur_delete_model(uint64_t ptr, RustBuffer language, RustCallStatus *_Nonnull out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_MURMUR_MOBILE_FN_METHOD_MURMUR_DELETE_VOICE
@@ -271,6 +281,11 @@ void uniffi_murmur_mobile_fn_method_murmur_delete_voice(uint64_t ptr, RustCallSt
 #ifndef UNIFFI_FFIDEF_UNIFFI_MURMUR_MOBILE_FN_METHOD_MURMUR_DISCARD
 #define UNIFFI_FFIDEF_UNIFFI_MURMUR_MOBILE_FN_METHOD_MURMUR_DISCARD
 void uniffi_murmur_mobile_fn_method_murmur_discard(uint64_t ptr, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_MURMUR_MOBILE_FN_METHOD_MURMUR_DOWNLOAD_MODEL
+#define UNIFFI_FFIDEF_UNIFFI_MURMUR_MOBILE_FN_METHOD_MURMUR_DOWNLOAD_MODEL
+void uniffi_murmur_mobile_fn_method_murmur_download_model(uint64_t ptr, RustBuffer language, RustCallStatus *_Nonnull out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_MURMUR_MOBILE_FN_METHOD_MURMUR_ENROLL_VOICE
@@ -298,9 +313,14 @@ RustBuffer uniffi_murmur_mobile_fn_method_murmur_meetings(uint64_t ptr, RustCall
 void uniffi_murmur_mobile_fn_method_murmur_merge_speakers(uint64_t ptr, RustBuffer id, int64_t from, int64_t into, RustCallStatus *_Nonnull out_status
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_MURMUR_MOBILE_FN_METHOD_MURMUR_MODEL_STATUS
+#define UNIFFI_FFIDEF_UNIFFI_MURMUR_MOBILE_FN_METHOD_MURMUR_MODEL_STATUS
+RustBuffer uniffi_murmur_mobile_fn_method_murmur_model_status(uint64_t ptr, RustBuffer language, RustCallStatus *_Nonnull out_status
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_MURMUR_MOBILE_FN_METHOD_MURMUR_PREPARE
 #define UNIFFI_FFIDEF_UNIFFI_MURMUR_MOBILE_FN_METHOD_MURMUR_PREPARE
-void uniffi_murmur_mobile_fn_method_murmur_prepare(uint64_t ptr, RustCallStatus *_Nonnull out_status
+void uniffi_murmur_mobile_fn_method_murmur_prepare(uint64_t ptr, RustBuffer language, RustCallStatus *_Nonnull out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_MURMUR_MOBILE_FN_METHOD_MURMUR_PUSH
@@ -681,9 +701,21 @@ uint16_t uniffi_murmur_mobile_checksum_func_read_pairing_code(void
     
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_MURMUR_MOBILE_CHECKSUM_METHOD_MURMUR_CANCEL_MODEL_DOWNLOAD
+#define UNIFFI_FFIDEF_UNIFFI_MURMUR_MOBILE_CHECKSUM_METHOD_MURMUR_CANCEL_MODEL_DOWNLOAD
+uint16_t uniffi_murmur_mobile_checksum_method_murmur_cancel_model_download(void
+    
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_MURMUR_MOBILE_CHECKSUM_METHOD_MURMUR_DELETE_MEETING
 #define UNIFFI_FFIDEF_UNIFFI_MURMUR_MOBILE_CHECKSUM_METHOD_MURMUR_DELETE_MEETING
 uint16_t uniffi_murmur_mobile_checksum_method_murmur_delete_meeting(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_MURMUR_MOBILE_CHECKSUM_METHOD_MURMUR_DELETE_MODEL
+#define UNIFFI_FFIDEF_UNIFFI_MURMUR_MOBILE_CHECKSUM_METHOD_MURMUR_DELETE_MODEL
+uint16_t uniffi_murmur_mobile_checksum_method_murmur_delete_model(void
     
 );
 #endif
@@ -696,6 +728,12 @@ uint16_t uniffi_murmur_mobile_checksum_method_murmur_delete_voice(void
 #ifndef UNIFFI_FFIDEF_UNIFFI_MURMUR_MOBILE_CHECKSUM_METHOD_MURMUR_DISCARD
 #define UNIFFI_FFIDEF_UNIFFI_MURMUR_MOBILE_CHECKSUM_METHOD_MURMUR_DISCARD
 uint16_t uniffi_murmur_mobile_checksum_method_murmur_discard(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_MURMUR_MOBILE_CHECKSUM_METHOD_MURMUR_DOWNLOAD_MODEL
+#define UNIFFI_FFIDEF_UNIFFI_MURMUR_MOBILE_CHECKSUM_METHOD_MURMUR_DOWNLOAD_MODEL
+uint16_t uniffi_murmur_mobile_checksum_method_murmur_download_model(void
     
 );
 #endif
@@ -726,6 +764,12 @@ uint16_t uniffi_murmur_mobile_checksum_method_murmur_meetings(void
 #ifndef UNIFFI_FFIDEF_UNIFFI_MURMUR_MOBILE_CHECKSUM_METHOD_MURMUR_MERGE_SPEAKERS
 #define UNIFFI_FFIDEF_UNIFFI_MURMUR_MOBILE_CHECKSUM_METHOD_MURMUR_MERGE_SPEAKERS
 uint16_t uniffi_murmur_mobile_checksum_method_murmur_merge_speakers(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_MURMUR_MOBILE_CHECKSUM_METHOD_MURMUR_MODEL_STATUS
+#define UNIFFI_FFIDEF_UNIFFI_MURMUR_MOBILE_CHECKSUM_METHOD_MURMUR_MODEL_STATUS
+uint16_t uniffi_murmur_mobile_checksum_method_murmur_model_status(void
     
 );
 #endif

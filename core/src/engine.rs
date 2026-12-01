@@ -21,6 +21,15 @@ pub const PARTIAL_EVERY_S: f32 = 0.6;
 /// Shorter utterances can't create or update speakers (their embeddings are too noisy).
 const MIN_EMBED_S: f32 = 1.0;
 
+/// A voice known before the meeting (the user's saved one) is recognised a little more easily
+/// than two voices are told apart: its print was recorded elsewhere (close to the microphone,
+/// reading), so in a meeting the same person scores lower. This much under the threshold…
+const KNOWN_SLACK: f32 = 0.10;
+/// …as long as it's clearly the closest: this far above any other speaker. The meeting of
+/// 1 December 2026: the user 0.67 against their print (threshold 0.70), the next one 0.37; the
+/// other person, 0.05 and 0.21 against the print. To measure with more meetings (voice_probe).
+const KNOWN_MARGIN: f32 = 0.15;
+
 /// Shortest utterance that may start a new speaker (shorter ones join the closest one): short
 /// phrases, above all on calls, have the least reliable voice prints. On the hand-labelled
 /// meeting 1–2.5 s score the same (88%), 3 s drops to 75%. `TRANSCRIPTOR_NEW_SPEAKER_S` overrides it.
@@ -117,11 +126,18 @@ impl Models {
     }
 
     pub fn load_with(dir: &Path, kind: LiveModel, opts: LoadOptions) -> Result<Self> {
+        Self::load_split(dir, dir, kind, opts)
+    }
+
+    /// As `load_with`, with the transcription model's folder under `asr_root` and the voice
+    /// activity and speaker models under `dir`: the phone has the latter in the app and downloads
+    /// Basque into its data folder.
+    pub fn load_split(dir: &Path, asr_root: &Path, kind: LiveModel, opts: LoadOptions) -> Result<Self> {
         let mut config = OfflineRecognizerConfig::default();
         let file = |name: &str| if opts.int8 { format!("{name}.int8.onnx") } else { format!("{name}.onnx") };
         match kind {
             LiveModel::CatalanSpanish => {
-                let asr = dir.join("conformer-ca-es-sherpa");
+                let asr = asr_root.join("conformer-ca-es-sherpa");
                 config.model_config.transducer = OfflineTransducerModelConfig {
                     encoder: Some(path_str(asr.join(file("encoder")))?),
                     decoder: Some(path_str(asr.join(file("decoder")))?),
@@ -131,7 +147,7 @@ impl Models {
                 config.model_config.model_type = Some("nemo_transducer".into());
             }
             LiveModel::Basque => {
-                let asr = crate::models::BASQUE.path(dir);
+                let asr = crate::models::BASQUE.path(asr_root);
                 config.model_config.transducer = OfflineTransducerModelConfig {
                     encoder: Some(path_str(asr.join(file("encoder")))?),
                     decoder: Some(path_str(asr.join(file("decoder")))?),
@@ -141,7 +157,7 @@ impl Models {
                 config.model_config.model_type = Some("nemo_transducer".into());
             }
             LiveModel::English => {
-                let asr = crate::models::ENGLISH.path(dir);
+                let asr = crate::models::ENGLISH.path(asr_root);
                 config.model_config.nemo_ctc = OfflineNemoEncDecCtcModelConfig {
                     model: Some(path_str(asr.join("model.onnx"))?),
                 };
@@ -202,8 +218,12 @@ struct SpeakerClusters {
     ids: Vec<usize>,
     /// The number the next new speaker gets.
     next: usize,
-    /// Index into `sums` of the last speaker heard.
+    /// Index into `sums` of the last speaker heard (past the end: nobody yet, in a meeting that
+    /// starts with known voices).
     last: usize,
+    /// The first `known` clusters are voices known before the meeting (the user's, or those of a
+    /// meeting that goes on): their prints only take in what sounds like them.
+    known: usize,
 }
 
 impl SpeakerClusters {
@@ -237,13 +257,46 @@ impl SpeakerClusters {
                     |acc, (i, s)| if s > acc.1 { (i, s) } else { acc },
                 );
 
-        if !reliable {
+        // The closest is a known voice: does it sound enough like it, and clearly more than like anyone else?
+        let known_match = best < self.known && {
+            let second = sims.iter().enumerate().filter(|&(i, _)| i != best).map(|(_, &s)| s).fold(f32::MIN, f32::max);
+            best_sim >= self.threshold - KNOWN_SLACK && best_sim - second.max(0.0) >= KNOWN_MARGIN
+        };
+
+        if known_match {
+            if reliable {
+                add_into(&mut self.sums[best], &emb);
+            }
+        } else if !reliable {
             // Short interjection: never create speakers from it; if unsure keep the current one.
             if best_sim < self.threshold {
                 best = self.last;
             }
-        } else if best_sim >= self.threshold || self.sums.len() >= self.max_speakers || duration < new_speaker_min_s() {
+        } else if best_sim >= self.threshold {
             add_into(&mut self.sums[best], &emb);
+        } else if self.sums.len() >= self.max_speakers || duration < new_speaker_min_s() {
+            // It has to join someone, but never a known voice it doesn't sound like: that would
+            // blur its print, and the person would stop being recognised (a short "holi" from
+            // someone else at the start once took the user's place). The closest of the others,
+            // or a new speaker if there are no others yet.
+            if best < self.known {
+                let other = (self.known..self.sums.len()).max_by(|&a, &b| sims[a].total_cmp(&sims[b]));
+                match other {
+                    Some(i) => {
+                        best = i;
+                        add_into(&mut self.sums[best], &emb);
+                    }
+                    None if self.sums.len() < self.max_speakers => {
+                        self.sums.push(emb);
+                        self.ids.push(self.next);
+                        self.next += 1;
+                        best = self.sums.len() - 1;
+                    }
+                    None => {}
+                }
+            } else {
+                add_into(&mut self.sums[best], &emb);
+            }
         } else {
             self.sums.push(emb);
             self.ids.push(self.next);
@@ -320,7 +373,9 @@ impl<'m> LiveSession<'m> {
         self.speakers.ids = ids;
         self.speakers.sums = sums;
         self.speakers.next = next;
-        self.speakers.last = 0;
+        // Nobody has spoken yet: an unsure interjection mustn't go to a known voice.
+        self.speakers.known = self.speakers.sums.len();
+        self.speakers.last = self.speakers.known;
     }
 
     /// Turns the provisional text on or off (it costs about ten times the final text).
@@ -365,6 +420,7 @@ impl<'m> LiveSession<'m> {
                 ids: vec![],
                 next: 0,
                 last: 0,
+                known: 0,
             },
             leftover: vec![],
             preroll: VecDeque::new(),
@@ -499,7 +555,7 @@ mod tests {
 
     #[test]
     fn known_voices_keep_their_number() {
-        let mut c = SpeakerClusters { max_speakers: 5, threshold: 0.7, sums: vec![], ids: vec![], next: 0, last: 0 };
+        let mut c = SpeakerClusters { max_speakers: 5, threshold: 0.7, sums: vec![], ids: vec![], next: 0, last: 0, known: 0 };
         // Speakers 0 and 2 were heard before (1 had no long enough line); new voices start at 3.
         c.ids = vec![0, 2];
         c.sums = vec![voice(0), voice(2)];
@@ -512,9 +568,55 @@ mod tests {
         assert_eq!(c.assign(Some(voice(6)), 0.5), 3);
     }
 
+    /// The meeting of 1 December 2026 (Reunió de les 16:29): the user's voice saved, someone
+    /// else says "holi què tal" (1.9 s) first, then talks, then the user talks.
+    #[test]
+    fn a_known_voice_keeps_its_print_and_is_recognised() {
+        let mut c = SpeakerClusters { max_speakers: 5, threshold: 0.7, sums: vec![], ids: vec![], next: 0, last: 0, known: 0 };
+        let me = voice(0);
+        let other = {
+            let mut v = vec![0.0; 8];
+            v[0] = 0.18;
+            v[1] = (1.0f32 - 0.18 * 0.18).sqrt();
+            v
+        };
+        // As known_speakers leaves it.
+        c.ids = vec![0];
+        c.sums = vec![me.clone()];
+        c.next = 1;
+        c.known = 1;
+        c.last = 1;
+        // A short line from someone else: a new speaker, not "Tu".
+        let first = c.assign(Some(other.clone()), 1.9);
+        assert_ne!(first, 0);
+        // The same person talking on: still them.
+        assert_eq!(c.assign(Some(other.clone()), 11.0), first);
+        // And the user is still "Tu": their print wasn't blurred.
+        assert_eq!(c.assign(Some(me.clone()), 15.0), 0);
+        // Their print took in only what sounds like them: nothing of the other voice.
+        assert_eq!(c.sums[0][1], 0.0);
+        // A known voice in a meeting scores a little lower than its print: still recognised if
+        // it's clearly the closest (0.67 against a 0.70 threshold, the others far below).
+        let mut e = SpeakerClusters { max_speakers: 5, threshold: 0.7, sums: vec![voice(0), voice(1)], ids: vec![0, 1], next: 2, last: 1, known: 1 };
+        let mut close = vec![0.0; 8];
+        close[0] = 0.67;
+        close[2] = (1.0f32 - 0.67 * 0.67).sqrt();
+        assert_eq!(e.assign(Some(close.clone()), 15.0), 0);
+        // But not when it's as close to someone else.
+        let mut f = SpeakerClusters { max_speakers: 5, threshold: 0.7, sums: vec![voice(0), voice(2)], ids: vec![0, 1], next: 2, last: 1, known: 1 };
+        let mut between = vec![0.0; 8];
+        between[0] = 0.62;
+        between[2] = 0.6;
+        between[3] = (1.0f32 - 0.62 * 0.62 - 0.6 * 0.6).sqrt();
+        assert_ne!(f.assign(Some(between), 15.0), 0);
+        // An unsure interjection before anyone spoke doesn't go to the known voice either.
+        let mut d = SpeakerClusters { max_speakers: 5, threshold: 0.7, sums: vec![me], ids: vec![0], next: 1, last: 1, known: 1 };
+        assert_ne!(d.assign(Some(voice(3)), 0.5), 0);
+    }
+
     #[test]
     fn a_new_meeting_numbers_from_zero() {
-        let mut c = SpeakerClusters { max_speakers: 5, threshold: 0.7, sums: vec![], ids: vec![], next: 0, last: 0 };
+        let mut c = SpeakerClusters { max_speakers: 5, threshold: 0.7, sums: vec![], ids: vec![], next: 0, last: 0, known: 0 };
         assert_eq!(c.assign(Some(voice(1)), 0.5), 0);
         assert_eq!(c.assign(Some(voice(1)), 3.0), 0);
         assert_eq!(c.assign(Some(voice(4)), 3.0), 1);
