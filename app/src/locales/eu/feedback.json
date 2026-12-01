@@ -1,0 +1,53 @@
+{
+  "title": "Bidali iruzkin bat",
+  "intro": "Quicok irakurtzen du, Murmur egiten duenak. Mezu bakoitzak laguntzen du hurrengo zer egin erabakitzen.",
+  "kinds": {
+    "bug": "Zerbaitek ez du funtzionatzen",
+    "idea": "Ideia bat",
+    "other": "Beste zerbait"
+  },
+  "question": {
+    "bug": "Zer gertatu da?",
+    "idea": "Zer gustatuko litzaizuke?",
+    "other": "Zer esan nahi diguzu?"
+  },
+  "placeholder": {
+    "bug": "Zer ari zinen egiten, zer espero zenuen eta zer gertatu den. Beti gertatzen bada, nola errepikatzen den.",
+    "idea": "Zer gustatuko litzaizukeen Murmur-ek egitea, eta zertarako balioko lizukeen.",
+    "other": "Nahi duzuna."
+  },
+  "withError": "Errore honekin:",
+  "removeError": "Kendu errorea",
+  "email": "Zure helbide elektronikoa",
+  "optional": "(aukerakoa)",
+  "emailPlaceholder": "izena@adibidea.eus",
+  "emailHint": "Erantzuteko bakarrik. Hutsik uzten baduzu, mezua nork bidali duen jakin gabe iritsiko da.",
+  "log": "Erantsi Murmur-en azken 24 orduetako erregistroa",
+  "showLog": "Erakutsi",
+  "hideLog": "Ezkutatu",
+  "goesWith": "Honekin batera bidaltzen da: {{app}}, {{system}}, {{machine}} eta interfazea {{language}}",
+  "with": ", ",
+  "andLog_one": ", eta erregistroa ({{count}} lerro)",
+  "andLog_other": ", eta erregistroa ({{count}} lerro)",
+  "never": "Bileretako ezer ez inoiz: ez izenbururik, ez testurik, ez izenik, ez audiorik.",
+  "languages": {
+    "ca": "katalanez",
+    "es": "gaztelaniaz",
+    "en": "ingelesez"
+  },
+  "tooShort": "Pixka bat gehiago, mesedez",
+  "cancel": "Utzi",
+  "send": "Bidali",
+  "sending": "Bidaltzen…",
+  "sentTitle": "Eskerrik asko, iritsi da",
+  "sentText": "Dena irakurtzen dut, beti erantzun ezin badut ere.",
+  "sentWithEmail": "Dena irakurtzen dut. Behar izanez gero, utzi duzun helbidera erantzungo dizut.",
+  "queuedTitle": "Konexioa dagoenean bidaliko da",
+  "queuedText": "Ordenagailu honek ez du konexiorik orain. Mezua hemen geratzen da, eta bere kabuz bidaliko da Murmur konexioarekin irekitzen duzun hurrengoan.",
+  "copy": "Kopiatu testua",
+  "copied": "Testua kopiatu da.",
+  "close": "Itxi",
+  "tooMany": "Hainbat bidali dituzu jarraian. Itxaron pixka bat eta saiatu berriro.",
+  "failed": "Ezin izan da bidali: {{error}}",
+  "explain": "Azaldu iezaguzu zer gertatu den"
+}

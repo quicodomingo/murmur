@@ -409,7 +409,7 @@ function Models({
   const toolIds = (where === "none" ? [] : where === "local" ? (["punctuation", "llm"] as ModelId[]) : (["punctuation"] as ModelId[])).filter(
     (id) => status(id)?.downloadable !== false,
   );
-  const liveIds: ModelId[] = language === "en" ? ["transcription", "english"] : ["transcription"];
+  const liveIds: ModelId[] = language === "en" ? ["transcription", "english"] : language === "eu-es" ? ["transcription", "basque"] : ["transcription"];
   // Both for meetings in two languages: each sentence goes to its language's Whisper.
   const whisperModel = preferredFinalModel(language);
   const whisperIds: ModelId[] = whisperOn ? finalModels(language).filter((id) => status(id)?.downloadable !== false) : [];
@@ -503,7 +503,7 @@ function Models({
             name={t("models.whisperName")}
             badge={t("models.optional")}
             size={whisperIds.length ? size(whisperIds) : ""}
-            text={language === "ca-es" ? t("models.whisperMixed") : whisperModel === "whisper-ca" ? t("models.whisperTextCa") : t("models.whisperText")}
+            text={language === "eu-es" ? t("models.whisperBasque") : language === "ca-es" ? t("models.whisperMixed") : whisperModel === "whisper-ca" ? t("models.whisperTextCa") : t("models.whisperText")}
             state={rowState(whisperIds)}
             progress={progress(whisperIds)}
             error={whisperIds.map((id) => models.errors[id]).find(Boolean)}
@@ -584,6 +584,12 @@ function Models({
             </div>
           </ModelRow>
         </div>
+        {/* What all of it takes, and where to manage it afterwards (docs/mockups/models.html, step 4). */}
+        <div className="mt-1 flex items-baseline border-t border-foreground pt-2.5 text-[13px] font-semibold">
+          {t("models.total")}
+          <span className="ml-auto tabular-nums">{size(wanted)}</span>
+        </div>
+        <p className="mt-0.5 text-[12px] text-muted-foreground">{t("models.later")}</p>
         <div className="mt-3 flex items-start gap-2.5 text-[12px] leading-normal text-muted-foreground">
           <Lock className="mt-0.5 size-3.5 shrink-0" aria-hidden />
           <span>{remote ? t("models.offlineCloud") : t("models.offline")}</span>

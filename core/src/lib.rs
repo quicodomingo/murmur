@@ -9,6 +9,7 @@ pub mod diarize;
 pub mod engine;
 pub mod glossary;
 pub mod i18n;
+mod i18n_eu;
 pub mod models;
 pub mod pipeline;
 pub mod playback;

@@ -158,7 +158,23 @@ pub const WHISPER_CA: OptionalModel = OptionalModel {
     }],
 };
 
-pub const ALL: [&OptionalModel; 6] = [&TRANSCRIPTION, &PUNCTUATION, &LLM, &ENGLISH, &WHISPER, &WHISPER_CA];
+/// Live transcription of meetings in Basque, in beta: HiTZ and Aholab's (UPV/EHU) Basque and
+/// Spanish Conformer, Apache 2.0, exported for sherpa-onnx like AINA's and published at
+/// huggingface.co/quicodomingo/murmur-models. It writes without punctuation, and Whisper doesn't go
+/// over it yet (bench: docs/ROADMAP.md › Euskera).
+pub const BASQUE: OptionalModel = OptionalModel {
+    id: "basque",
+    dir: "conformer-eu-es-sherpa",
+    required: false,
+    files: &[
+        ModelFile { name: "encoder.onnx", url: Some("https://huggingface.co/quicodomingo/murmur-models/resolve/main/conformer-eu-es-sherpa/encoder.onnx"), bytes: 481_422_165, sha256: "43ce870379f7ac1520712145ecdb168336938ce1ed5c0266136fe8fe58e97ecc" },
+        ModelFile { name: "decoder.onnx", url: Some("https://huggingface.co/quicodomingo/murmur-models/resolve/main/conformer-eu-es-sherpa/decoder.onnx"), bytes: 13_787_005, sha256: "6df7dfc1d7b0b7d2b50e399cda6373d0567974f0cad1fe3759c04cb9ac38e3e1" },
+        ModelFile { name: "joiner.onnx", url: Some("https://huggingface.co/quicodomingo/murmur-models/resolve/main/conformer-eu-es-sherpa/joiner.onnx"), bytes: 3_614_881, sha256: "6caf57bc12cb82d24ce07e6561cfee49c24ef5a50e36fa4467607ae1d762c1e0" },
+        ModelFile { name: "tokens.txt", url: Some("https://huggingface.co/quicodomingo/murmur-models/resolve/main/conformer-eu-es-sherpa/tokens.txt"), bytes: 2_150, sha256: "76b685a2c7374f0787b97552cefd6a112fd78eedd6ecd2a6c6163f4b184b2dda" },
+    ],
+};
+
+pub const ALL: [&OptionalModel; 7] = [&TRANSCRIPTION, &PUNCTUATION, &LLM, &ENGLISH, &WHISPER, &WHISPER_CA, &BASQUE];
 
 pub fn find(id: &str) -> Result<&'static OptionalModel> {
     ALL.into_iter()

@@ -25,7 +25,7 @@ export function pauses(m: Meeting): { at: number; from: number; to: number }[] {
 }
 
 const clock = (ms: number, lng?: UiLanguage) =>
-  new Date(ms).toLocaleTimeString(lng ? { ca: "ca-ES", es: "es-ES", en: "en-US" }[lng] : locale(), { hour: "2-digit", minute: "2-digit" });
+  new Date(ms).toLocaleTimeString(lng ? { ca: "ca-ES", es: "es-ES", en: "en-US", eu: "eu-ES" }[lng] : locale(), { hour: "2-digit", minute: "2-digit" });
 
 /** "Pausa de 13:05 a 14:10 · 1 h 5 min". */
 export function pauseLabel(p: { from: number; to: number }, lng?: UiLanguage): string {

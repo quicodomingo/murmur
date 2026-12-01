@@ -82,12 +82,18 @@ pub enum LiveModel {
     CatalanSpanish,
     /// NVIDIA Parakeet TDT-CTC 110M (models.rs ENGLISH).
     English,
+    /// HiTZ's Basque and Spanish Conformer, in beta (models.rs BASQUE).
+    Basque,
 }
 
 impl LiveModel {
-    /// `language`: "ca", "es", "ca-es" or "en" (Settings.language in the UI).
+    /// `language`: "ca", "es", "ca-es", "en" or "eu-es" (Settings.language in the UI).
     pub fn for_language(language: &str) -> Self {
-        if language == "en" { Self::English } else { Self::CatalanSpanish }
+        match language {
+            "en" => Self::English,
+            "eu-es" => Self::Basque,
+            _ => Self::CatalanSpanish,
+        }
     }
 }
 
@@ -116,6 +122,16 @@ impl Models {
         match kind {
             LiveModel::CatalanSpanish => {
                 let asr = dir.join("conformer-ca-es-sherpa");
+                config.model_config.transducer = OfflineTransducerModelConfig {
+                    encoder: Some(path_str(asr.join(file("encoder")))?),
+                    decoder: Some(path_str(asr.join(file("decoder")))?),
+                    joiner: Some(path_str(asr.join(file("joiner")))?),
+                };
+                config.model_config.tokens = Some(path_str(asr.join("tokens.txt"))?);
+                config.model_config.model_type = Some("nemo_transducer".into());
+            }
+            LiveModel::Basque => {
+                let asr = crate::models::BASQUE.path(dir);
                 config.model_config.transducer = OfflineTransducerModelConfig {
                     encoder: Some(path_str(asr.join(file("encoder")))?),
                     decoder: Some(path_str(asr.join(file("decoder")))?),

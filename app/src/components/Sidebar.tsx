@@ -34,7 +34,6 @@ type Props = {
   /** Language and people in the room for the next meeting (StartOptions). */
   startChoice: StartChoice;
   onStartChoice: (change: Partial<StartChoice>) => void;
-  englishReady: boolean;
   onSettings: () => void;
   /** The Calendari tab, from the sync indicator. */
   onCalendarSettings: () => void;
@@ -63,7 +62,7 @@ const HITS_PER_MEETING = 3;
 const TAGS_SHOWN = 5;
 const TAGS_OPEN_KEY = "murmur.sidebar.tagsOpen";
 
-export function Sidebar({ meetings, selectedId, canCreate, starting, importingId, search, onSelect, onOpenHit, onNew, startChoice, onStartChoice, englishReady, onSettings, onCalendarSettings, onMobileSettings, onDelete, tagFilter, onTagFilter, onRenameTag, onDeleteTag }: Props) {
+export function Sidebar({ meetings, selectedId, canCreate, starting, importingId, search, onSelect, onOpenHit, onNew, startChoice, onStartChoice, onSettings, onCalendarSettings, onMobileSettings, onDelete, tagFilter, onTagFilter, onRenameTag, onDeleteTag }: Props) {
   const { t } = useTranslation("sidebar");
   const { t: tt } = useTranslation("tags");
   const calendarSync = useCalendarSync();
@@ -137,7 +136,7 @@ export function Sidebar({ meetings, selectedId, canCreate, starting, importingId
         <kbd className="font-sans text-[11px] font-medium opacity-60">{shortcut("⌘N")}</kbd>
       </button>
       <div className="-mt-1.5 mb-2 px-2">
-        <StartOptionsCompact value={startChoice} onChange={onStartChoice} englishReady={englishReady} />
+        <StartOptionsCompact value={startChoice} onChange={onStartChoice} />
       </div>
       <div className="px-3">
         <label className="flex h-7 items-center gap-1.5 rounded-md bg-mm-search-field px-2 text-muted-foreground">

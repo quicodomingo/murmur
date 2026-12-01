@@ -1,0 +1,10 @@
+{
+  "startsIn_one": "{{count}} minutu barru hasiko da",
+  "startsIn_other": "{{count}} minutu barru hasiko da",
+  "startsNow": "Orain hasten da",
+  "started": "Hasi da",
+  "close": "Itxi abisua",
+  "startRecording": "Hasi grabatzen",
+  "continueRecording": "Jarraitu grabatzen",
+  "openMurmur": "Ireki Murmur"
+}

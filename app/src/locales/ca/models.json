@@ -5,7 +5,8 @@
     "llm": "El model de llenguatge",
     "english": "El model d'anglès",
     "whisper": "Whisper",
-    "whisper-ca": "El Whisper català"
+    "whisper-ca": "El Whisper català",
+    "basque": "El model d'euskera i castellà"
   },
   "downloadFailed": "No s'ha pogut descarregar: {{error}}",
   "ready": "{{name}} ja és a punt"

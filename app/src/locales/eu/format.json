@@ -1,0 +1,15 @@
+{
+  "minutes": "{{m}} min",
+  "hoursMinutes": "{{h}} h {{m}} min",
+  "dateTime": "{{date}} · {{time}}",
+  "dayGroups": {
+    "today": "Gaur",
+    "yesterday": "Atzo",
+    "thisWeek": "Aste honetan",
+    "earlier": "Lehenagokoak"
+  },
+  "speaker": "{{n}}. hizlaria",
+  "you": "Zu",
+  "room": "{{n}}. aretoa",
+  "timeRange": "{{from}}-{{to}}"
+}

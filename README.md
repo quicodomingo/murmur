@@ -23,7 +23,7 @@ It started as a tool for meetings in **Catalan**, where most transcription servi
 
 ## Features
 
-- **Live transcription** in Catalan, Spanish, Catalan + Spanish mixed, or English. You pick the language and whether there are more people in the room when you start, and you can transcribe a meeting again in another language later.
+- **Live transcription** in Catalan, Spanish, Catalan + Spanish mixed, or English, and in beta, Basque (also mixed with Spanish, with HiTZ's model from the University of the Basque Country). You pick the language and whether there are more people in the room when you start, and you can transcribe a meeting again in another language later.
 - **Your mic and the call, separately.** Murmur records your microphone and the system audio (Zoom, Meet, Teams…) as two channels and removes the echo, so it works with speakers too, not just headphones. It never records the screen: it only takes a screenshot when you ask for one. On Linux, system audio comes from PulseAudio or PipeWire.
 - **Speakers.** Voices are grouped live. When the meeting ends, a second pass over the whole recording checks who said what. Rename “Speaker 1” to a real name, or pick one from the calendar event's guests, and if one person shows up as two speakers, merge them in one click. If there's more than one of you in the room, each can say “Murmur, I'm Marta” and Murmur will name their speaker, matching the calendar guests too. And if you like, Murmur can save a print of your voice (only on your computer, and you can delete it) to always recognize you as “You”.
 - **Final pass with Whisper.** When you stop, Whisper listens to the meeting again and rewrites the text. If it mixes Catalan and Spanish, it goes sentence by sentence, each with the Whisper for its language. It doesn't touch the lines you corrected by hand. In Catalan, that's a Whisper by the Barcelona Supercomputing Center, the best in our tests for Central, Valencian and Balearic Catalan. In Spanish and English, Whisper large-v3-turbo, which also adds punctuation and proper names. While it finishes, the summary's place shimmers, and the new text and summary come in as a light runs down over them.
@@ -45,7 +45,7 @@ It started as a tool for meetings in **Catalan**, where most transcription servi
 - **Notion.** "Connect to Notion" signs you in from the browser, with no key to create. Pick the page your meetings go under and they're saved there by hand from Export or on their own when they end, with the summary, notes and transcript. Only the text is sent.
 - **Murmur for iPhone.** Records and transcribes on your phone, offline, when your computer isn't at hand. Pair it with your computer (Settings › Phone, with a QR code) and meetings move over the local network on their own, encrypted; the computer runs the final pass and the summary, and they come back to the phone revised. If you like, the computer also sends its own meetings, text only, to read and search them on the phone.
 - **Search** across all your meetings, plus export to Markdown, Word, PDF, audio (.m4a on macOS, .ogg on Windows and Linux), screenshots and subtitles (SRT and WebVTT, with the speaker's name and, if you've translated it, in the other language). For Word and Markdown you choose everything, the summary or the transcript.
-- **Interface** in Catalan, Spanish and English, with three colour themes and light and dark modes.
+- **Interface** in Catalan, Spanish, English and Basque, with three colour themes and light and dark modes.
 - **macOS, Windows and Linux.** The same app on all three, and it updates itself on each. Some things are only on the Mac for now: the system calendar (elsewhere, iCal links), screenshots, noticing a call has started and the Share menu.
 
 ## Privacy
@@ -64,7 +64,7 @@ It started as a tool for meetings in **Catalan**, where most transcription servi
 - **Windows:** Windows 10 or 11, 64-bit, on an x86-64 PC with a processor with AVX2 (Intel since 2013, AMD since 2015) or on an ARM PC (Snapdragon) with Windows 11. WebView2 comes with Windows; the installer adds it if it's missing.
 - **Linux:** a 64-bit (x86-64) distribution with WebKitGTK 4.1, such as Ubuntu 22.04 or later, Debian 12, Fedora 38 or later, with a processor with AVX2. For the keys to be saved, a Secret Service (GNOME Keyring or KWallet).
 - 8 GB of memory. 16 GB is recommended for the local summary. On Windows x64 and Linux, the final pass and the summary use the graphics card if there is one (Vulkan: NVIDIA, AMD or Intel, with up-to-date drivers), and the processor otherwise. On ARM PCs, for now, always the processor.
-- About 600 MB of disk for the base models. Optional models take more: English 458 MB, Catalan Whisper 1.1 GB, Whisper for Spanish and English 574 MB, Gemma 5.2 GB.
+- About 600 MB of disk for the base models. Optional models take more: English 458 MB, Catalan Whisper 1.1 GB, Whisper for Spanish and English 574 MB, Gemma 5.2 GB. Settings › Models shows how much they take and which ones you use, and deletes the rest.
 
 ## Install
 
@@ -168,7 +168,7 @@ npm run interficie && npm run importa    # the interface, with tauri-driver (Win
 
 ## Translations
 
-The interface is available in Catalan, Spanish and English. Strings are in `app/src/locales/<language>/`. To fix a translation or add a language, see [docs/TRADUCCIONS.md](docs/TRADUCCIONS.md).
+The interface is available in Catalan, Spanish, English and Basque. Strings are in `app/src/locales/<language>/`. To fix a translation or add a language, see [docs/TRADUCCIONS.md](docs/TRADUCCIONS.md).
 
 ## Roadmap
 

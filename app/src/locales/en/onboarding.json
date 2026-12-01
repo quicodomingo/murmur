@@ -121,7 +121,10 @@
     "cloudConnected": "{{name}} connected. Key saved in the keychain, ending in …{{hint}}",
     "model": "Model:",
     "offlineCloud": "Audio never leaves this computer. For the summaries, only the meeting's text is sent, with your key.",
-    "analytics": "Send anonymous usage statistics: which features are used, with nothing of what's said in your meetings. You can change it in Settings › General."
+    "analytics": "Send anonymous usage statistics: which features are used, with nothing of what's said in your meetings. You can change it in Settings › General.",
+    "total": "In total",
+    "later": "You can change it, and delete what you don't use, in Settings › Models.",
+    "whisperBasque": "Basque is in beta: there's no Whisper that improves it yet, and the text stays as it was live, without punctuation."
   },
   "voice": {
     "kicker": "Optional",

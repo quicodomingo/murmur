@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { getVersion } from "@tauri-apps/api/app";
+import { getCurrentWindow } from "@tauri-apps/api/window";
 import { join } from "@tauri-apps/api/path";
 import { ask, open as openDialog, save } from "@tauri-apps/plugin-dialog";
 import { openUrl, revealItemInDir } from "@tauri-apps/plugin-opener";
@@ -45,11 +46,13 @@ import { locale, t as translate } from "@/lib/i18n";
 import { cloudModelName, coverEngine, coverReady, loadCloudModels, useCloud } from "@/lib/cloud";
 import { translateMeeting, useTranslating } from "@/lib/translate";
 import { offerGlossary } from "@/lib/glossary";
-import { bytes, downloadModel, modelInstalled, useModels } from "@/lib/models";
+import { bytes, downloadModel, modelInstalled, useModels, whenInstalled } from "@/lib/models";
+import { liveModel as liveModelFor } from "@/lib/modelUsage";
+import { MissingLanguageDialog, RecordingWithoutText } from "@/components/MissingLanguage";
 import { ensurePermissions } from "@/lib/permissions";
 import { usePostProcess, type AfterStep } from "@/lib/postprocess";
 import { AfterCard, AFTER_COUNTDOWN_MS } from "@/components/AfterCard";
-import { MarkdownSwitch, RoomMenu, StartOptions, type StartChoice } from "@/components/StartOptions";
+import { downloadLanguage, MarkdownSwitch, RoomMenu, StartOptions, type StartChoice } from "@/components/StartOptions";
 import { countBucket, minutesBucket, setAnalyticsAllowed, track } from "@/lib/analytics";
 import { introducedName, matchName } from "@/lib/intro";
 import { reveal } from "@/lib/reveal";
@@ -70,6 +73,7 @@ import { saveToNotion } from "@/lib/notion";
 import { exportSubtitles, rememberSource, type SubtitleFormat } from "@/lib/subtitles";
 import { initFeedback, onOpenFeedback } from "@/lib/feedback";
 import { FeedbackDialog } from "@/components/FeedbackDialog";
+import { LevelBars } from "@/components/LevelBars";
 import { markSeen, pendingReleases, releasesBetween, type WhatsNewRelease } from "@/lib/whatsnew";
 
 const ONBOARDED_KEY = "murmur.onboarded.v1";
@@ -264,6 +268,15 @@ export default function App() {
   const [importing, setImporting] = useState<{ id: string; done: number; total: number } | null>(null);
   const importingRef = useRef(importing);
   importingRef.current = importing;
+  /**
+   * Meetings recording now without live text: their language was still downloading
+   * (docs/mockups/models.html, steps 7 and 8). When they stop, their audio is transcribed.
+   */
+  const withoutText = useRef(new Set<string>());
+  /** Audio kept only to be transcribed, with "Desa l'àudio" off: deleted once that's done. */
+  const discardAfter = useRef(new Map<string, string>());
+  /** "Comença a gravar" with a language that isn't here yet: the dialog asking what to do. */
+  const [missing, setMissing] = useState<{ choice: Partial<StartChoice>; language: Language; fallback: Language } | null>(null);
 
   const meeting = (state.selectedId && state.open[state.selectedId]) || null;
   const recording = Object.values(state.open).find((m) => m.status === "recording") ?? null;
@@ -372,6 +385,14 @@ export default function App() {
         const imported = importingRef.current?.id === rec?.id;
         dispatch({ type: "stopped" });
         setImporting(null);
+        // Recorded without live text: now its audio goes through the engine in its language.
+        if (rec && withoutText.current.delete(rec.id)) setTimeout(() => void transcribeRef.current(rec.id), 0);
+        // Its audio was kept only for that: it goes now ("Desa l'àudio" off). The final pass has its own copy.
+        const discard = rec && imported ? discardAfter.current.get(rec.id) : undefined;
+        if (rec && discard) {
+          discardAfter.current.delete(rec.id);
+          backend.discardAudio(discard).then(() => dispatch({ type: "audio", id: rec.id, path: null }), (e) => console.error(e));
+        }
         if (rec) track(imported ? "file_transcribed" : "recording_finished", { minutes: minutesBucket(rec.duration), language: rec.language ?? "?", lines: countBucket(rec.utterances.length) });
         if (rec && !imported) {
           setStoppedAt({ id: rec.id, at: Date.now() });
@@ -572,11 +593,12 @@ export default function App() {
   // Load the live models ahead of time (once they're on disk) so recording starts at once.
   const liveModel: ModelId = settings.language === "en" ? "english" : "transcription";
   const liveModelReady = !!models.status[liveModel]?.installed;
-  const englishReady = !!models.status.english?.installed;
   const translating = useTranslating();
   /** The model the summaries use can translate too: Gemma downloaded, or Claude or ChatGPT connected. */
   const translationReady = coverReady(settings);
   const languageName = (l: "ca" | "es" | "en") => t(`settings:transcription.languages.${l}`);
+  /** A meeting language's name, "Català + castellà" included. */
+  const meetingLanguageName = (l: Language) => t(`settings:transcription.languages.${l === "ca-es" ? "caEs" : l}`);
   const startChoice: StartChoice = { language: settings.language, roomSpeakers: settings.roomSpeakers };
   useEffect(() => {
     if (backend.isTauri() && models.status.transcription?.installed && liveModelReady)
@@ -645,9 +667,10 @@ export default function App() {
   }, [recording, isImport, dispatch]);
 
   /** `choice`: language and people in the room picked right before starting (StartOptions); it becomes the default. */
-  const start = useCallback(async (choice?: Partial<StartChoice>) => {
+  const start = useCallback(async (choice?: Partial<StartChoice>, opts?: { withoutText?: boolean }) => {
     const language = choice?.language ?? settings.language;
     const roomSpeakers = choice?.roomSpeakers ?? settings.roomSpeakers;
+    const previous = settings.language;
     if (choice) updateSettings(choice);
     if (!backend.isTauri()) {
       toast.error(t("openAsApp"));
@@ -657,8 +680,16 @@ export default function App() {
       setOnboarding({ open: true, atModels: true });
       return;
     }
-    if (!models.status[language === "en" ? "english" : "transcription"]?.installed) {
-      toast.error(t("englishModelMissing"), { action: { label: t("settings"), onClick: () => setShowSettings(true) } });
+    // The language isn't here yet: record without live text, switch language, or wait (MissingLanguageDialog).
+    const live = liveModelFor(language);
+    const withoutLive = !modelInstalled(live);
+    if (withoutLive && !opts?.withoutText) {
+      const fallback = previous !== language && modelInstalled(liveModelFor(previous)) ? previous : "ca-es";
+      setMissing({ choice: { ...choice, language }, language, fallback });
+      // Started from an alert (the calendar, a detected meeting): the question is in this window.
+      if (backend.isTauri()) void getCurrentWindow().show().then(() => getCurrentWindow().setFocus()).catch(() => {});
+      const status = models.status[live];
+      if (status?.downloadable && !models.downloading[live] && !models.queued.includes(live)) void downloadLanguage(language, () => updateSettings({ language }));
       return;
     }
     setBusy(true);
@@ -680,8 +711,11 @@ export default function App() {
     // Whisper in the meeting's language, or sentence by sentence in Catalan and Spanish.
     // Its audio is kept for whatever can be done, and the steps are chosen when it ends (AfterCard).
     const finalModel = finalPassModel(language);
-    const finalText = !!finalModel && modelInstalled(finalModel);
-    post.planRecording(m.id, { verifySpeakers: true, finalText, language });
+    const finalText = !withoutLive && !!finalModel && modelInstalled(finalModel);
+    if (withoutLive) {
+      withoutText.current.add(m.id);
+      dispatch({ type: "pending", id: m.id, steps: ["transcribe"] });
+    } else post.planRecording(m.id, { verifySpeakers: true, finalText, language });
     backend.getGlossary().then((g) => (glossaryTerms.current = g)).catch(() => {});
     track("recording_started", { language, mic: sources.mic, system: sources.system, room: roomSpeakers, whisper: finalText, summary: settings.summarize ? settings.coverEngine : "off" });
     startedAt.current = Date.now();
@@ -701,16 +735,19 @@ export default function App() {
         language,
         finalText,
         guests: m.guests,
+        live: !withoutLive,
       });
       if (path) dispatch({ type: "audio", id: m.id, path });
+      if (withoutLive && !settings.saveAudio && path) discardAfter.current.set(m.id, path);
     } catch (e) {
+      withoutText.current.delete(m.id);
       dispatch({ type: "stopped" });
       toast.error(String(e));
     } finally {
       setBusy(false);
       setStarting(false);
     }
-  }, [dispatch, settings, updateSettings, post.planRecording, transcriptionReady, models.status, t]);
+  }, [dispatch, settings, updateSettings, post.planRecording, transcriptionReady, models.status, models.downloading, models.queued, t]);
   startRef.current = (choice) => {
     if (!recording && !busy) start(choice);
   };
@@ -719,7 +756,7 @@ export default function App() {
   const continueBlocked = (m: Meeting): string | null =>
     recording && recording.id !== m.id
       ? t("continueBlockedRecording")
-      : m.status === "processing" || state.finalPass[m.id]
+      : m.status === "processing" || state.finalPass[m.id] || m.pending?.includes("transcribe")
         ? t("continueBlockedFinishing")
         : null;
 
@@ -870,6 +907,58 @@ export default function App() {
   };
   const openAudioRef = useRef(openAudio);
   openAudioRef.current = openAudio;
+
+  /**
+   * A meeting recorded without live text: its audio through the engine in its language, into the
+   * same meeting (its notes and screenshots stay), once the model is here. Then the steps of a
+   * recording, as after any other one. If it can't now, it stays pending, with its button.
+   */
+  const transcribeRecorded = async (id: string) => {
+    const m = openRef.current[id] ?? (await backend.getMeeting(id).catch(() => null));
+    if (!m || m.status === "recording") return;
+    if (!m.audioPath) {
+      toast.error(t("start:deferred.noAudio"));
+      return;
+    }
+    const language = m.language ?? settings.language;
+    if (!modelInstalled(liveModelFor(language))) {
+      const waiting = toast.loading(t("start:deferred.waiting", { title: m.title }));
+      const ok = await whenInstalled(liveModelFor(language));
+      toast.dismiss(waiting);
+      if (!ok) return;
+    }
+    if (recordingRef.current || importingRef.current) return;
+    if (!openRef.current[id]) dispatch({ type: "opened", meeting: m });
+    dispatch({ type: "transcribing", id });
+    setImporting({ id, done: 0, total: 0 });
+    const finalModel = finalPassModel(language);
+    const finalText = !!finalModel && modelInstalled(finalModel);
+    post.planRecording(id, { verifySpeakers: true, finalText, language });
+    try {
+      await backend.startRecording({
+        meetingId: id,
+        mic: true,
+        micDevice: null,
+        system: false,
+        saveAudio: false,
+        recordingsDir: settings.recordingsDir,
+        maxSpeakers: settings.maxSpeakers,
+        threshold: settings.threshold,
+        verifySpeakers: true,
+        roomSpeakers: true,
+        language,
+        finalText,
+        file: m.audioPath,
+      });
+    } catch (e) {
+      dispatch({ type: "stopped" });
+      dispatch({ type: "pending", id, steps: ["transcribe", ...(m.pending ?? []).filter((s) => s !== "transcribe")] });
+      setImporting(null);
+      toast.error(String(e));
+    }
+  };
+  const transcribeRef = useRef(transcribeRecorded);
+  transcribeRef.current = transcribeRecorded;
 
   /** The switch beside the recording pill. The first time, it asks for the folder; the choice is
    * also the default for the next meetings. */
@@ -1086,6 +1175,7 @@ export default function App() {
   const retranscribe = async (m: Meeting, language: Language) => {
     if (!m.audioPath) return;
     const model = finalPassModel(language);
+    if (!model) return;
     if (!modelInstalled(model)) {
       toast(t("retranscribeNeedsWhisper"), { action: { label: t("settings:model.download"), onClick: () => downloadModel(model) } });
       return;
@@ -1207,7 +1297,22 @@ export default function App() {
     toast(t("speakersMerged", { from: speakerName(meeting, from), to: speakerName(meeting, to) }));
   };
   const renderTranscript = (compact: boolean) =>
-    meeting && (
+    meeting && meeting.status === "recording" && withoutText.current.has(meeting.id) ? (
+      <RecordingWithoutText language={meeting.language ?? settings.language} level={level} />
+    ) : meeting && meeting.status === "done" && meeting.pending?.includes("transcribe") ? (
+      <div className="mx-auto flex max-w-[420px] flex-col items-center px-6 pt-16 text-center">
+        <p className="text-[13px] leading-snug text-muted-foreground">{t("start:deferred.pending")}</p>
+        <button
+          type="button"
+          disabled={!!recording || busy || !!importing}
+          onClick={() => void transcribeRecorded(meeting.id)}
+          className="mt-3 flex h-8 items-center gap-2 rounded-lg bg-mm-new-meeting px-3 text-[13px] font-semibold text-mm-on-new-meeting hover:opacity-90 disabled:opacity-40"
+        >
+          {t("start:deferred.transcribe")}
+        </button>
+      </div>
+    ) : (
+      meeting && (
       <Transcript
         meeting={meeting}
         translating={translating[meeting.id] ?? null}
@@ -1252,6 +1357,7 @@ export default function App() {
             .finally(() => dispatch({ type: "removeScreen", id: meeting.id, path: s.path }))
         }
       />
+      )
     );
   const renderNotes = (mode: "side" | "full") =>
     meeting && (
@@ -1388,7 +1494,6 @@ export default function App() {
             onNew={() => start()}
             startChoice={startChoice}
             onStartChoice={updateSettings}
-            englishReady={englishReady}
             onSettings={() => setShowSettings(true)}
             onCalendarSettings={openCalendarSettings}
             onMobileSettings={openMobileSettings}
@@ -1435,6 +1540,16 @@ export default function App() {
             <div data-tauri-drag-region className="flex-1" />
 
             {recording && <MarkdownSwitch value={!!markdown[recording.id]} onChange={(on) => toggleMarkdown(recording.id, on)} className="mr-1" />}
+            {/* The meeting's language beside the pill: a wrong one is seen at once (docs/mockups/models.html, step 5). */}
+            {recording && !isImport && (
+              <span
+                className="mr-1 inline-flex h-6 items-center gap-1 rounded-md bg-mm-fill-subtle px-2 text-[12px] text-muted-foreground"
+                title={t("start:languageNow", { language: meetingLanguageName(recording.language ?? settings.language) })}
+              >
+                <Globe className="size-3 shrink-0" aria-hidden />
+                {meetingLanguageName(recording.language ?? settings.language)}
+              </span>
+            )}
             {recording?.sources?.mic && recording.sources.system && (
               <RoomMenu
                 value={settings.roomSpeakers}
@@ -1447,18 +1562,12 @@ export default function App() {
             )}
             {recording ? (
               <div className="flex h-[30px] items-center gap-2.5 rounded-[15px] bg-mm-recording-pill pl-3 pr-[3px] text-mm-on-recording-pill shadow-[0_0_0_1px_var(--mm-recording-pill-border)]">
-                {/* Two level bars, half a cycle apart; they only move while there's sound. */}
+                {/* The microphone's level, smoothed (LevelBars). */}
                 {isImport ? (
                   <span className="size-3 animate-spin rounded-full border-[1.5px] border-current/30 border-t-current" aria-hidden />
                 ) : (
                 <span className="flex h-3.5 items-center gap-[3px]" aria-hidden>
-                  {[0, 1].map((i) => (
-                    <span
-                      key={i}
-                      className={cn("h-3.5 w-1 rounded-[2px] bg-mm-recording-level", level > 0.003 && "mm-bar", i === 1 && "mm-bar-2")}
-                      style={level > 0.003 ? undefined : { transform: "scaleY(0.45)" }}
-                    />
-                  ))}
+                  <LevelBars level={level} barClassName="h-3.5 w-1" />
                 </span>
                 )}
                 <span className="text-[13px] font-medium">{isImport ? t("importing") : t("recording")}</span>
@@ -1556,7 +1665,12 @@ export default function App() {
                           <Sparkles className="size-3.5" /> {t("after.makeSummary")}
                         </DropdownMenuItem>
                       )}
-                      {!!meeting.pending?.length && meeting.status === "done" && (
+                      {meeting.pending?.includes("transcribe") && meeting.status === "done" && (
+                        <DropdownMenuItem disabled={!!recording || busy || !!importing} onSelect={() => void transcribeRecorded(meeting.id)}>
+                          <ListChecks className="size-3.5" /> {t("start:deferred.transcribe")}
+                        </DropdownMenuItem>
+                      )}
+                      {!!meeting.pending?.some((s) => s !== "transcribe") && meeting.status === "done" && (
                         <DropdownMenuItem disabled={!!state.finalPass[meeting.id]} onSelect={() => openLater(meeting)}>
                           <ListChecks className="size-3.5" /> {t("after.menu")}
                         </DropdownMenuItem>
@@ -1748,7 +1862,6 @@ export default function App() {
                     onOpenAudio={openAudio}
                     startChoice={startChoice}
                     onStartChoice={updateSettings}
-                    englishReady={englishReady}
                     busy={busy}
                     missingModel={!transcriptionReady}
                     downloading={models.downloading.transcription}
@@ -1796,6 +1909,7 @@ export default function App() {
         settings={settings}
         onChange={updateSettings}
         recording={!!recording}
+        meetings={state.summaries}
         onCheckUpdates={() => {
           setShowSettings(false);
           setUpdates((u) => ({ run: u.run + 1, manual: true }));
@@ -1829,6 +1943,26 @@ export default function App() {
         />
       )}
       <AboutDialog open={showAbout} onOpenChange={setShowAbout} />
+      <MissingLanguageDialog
+        language={missing?.language ?? null}
+        fallback={missing?.fallback ?? "ca-es"}
+        onClose={() => setMissing(null)}
+        onRecordWithout={() => {
+          const m = missing;
+          setMissing(null);
+          if (m) void start(m.choice, { withoutText: true });
+        }}
+        onRecordNow={() => {
+          const m = missing;
+          setMissing(null);
+          if (m) void start(m.choice);
+        }}
+        onSwitch={() => {
+          const m = missing;
+          setMissing(null);
+          if (m) void start({ ...m.choice, language: m.fallback });
+        }}
+      />
       <FeedbackDialog open={feedback.open} context={feedback.context} onOpenChange={(open) => setFeedback((f) => ({ ...f, open }))} />
       {whatsNew && !onboarding.open && (
         <WhatsNewDialog
@@ -1876,7 +2010,6 @@ function Welcome({
   onOpenAudio,
   startChoice,
   onStartChoice,
-  englishReady,
   busy,
   missingModel,
   downloading,
@@ -1886,7 +2019,6 @@ function Welcome({
   onOpenAudio: () => void;
   startChoice: StartChoice;
   onStartChoice: (change: Partial<StartChoice>) => void;
-  englishReady: boolean;
   busy: boolean;
   missingModel: boolean;
   downloading?: { done: number; total: number };
@@ -1931,15 +2063,16 @@ function Welcome({
         <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
           {t("emptyBody")}
         </p>
+        {/* What first, then "Comença" (docs/mockups/models.html, step 5). */}
+        <StartOptions value={startChoice} onChange={onStartChoice} className="mt-5" />
         <button
           type="button"
           onClick={onStart}
           disabled={busy}
-          className="mt-5 flex h-8 items-center gap-2 rounded-lg bg-mm-new-meeting px-3 text-[13px] font-semibold text-mm-on-new-meeting hover:opacity-90 disabled:opacity-40"
+          className="mt-4 flex h-8 items-center gap-2 rounded-lg bg-mm-new-meeting px-3 text-[13px] font-semibold text-mm-on-new-meeting hover:opacity-90 disabled:opacity-40"
         >
           <Mic className="size-3.5" /> {t("startRecording")}
         </button>
-        <StartOptions value={startChoice} onChange={onStartChoice} englishReady={englishReady} className="mt-2" />
         <p className="mt-3 text-[12px] text-text-secondary">{t("consentReminder")}</p>
         {startChoice.roomSpeakers && <p className="mt-1 max-w-xs text-[12px] text-text-secondary">{t("introHint")}</p>}
         <button

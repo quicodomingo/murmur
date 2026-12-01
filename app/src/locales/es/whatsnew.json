@@ -6,6 +6,34 @@
   "dontShow": "No volver a mostrar",
   "ok": "Entendido",
   "releases": {
+    "0.19.2": [
+      {
+        "title": "El euskera, en pruebas",
+        "text": "Ahora puedes grabar reuniones en euskera, también mezclado con el castellano, con el modelo de HiTZ, de la UPV/EHU. Es una versión de pruebas: el texto sale sin puntuación y aún no pasa Whisper.",
+        "link": "transcription",
+        "linkLabel": "Configuración › Transcripción"
+      },
+      {
+        "title": "Murmur, en euskera",
+        "text": "La interfaz ya se puede usar en euskera. Si ves algo que se podría decir mejor, envíanos un comentario.",
+        "link": "general",
+        "linkLabel": "Configuración › General"
+      },
+      {
+        "title": "El idioma de la reunión, más a la vista",
+        "text": "El selector de idioma ahora está antes del botón de grabar. Los idiomas que no tienes se descargan desde el mismo menú y, si aún se están descargando, puedes grabar igualmente: la reunión se transcribe entera al terminar."
+      },
+      {
+        "title": "Cuánto ocupan los modelos",
+        "text": "En Configuración › Modelos ves cuánto espacio ocupan, cuáles usas y puedes borrar de una vez los que no.",
+        "link": "models",
+        "linkLabel": "Configuración › Modelos"
+      },
+      {
+        "title": "Más fluido mientras grabas",
+        "text": "Las barras de nivel siguen la voz con suavidad, y la frase que se está escribiendo lleva «…» hasta que se sabe quién habla."
+      }
+    ],
     "0.19.1": [
       {
         "title": "Whisper, también en catalán y castellano mezclados",

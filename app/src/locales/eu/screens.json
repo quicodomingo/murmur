@@ -1,0 +1,7 @@
+{
+  "enlarge": "{{time}} minutuko pantaila-argazkia: handitu",
+  "remove": "Ezabatu {{time}} minutuko pantaila-argazkia",
+  "title": "{{time}} minutuko pantaila-argazkia",
+  "description": "Bileraren pantaila",
+  "alt": "Bileraren pantaila {{time}} minutuan"
+}

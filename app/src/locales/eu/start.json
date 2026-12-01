@@ -1,0 +1,48 @@
+{
+  "hint": "Bileraren hizkuntza eta aretoko jendea. Hurrengorako gogoratzen dira.",
+  "languageLabel": "Bileraren hizkuntza: {{language}}",
+  "englishMissing": "Eredua deskargatu behar da Ezarpenak › Transkripzioa atalean",
+  "roomLabel": "Mikrofonoan: {{value}}",
+  "alone": "Ni bakarrik",
+  "room": "Jende gehiago",
+  "aloneTitle": "Ni bakarrik mikrofonoan",
+  "aloneHint": "Dei batean, mikrofonotik sartzen den guztia «Zu» da.",
+  "roomTitle": "Gehiago gaude aretoan",
+  "roomHint": "Hainbat pertsona ordenagailu beraren aurrean: Murmur-ek ahotsak bereizten ditu.",
+  "englishMissingShort": "deskargatu behar da",
+  "languageGroup": "Bileraren hizkuntza",
+  "roomGroup": "Mikrofonoan",
+  "markdown": "Markdown",
+  "markdownLabel": "Gorde bilera hau Markdown formatuan",
+  "markdownHint": "Amaitzean, laburpena eta transkripzioa .md fitxategi batean gordetzen ditu zure karpetan",
+  "languageMissing": "Deskargatu behar da · {{size}}",
+  "languageDownloading": "Deskargatzen: {{done}} / {{total}}",
+  "download": "Deskargatu",
+  "languageReady": "«{{language}}» prest dago.",
+  "chooseIt": "Aukeratu",
+  "languageNow": "Bilera honen hizkuntza: {{language}}",
+  "missing": {
+    "title": "«{{language}}» deskargatzen ari da oraindik",
+    "text": "Orain has zaitezke: Murmur-ek audioa grabatzen du eta, bilera amaitzean, oso-osorik transkribatuko du ({{language}}). Bitartean ez da testurik egongo zuzenean, baina oharrak eta pantaila-argazkiak bai.",
+    "titleArrived": "«{{language}}» prest dago",
+    "textArrived": "Orain testua zuzenean dela grabatu dezakezu.",
+    "arrived": "prest",
+    "wait": "Itxaron",
+    "switch": "Aldatu hizkuntza: {{language}}",
+    "record": "Grabatu hizkuntza honetan: {{language}}",
+    "recordNow": "Hasi grabatzen",
+    "recordHint": "Zuzeneko testurik ez deskarga amaitu arte"
+  },
+  "without": {
+    "title": "Grabatzen, zuzeneko testurik gabe",
+    "text": "Eredua deskargatzen ari da oraindik. Bilera amaitzean, Murmur-ek oso-osorik transkribatuko du ({{language}}). Bitartean oharrak hartu eta pantaila-argazkiak atera ditzakezu.",
+    "arrived": "Eredua iritsi da. Bilera amaitzean, Murmur-ek oso-osorik transkribatuko du ({{language}}). Bitartean oharrak hartu eta pantaila-argazkiak atera ditzakezu."
+  },
+  "deferred": {
+    "waiting": "Eredua itxaroten «{{title}}» transkribatzeko…",
+    "pending": "Bilera hau zuzeneko testurik gabe grabatu zen, eta oraindik ez da transkribatu.",
+    "transcribe": "Transkribatu bilera",
+    "noAudio": "Ez da aurkitu bilera honen audioa."
+  },
+  "beta": "probetan"
+}

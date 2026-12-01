@@ -10,6 +10,7 @@
     "audio": "Audio",
     "transcription": "Transcription",
     "intelligence": "Intelligence",
+    "models": "Models",
     "export": "Export",
     "share": "Sharing",
     "claude": "Claude",
@@ -191,7 +192,9 @@
       "caEs": "Catalan + Spanish",
       "caEsHint": "Understands both languages, even mixed in the same sentence. When it ends, Whisper listens to the meeting again sentence by sentence: the Catalan ones with the Catalan Whisper and the Spanish ones with the general one (about 15 minutes per hour of meeting).",
       "en": "English",
-      "enHint": "Parakeet, by NVIDIA, transcribes live. When it's over, Whisper listens to the meeting again and rewrites the text (about 6 minutes per hour of meeting)."
+      "enHint": "Parakeet, by NVIDIA, transcribes live. When it's over, Whisper listens to the meeting again and rewrites the text (about 6 minutes per hour of meeting).",
+      "euEs": "Basque + Spanish",
+      "euEsHint": "Beta. Understands Basque and Spanish, also mixed in the same sentence. The text comes without punctuation and Whisper doesn't go over it yet. HiTZ's model, from the University of the Basque Country."
     },
     "languageGroup": "Language",
     "meetingLanguage": "Meeting Language",
@@ -472,5 +475,83 @@
     "none": "No model matches “{{query}}”",
     "noneHint": "Try the company's name, like “google” or “mistral”.",
     "escape": "Esc to close"
+  },
+  "modelsTab": {
+    "intro": "Models do the work on this computer, with no internet. They download when you turn a feature on and you can delete them whenever you like: if you need one again, Murmur will offer it again.",
+    "total": "taken by Murmur's models on this computer",
+    "free": "Free {{size}}…",
+    "freeTitle": "Free {{size}}?",
+    "freeMessage": "The models your settings don't use will be deleted. If you need one again, Murmur will offer it when you turn the feature on.",
+    "freeConfirm": "Delete Them",
+    "idleLegend": "Not in use · {{size}}",
+    "groups": {
+      "live": "Live",
+      "final": "Review afterwards",
+      "punctuation": "Punctuation",
+      "summary": "Summaries"
+    },
+    "groupHints": {
+      "live": "Transcribes while you talk",
+      "final": "Whisper listens to the meeting again",
+      "punctuation": "Full stops, commas and capitals",
+      "summary": "Writes the meeting's cover"
+    },
+    "names": {
+      "transcription": "Catalan and Spanish",
+      "english": "English",
+      "whisper-ca": "Catalan Whisper",
+      "whisper": "Whisper turbo",
+      "punctuation": "Catalan punctuation",
+      "llm": "Gemma",
+      "basque": "Basque and Spanish"
+    },
+    "short": {
+      "transcription": "the Catalan and Spanish model",
+      "english": "the English model",
+      "whisper-ca": "the Catalan Whisper",
+      "whisper": "Whisper turbo",
+      "punctuation": "Softcatalà's punctuation",
+      "llm": "Gemma",
+      "basque": "the Basque and Spanish model"
+    },
+    "sources": {
+      "transcription": "Projecte AINA's Conformer",
+      "english": "Parakeet, by NVIDIA",
+      "whisper-ca": "By the BSC",
+      "whisper": "By OpenAI",
+      "punctuation": "By Softcatalà",
+      "llm": "By Google",
+      "basque": "HiTZ's Conformer (UPV/EHU)"
+    },
+    "purposes": {
+      "transcription": "For \"Catalan\", \"Spanish\" and \"Catalan + Spanish\"",
+      "english": "For meetings in English",
+      "whisper-ca": "Writes the sentences in Catalan",
+      "whisper": "Writes Spanish and English, and tells each sentence's language",
+      "punctuation": "After the Catalan Whisper",
+      "llm": "Writes the summaries on this computer",
+      "basque": "For \"Basque + Spanish\", in beta"
+    },
+    "why": {
+      "language": "Your meetings are in {{language}}",
+      "noFinalPass": "\"Listen again with Whisper\" is off",
+      "noPunctuation": "\"Punctuation and capitals\" is off",
+      "noSummary": "Summaries are off",
+      "cloudSummary": "{{provider}} writes the summaries, with your key"
+    },
+    "needed": "Required",
+    "inUse": "In use",
+    "idle": "Not in use",
+    "delete": "Delete",
+    "downloading": "Downloading: {{done}} of {{total}}",
+    "lineUses_one": "Uses {{names}} · {{size}}, downloaded",
+    "lineUses_other": "Uses {{names}} · {{size}}, downloaded",
+    "lineMissing": "{{names}} is missing ({{size}})",
+    "lineDownloading": "Downloading {{names}}…",
+    "goTo": "Models ›",
+    "unusedTitle": "{{size}} you no longer use",
+    "unusedText": "Meetings in {{language}} don't use {{list}}. If you record in a language that needs them again, they'll be offered again.",
+    "unusedDelete": "Delete Them",
+    "unusedKeep": "Keep Them"
   }
 }

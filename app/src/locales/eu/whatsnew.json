@@ -1,0 +1,374 @@
+{
+  "heading": "Murmurren berritasunak",
+  "alsoIn": "{{version}} bertsioan ere · {{date}}",
+  "skipped_one": "Eta saltatu duzun bertsio bat gehiago: {{versions}}",
+  "skipped_other": "Eta saltatu dituzun beste {{count}} bertsio: {{versions}}",
+  "dontShow": "Ez erakutsi berriro",
+  "ok": "Ados",
+  "releases": {
+    "0.19.2": [
+      {
+        "title": "Euskara, probetan",
+        "text": "Orain bilerak euskaraz grabatu ditzakezu, baita gaztelaniarekin nahastuta ere, HiTZen (UPV/EHU) ereduarekin. Probako bertsioa da: testua puntuaziorik gabe ateratzen da eta Whisper ez da oraindik pasatzen.",
+        "link": "transcription",
+        "linkLabel": "Ezarpenak › Transkripzioa"
+      },
+      {
+        "title": "Murmur, euskaraz",
+        "text": "Interfazea euskaraz erabil daiteke jada. Hobeto esan daitekeen zerbait ikusten baduzu, bidali iruzkin bat.",
+        "link": "general",
+        "linkLabel": "Ezarpenak › Orokorra"
+      },
+      {
+        "title": "Bileraren hizkuntza, agerian",
+        "text": "Hizkuntza-hautatzailea grabatzeko botoiaren aurretik dago orain. Ez dituzun hizkuntzak menu beretik deskargatzen dira, eta oraindik deskargatzen ari badira ere, grabatu dezakezu: bilera osorik transkribatuko da amaitzean."
+      },
+      {
+        "title": "Zenbat hartzen duten ereduek",
+        "text": "Ezarpenak › Ereduak atalean ikusten duzu zenbat leku hartzen duten, zein erabiltzen dituzun, eta erabiltzen ez dituzunak batera ezaba ditzakezu.",
+        "link": "models",
+        "linkLabel": "Ezarpenak › Ereduak"
+      },
+      {
+        "title": "Arinago grabatzen duzun bitartean",
+        "text": "Maila-barrek leunki jarraitzen diote ahotsari, eta idazten ari den esaldiak «…» darama nork hitz egiten duen jakin arte."
+      }
+    ],
+    "0.19.1": [
+      {
+        "title": "Whisper, katalana eta gaztelania nahastuta ere",
+        "text": "«Katalana + gaztelania» aukeratzen baduzu, bilera amaitzean Whisperrek berriro entzuten du esaldiz esaldi: katalanezkoak Whisper katalanarekin eta gaztelaniazkoak orokorrarekin. Gure probetan, akatsak % 21etik % 6ra jaisten dira.",
+        "link": "transcription",
+        "linkLabel": "Ezarpenak › Transkripzioa"
+      },
+      {
+        "title": "Ordenagailuko bilerak, mugikorrean ere",
+        "text": "Aukeratu Ezarpenak › Mugikorra atalean ordenagailu honetako zein bilera nahi dituzun mugikorrean: azken astekoak, azken hilabetekoak, azken 3 hilabeteetakoak edo guztiak. Testua bakarrik iristen da, irakurtzeko eta bilatzeko. iPhonerako Murmur 1.1 behar da.",
+        "link": "mobile",
+        "linkLabel": "Ezarpenak › Mugikorra"
+      },
+      {
+        "title": "Bidali iruzkin bat",
+        "text": "Zerbaitek ez badu funtzionatzen edo ideia bat baduzu, orain Murmurretik esan dezakezu: Laguntza menua edo Ezarpenak › Orokorra. Errore-oharretan, «Kontatu zer gertatu den» aukerak errorea dakar jada. Ez da inoiz bileretako ezer bidaltzen.",
+        "link": "general",
+        "linkLabel": "Ezarpenak › Orokorra"
+      }
+    ],
+    "0.18.0": [
+      {
+        "title": "iPhonerako Murmur",
+        "text": "Grabatu eta transkribatu mugikorrean, konexiorik gabe, ordenagailua eskura ez duzunean. Konektatu hemen QR kode batekin: bilerak bakarrik igarotzen dira sare lokaletik, zifratuta, ordenagailuak azken pasada eta laburpena egiten ditu, eta berrikusita itzultzen dira mugikorrera. Bilatu Murmur App Storen.",
+        "link": "mobile",
+        "linkLabel": "Konektatu mugikor bat",
+        "image": "/whatsnew/mobil-ca.png",
+        "imageDark": "/whatsnew/mobil-ca-fosc.png"
+      }
+    ],
+    "0.17.0": [
+      {
+        "title": "Zuk aukeratzen duzu zer egin amaitzean",
+        "text": "Bilera bat amaitzean edo fitxategi bat irekitzean, zein urrats nahi dituzun aukeratzen duzu: hizlariak, Whisper, puntuazioa eta laburpena. Murmurrek aukera gogoratzen du, eta gerorako uzten duzuna bileraren menutik egin dezakezu."
+      },
+      {
+        "title": "Egutegia, Windowsen eta Linuxen ere",
+        "text": "Gehitu Google, Outlook edo iCloud egutegi baten iCal esteka, eta Murmurrek bilera bakoitzaren aurretik abisatuko dizu, izenburuarekin eta gonbidatuekin. Mac-en, sistemaren egutegiak ere gehitzen dira.",
+        "link": "calendar",
+        "linkLabel": "Ezarpenak › Egutegia"
+      },
+      {
+        "title": "Linuxen, sistemaren audioa ere bai",
+        "text": "Murmurrek ordenagailuan entzuten dena graba dezake jada, dei bateko ahotsak adibidez, PulseAudio edo PipeWire erabiliz, eta zure ahotsetik bereizten ditu.",
+        "link": "audio",
+        "linkLabel": "Ezarpenak › Audioa"
+      },
+      {
+        "title": "Laburpena, Gemini edo OpenRouterrekin ere",
+        "text": "Claude eta OpenAIz gain, orain laburpena Geminiri edo OpenRouterreko edozein ereduri idatzarazi diezaiokezu, zure gakoarekin. Eredua bilatzaile batekin aukeratzen da.",
+        "link": "intelligence",
+        "linkLabel": "Ezarpenak › Adimena"
+      },
+      {
+        "title": "Bilerarik ez erdizka",
+        "text": "Grabatzen ari den bitartean, ordenagailua ez da lokartzen. Eta mikrofonoak soinua bidaltzeari uzten badio (gailu-aldaketa bat, entzungailu batzuk deskonektatzen direlako), Murmurrek berehala esaten dizu eta berriro irekitzen du."
+      }
+    ],
+    "0.15.0": [
+      {
+        "title": "Txartel grafikoa, Windowsen eta Linuxen ere",
+        "text": "Whisperren azken pasadak eta laburpenak ordenagailuaren txartel grafikoa erabiltzen dute (NVIDIA, AMD edo Intel), Mac-en bezala. Ez da ezer konfiguratu behar: ez badago, edo eredua ez bada sartzen, Murmurrek prozesadorea erabiltzen du orain arte bezala."
+      },
+      {
+        "title": "ARM dun PCetarako Murmur",
+        "text": "Snapdragon dun PCetarako bertsio bat dago, Surface eta Copilot+ PCak bezalakoetarako, emulatua baino azkarragoa. PC horietako batean Murmur baduzu jada, deskargatu ARMerako instalatzailea behin; gero bakarrik eguneratzen da."
+      }
+    ],
+    "0.14.0": [
+      {
+        "title": "Gorde bilerak Notionen",
+        "text": "Konektatu Murmur Notionekin nabigatzailetik, gakorik sortu gabe, eta aukeratu zein orritara joango diren bilerak. Esportatu aukeratik edo bakarrik gordetzen dira amaitzean, eta testua bakarrik bidaltzen da.",
+        "link": "export",
+        "linkLabel": "Konektatu Notionekin"
+      },
+      {
+        "title": "Eta Obsidianen",
+        "text": "Obsidian erabiltzen baduzu, Murmurrek bilera bakoitza ohar gisa gordetzen du bertan, iragazteko propietateekin, zereginak kontrol-lauki gisa eta pantaila-argazkiekin. Eskuz Esportatu aukeratik edo bakarrik amaitzean.",
+        "link": "export",
+        "linkLabel": "Ezarpenak › Esportatu"
+      },
+      {
+        "title": "Azpitituluak",
+        "text": "Esportatu › Azpitituluak aukerak transkripzioa SRT edo WebVTT formatuan gordetzen du, bi lerroko esaldi laburretan, nahi baduzu hizlariaren izenarekin eta itzulpenean egin baduzu. Bilera bideo batetik badator, haren ondoan gordetzen dira izen berarekin."
+      },
+      {
+        "title": "Transkribatu bideoak",
+        "text": "Ireki edo askatu bideo bat (mp4, mov, mkv, webm) eta Murmurrek haren soinua transkribatzen du, audio batekin bezala. Partekatu menutik eta «Ireki honekin» aukeratik ere bai."
+      },
+      {
+        "title": "Ezarpen txukunagoak",
+        "text": "Ezarpenetako atalak alboko barra batean daude orain, eta Markdown Esportatu atal berrira eraman da, Notion eta Obsidianekin batera."
+      }
+    ],
+    "0.13.0": [
+      {
+        "title": "Aurkeztu zaitez Murmurri",
+        "text": "Esan «Murmur, ni Marta naiz» bilera batean, eta hizlari horrek Marta izena izango du. Ondo dator mikrofono berean hainbat pertsona zaudetenean. Katalanez, gaztelaniaz eta ingelesez funtzionatzen du."
+      },
+      {
+        "title": "Murmurrek zure ahotsa ezagutzen du",
+        "text": "Irakurri esaldi bat ozen, eta hortik aurrera Murmurrek «Zu» gisa markatuko zaitu lehen hitzetik, bilera guztietan. Ahots-aztarna ordenagailuan geratzen da, eta nahi duzunean ezaba dezakezu.",
+        "link": "transcription",
+        "linkLabel": "Gorde zure ahotsa"
+      },
+      {
+        "title": "Estatistika anonimoak",
+        "text": "Zer hobetu behar den jakiteko, Murmurrek erabilera-datu anonimoak bidaltzen ditu, adibidez zenbat bilera egiten dituzun eta zenbat irauten duten, tartetan. Ez da inoiz esaten denetik ezer bidaltzen, ez izenbururik, ez izenik. Ezarpenak › Orokorra atalean desaktiba ditzakezu.",
+        "link": "general",
+        "linkLabel": "Ezarpenak › Orokorra"
+      }
+    ],
+    "0.12.1": [
+      {
+        "title": "Bi Whisperrak, beti agerian",
+        "text": "Ezarpenak › Transkripzioa › Grabazioa amaitzean atalean Whisper katalana eta gaztelaniarako eta ingeleserako Whisperra daude, bakoitza zertarako den azalduta, eta etengailu bat Whisperren pasada itzaltzeko nahi ez baduzu.",
+        "link": "transcription",
+        "linkLabel": "Ireki ezarpenak"
+      },
+      {
+        "title": "Glosarioak zenbat aldiz zuzentzen duen",
+        "text": "Glosarioko hitz bakoitzaren ondoan zenbat aldiz zuzendu duen ageri da, zeinek egiten duten lana ikusteko."
+      }
+    ],
+    "0.12.0": [
+      {
+        "title": "Murmur, Windowsen eta Linuxen ere",
+        "text": "Orain Murmurrek Windowsen eta Linuxen ere funtzionatzen du, @xaviviroren lanari esker. Deskargak webgunean daude, eta bakarrik eguneratzen dira, Mac-en bezala."
+      },
+      {
+        "title": "Whisper bat katalanerako",
+        "text": "Katalanezko bilerak Barcelona Supercomputing Centerreko Whisper batek entzuten ditu berriro, gure probetan onena katalan zentralarekin, valentziarrarekin eta balearrarekin. Katalanez bilerak egiten badituzu, deskargatu (1,1 GB).",
+        "link": "transcription",
+        "linkLabel": "Ireki ezarpenak"
+      },
+      {
+        "title": "Itzuli transkripzioa",
+        "text": "«···» menuan, «Itzuli transkripzioa» aukerak katalanera, gaztelaniara edo ingelesera pasatzen du, laburpenen ereduarekin. Jatorrizkoa ez da ukitzen: nahi duzunean itzul zaitezke hartara."
+      },
+      {
+        "title": "Aukeratu laburpenaren hizkuntza",
+        "text": "«Sortu berriro» aukeraren ondoan, aukeratu zein hizkuntzatan nahi duzun laburpena, eta Murmurrek berriro idazten du."
+      },
+      {
+        "title": "Ekintzak, «···» botoian",
+        "text": "Jarraitu bilerarekin, Transkribatu berriro eta Ezabatu barrako «···» botoian daude orain, eta Kopiatu Markdownen eta audioa, Esportatu aukeran. Bilera bat amaitzean, testu berria gainetik pasatzen den argi batekin agertzen da."
+      }
+    ],
+    "0.11.4": [
+      {
+        "title": "Elkartu bi hizlari",
+        "text": "Murmurrek pertsona bera bi hizlaritan banatu badu, ireki izenaren menua eta aukeratu beste hizlari bati esaldi guztiak pasatzeko aukera. Bestearen izenarekin izena aldatuz ere egin dezakezu."
+      },
+      {
+        "title": "Softcatalàren puntuazioa",
+        "text": "Softcatalàren puntuazio-eredua deskarga daiteke jada. Puntuak, komak eta maiuskulak jartzen ditu katalana eta gaztelania nahasten dituzten bileretan.",
+        "link": "transcription",
+        "linkLabel": "Ireki ezarpenak"
+      }
+    ],
+    "0.11.3": [
+      {
+        "title": "Laburpena eta transkripzioa, bi fitxategitan",
+        "text": "Bilera bakoitza Markdownen «Dena» aukerarekin gordetzen baduzu, orain bi fitxategi sortzen dira: bata laburpenarekin eta oharrekin, eta bestea transkripzioarekin.",
+        "link": "transcription",
+        "linkLabel": "Ireki ezarpenak"
+      },
+      {
+        "title": "Egutegia atzeko planoan konektatzen da",
+        "text": "Egutegia konektatzean, ezarpenak itxi ditzakezu macOSek kontuak kargatzen dituen bitartean. Alboko barraren beheko adierazle batek esaten dizu noiz amaitu duen."
+      }
+    ],
+    "0.11.1": [
+      {
+        "title": "Esportatu nahi duzuna bakarrik",
+        "text": "Wordera eta Markdownera dena esporta dezakezu, laburpena eta oharrak bakarrik edo transkripzioa bakarrik. Wordek laburpena ere badakar orain. Eta bakarrik gordetzen diren Markdownetarako, zer sartzen den aukeratzen duzu.",
+        "link": "transcription",
+        "linkLabel": "Ireki ezarpenak"
+      },
+      {
+        "title": "Koskak oharretan",
+        "text": "Sakatu Tab paragrafo bati koska emateko eta Maius+Tab desegiteko. Zerrendetan, Tab-ek elementu bat aurrekoaren barruan sartzen du. Koska Worden, Markdownen eta partekatutako estekan mantentzen da."
+      }
+    ],
+    "0.11.0": [
+      {
+        "title": "Jarraitu bilera batekin",
+        "text": "Goizegi gelditu baduzu, sakatu «Jarraitu» hurrengo 10 minutuetan, edo aukeratu «Jarraitu bilerarekin» izenburuaren menuan. Dena bilera bakar batean geratzen da, etenaldia markatzen duen lerro batekin."
+      },
+      {
+        "title": "Ahots berak",
+        "text": "Jarraitzean, Murmurrek lehen hitz egin zutenak ezagutzen ditu eta haien izena eta kolorea mantentzen ditu. Audioa fitxategi bakar batean geratzen da eta iraupena zatien batura da."
+      }
+    ],
+    "0.10.0": [
+      {
+        "title": "Glosarioa",
+        "text": "Gehitu izenak eta markak, eta transkripzioak zuk bezala idatziko ditu, inportatzen dituzun audioetan ere bai. Esaldi batean izen bat zuzentzen duzunean, Murmurrek gehitzea proposatuko dizu.",
+        "link": "transcription",
+        "linkLabel": "Ireki glosarioa"
+      },
+      {
+        "title": "Gonbidatuen izenak, ondo idatzita",
+        "text": "Egutegiko bilera batean, gonbidatuen izenak glosario gisa hartzen dira, eta laburpenak ere ondo idazten ditu."
+      }
+    ],
+    "0.9.1": [
+      {
+        "title": "Arrastatu audio bat leihora",
+        "text": "Askatu audio edo bideo bat Murmurren leihoan eta transkribatu egiten du. Arrastatzen ari zaren bitartean, leihoak ireki dezakeen ala ez adierazten dizu."
+      }
+    ],
+    "0.9.0": [
+      {
+        "title": "Bidali audioak Murmurri beste aplikazio batzuetatik",
+        "text": "Murmur Partekatu menuan agertzen da: aukeratu audio bat Finderren, Mezuak aplikazioan edo fitxategiak partekatzen dituen edozein aplikaziotan, eta Murmurrek transkribatzen du. Finder › Ireki honekin ere erabil dezakezu, edo Docken ikonoan askatu."
+      }
+    ],
+    "0.8.0": [
+      {
+        "title": "Transkribatu fitxategi batetik",
+        "text": "Fitxategia › Transkribatu fitxategi batetik… (⌘O) aukeran mp3, m4a, wav, ogg edo beste edozein audio ireki dezakezu, eta Murmurrek bilera bat egiten du hizlariekin eta azken pasadarekin. Hizkuntza berak asmatzen du."
+      },
+      {
+        "title": "Murmur, Claudetik ere bai",
+        "text": "Claude Desktopek eta Claude Codek zure bilerak irakurri eta bilatu ditzakete, eta Mac honetako audioak transkribatu Murmurrekin. Audioa ez da inoiz Mac-etik ateratzen.",
+        "link": "claude",
+        "linkLabel": "Konektatu"
+      },
+      {
+        "title": "Marka berria",
+        "text": "Bi barrek pausa-botoia ziruditen. Orain Murmur «m» bat eta haren oihartzuna da: ahotsa eta transkripzioa."
+      },
+      {
+        "title": "Ezarpenak, argiago",
+        "text": "Ixteko botoi bat du, eta «Gordeta» esaten dizu ezarpen bat aldatzen duzun bakoitzean."
+      }
+    ],
+    "0.7.1": [
+      {
+        "title": "Oharren testua handiago edo txikiago",
+        "text": "⌘+ eta ⌘− teklekin oharren testuaren tamaina aldatzen duzu, eta ⌘0 teklak tamaina arruntera itzultzen du. Ikusi menuan ere badago."
+      }
+    ],
+    "0.7.0": [
+      {
+        "title": "Bilera bakoitza, Markdownen zure karpetan",
+        "text": "Aukeratu karpeta bat, eta Murmurrek laburpena, oharrak eta transkripzioa gordetzen ditu bertan bilera bakoitza amaitzean. Grabatzen ari zaren bitartean, goiko barratik aktibatu edo desaktibatu dezakezu.",
+        "link": "transcription",
+        "linkLabel": "Aukeratu karpeta"
+      },
+      {
+        "title": "Azalak Laburpena du izena orain",
+        "text": "Horrela aurkituko duzu aplikazio osoan eta partekatutako orrietan. Markdownen esportatzean edo kopiatzean laburpena ere sartzen da."
+      },
+      {
+        "title": "Gelditzeko botoia, ikusgarriagoa",
+        "text": "Grabazioa gelditzeko botoia, goiko barran, handiagoa da eta hobeto ikusten da."
+      }
+    ],
+    "0.6.0": [
+      {
+        "title": "Cloudflare Murmurretik konfiguratzen da",
+        "text": "Ireki Cloudflare tokena prest duela, itsatsi, eta Murmurrek partekatzeko zure gunea argitaratzen du bertan. Ez da terminalik behar.",
+        "link": "share",
+        "linkLabel": "Konfiguratu"
+      },
+      {
+        "title": "Partekatu pantaila-argazkiak eta audioa ere",
+        "text": "Aukeratu zer agertzen den. Esteka irekitzen duenak grabazioa entzun dezake, minutu bakoitzera jauzi egin eta dena Markdownen deskargatu. Partekatutako bilerek esteka-ikono bat dute."
+      },
+      {
+        "title": "Transkribatu berriro beste hizkuntza batean",
+        "text": "Hizkuntza okerrarekin grabatu bazenuen, bileraren izenburuaren menuan Whisperrek berriro entzuten du katalanez, gaztelaniaz edo ingelesez."
+      }
+    ],
+    "0.5.0": [
+      {
+        "title": "Partekatu bilera bat esteka batekin",
+        "text": "Aukeratu azala, oharrak edo transkripzioa partekatu nahi dituzun, noiz iraungitzen den esteka eta pasahitza duen. Murmurrek Mac honetan zifratzen du eta zure Cloudflare kontuan argitaratzen du, doakoa dena.",
+        "link": "share",
+        "linkLabel": "Konfiguratu"
+      },
+      {
+        "title": "Eguneratze fidagarriagoak",
+        "text": "Eguneratze-paketea ondo deskonprimatzen da, eta zerbaitek huts egiten badu, leihoak azaltzen du deformatu gabe."
+      }
+    ],
+    "0.4.0": [
+      {
+        "title": "Etiketak bilerak antolatzeko",
+        "text": "Jarri nahi adina bileraren izenburuaren azpian. Alboko barran iragazi eta bilatu ditzakezu. Eskuineko klikarekin izena aldatu, elkartu edo ezabatu egiten dituzu."
+      },
+      {
+        "title": "Aukeratu hasi aurretik",
+        "text": "Grabatzen hastean, hizkuntza aukeratu dezakezu eta gelan jende gehiago dagoen esan. Norbait bilera erdian sartzen bada, grabazioa gelditu gabe alda dezakezu."
+      },
+      {
+        "title": "Azala, Claude edo OpenAIrekin ere",
+        "text": "Zure kontuarekin eta zure gakoarekin bazabiltza, azala segundotan idazten da eta eredua aukera dezakezu. Testua bakarrik bidaltzen da, inoiz ez audioa. Lehenespenez, dena Mac honetan egiten jarraitzen du.",
+        "link": "intelligence",
+        "linkLabel": "Aukeratu nork idazten duen"
+      },
+      {
+        "title": "Grabazio-barra erosoagoa",
+        "text": "Pantaila-argazkia da botoi nagusia, eta grabazioa gelditzeko berrespena eskatzen zaizu. Bilera bateko pantaila-argazkiak ere esporta daitezke."
+      },
+      {
+        "title": "Lan bakarra aldi berean",
+        "text": "Beste bilera bat grabatzen ari zaren bitartean edo dei bat duzunean, Murmurrek itxaron egiten du aurreko bilera amaitzeko. Horrela, ordenagailua ez da moteltzen. Gainera, dei bateko hizlari bakoitzak bere kolorea du."
+      }
+    ],
+    "0.3.0": [
+      {
+        "title": "Bilerak katalanez, gaztelaniaz edo ingelesez",
+        "text": "Aukeratu zein hizkuntzatan hitz egiten den. «Katalana + gaztelania» aukerarekin biak ulertzen ditu, baita esaldi berean nahastuta ere.",
+        "link": "transcription",
+        "linkLabel": "Aukeratu hizkuntza"
+      },
+      {
+        "title": "Whisperrek transkripzioa berrikusten du",
+        "text": "Bilera hizkuntza bakarrean bada, amaitzean Whisperrek berriro entzuten du eta puntuazioa, maiuskulak eta ondo idatzitako izenak jartzen ditu. 6 minutu inguru bileraren ordu bakoitzeko."
+      },
+      {
+        "title": "Murmur, gaztelaniaz eta ingelesez ere",
+        "text": "Interfazeak sistemaren hizkuntza jarraitzen du. Nahi duzunean alda dezakezu.",
+        "link": "general",
+        "linkLabel": "Aldatu Murmurren hizkuntza"
+      },
+      {
+        "title": "Azala, aukeratzen duzun hizkuntzan",
+        "text": "Murmurrenean edo bilerarenean.",
+        "link": "intelligence",
+        "linkLabel": "Aukeratu azalaren hizkuntza"
+      }
+    ]
+  }
+}

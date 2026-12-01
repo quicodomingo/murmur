@@ -7,6 +7,7 @@ import i18n, { t } from "./i18n";
  * A version with no notes shows nothing.
  */
 export const RELEASES: { version: string; date: string }[] = [
+  { version: "0.19.2", date: "2026-12-01" },
   { version: "0.19.1", date: "2026-11-25" },
   { version: "0.18.0", date: "2026-11-23" },
   { version: "0.17.0", date: "2026-11-18" },
@@ -32,7 +33,7 @@ export const RELEASES: { version: string; date: string }[] = [
 ];
 
 /** Where a note's link goes: a tab of the settings. */
-export type WhatsNewLink = "general" | "appearance" | "calendar" | "audio" | "transcription" | "intelligence" | "export" | "share" | "claude" | "mobile";
+export type WhatsNewLink = "general" | "appearance" | "calendar" | "audio" | "transcription" | "intelligence" | "models" | "export" | "share" | "claude" | "mobile";
 /**
  * One note. `image` (and `imageDark`, for the dark mode) is optional, for a big one: a file in
  * `public/whatsnew/`, about 880×400 px, shown above the note.

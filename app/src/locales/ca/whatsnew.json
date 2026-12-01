@@ -6,6 +6,34 @@
   "dontShow": "No ho tornis a mostrar",
   "ok": "Entesos",
   "releases": {
+    "0.19.2": [
+      {
+        "title": "L'euskera, en proves",
+        "text": "Ara pots gravar reunions en euskera, també barrejat amb el castellà, amb el model de HiTZ, de la UPV/EHU. És una versió de proves: el text surt sense puntuació i encara no hi passa Whisper.",
+        "link": "transcription",
+        "linkLabel": "Configuració › Transcripció"
+      },
+      {
+        "title": "Murmur, en euskera",
+        "text": "La interfície ja es pot fer servir en euskera. Si hi veus alguna cosa que es podria dir millor, envia'ns un comentari.",
+        "link": "general",
+        "linkLabel": "Configuració › General"
+      },
+      {
+        "title": "La llengua de la reunió, més a la vista",
+        "text": "El selector de llengua ara és abans del botó de gravar. Les llengües que no tens es baixen des del mateix menú i, si encara s'estan baixant, pots gravar igualment: la reunió es transcriu sencera en acabar."
+      },
+      {
+        "title": "Quant ocupen els models",
+        "text": "A Configuració › Models veus quant espai ocupen, quins fas servir i pots esborrar d'un cop els que no.",
+        "link": "models",
+        "linkLabel": "Configuració › Models"
+      },
+      {
+        "title": "Més fluid mentre graves",
+        "text": "Les barres de nivell segueixen la veu amb suavitat, i la frase que s'està escrivint porta «…» fins que se sap qui parla."
+      }
+    ],
     "0.19.1": [
       {
         "title": "Whisper, també en català i castellà barrejats",

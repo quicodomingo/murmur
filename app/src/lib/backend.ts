@@ -20,7 +20,7 @@ import type {
   LlmTask,
   Meeting,
   MeetingPart,
-  PostStage,
+  PendingStep,
   MeetingSummary,
   ModelId,
   ModelStatus,
@@ -60,8 +60,12 @@ export const startRecording = (opts: {
    * speaker]: their voices come back with their number) and its recording, which goes on.
    */
   resume?: { duration: number; lines: [number, number, number][]; audioPath: string | null };
+  /** false: the language's model isn't here yet; it records without live text, keeping the audio to transcribe at the end. */
+  live?: boolean;
 }) =>
-  invoke<{ audioPath: string | null; offset: number }>("start_recording", { ...opts, file: opts.file ?? null, guests: opts.guests ?? [], resume: opts.resume ?? null });
+  invoke<{ audioPath: string | null; offset: number }>("start_recording", { ...opts, file: opts.file ?? null, guests: opts.guests ?? [], resume: opts.resume ?? null, live: opts.live ?? true });
+/** Deletes a meeting's .ogg (kept only to be transcribed, with "Desa l'àudio" off). */
+export const discardAudio = (path: string) => invoke<void>("discard_audio", { path });
 
 /** Audio files File › Open Audio… offers (import.rs EXTENSIONS). */
 export const AUDIO_EXTENSIONS = ["mp3", "m4a", "aac", "wav", "aif", "aiff", "caf", "flac", "ogg", "opus", "mp4", "mov", "m4v", "mkv", "webm"];
@@ -98,7 +102,7 @@ export const onContinueRequest = (fn: (meetingId: string) => void) => listen<str
 
 /** One batch of edits to a meeting (db.rs `Changes`). */
 export type Changes = {
-  meta?: Partial<Pick<Meeting, "title" | "duration" | "status" | "speakerNames" | "sources" | "language" | "tags">> & { audioPath?: string | null; cover?: Cover | null; guests?: string[]; screens?: Screen[]; shares?: ShareLink[]; parts?: MeetingPart[]; translation?: Translation | null; pending?: PostStage[] };
+  meta?: Partial<Pick<Meeting, "title" | "duration" | "status" | "speakerNames" | "sources" | "language" | "tags">> & { audioPath?: string | null; cover?: Cover | null; guests?: string[]; screens?: Screen[]; shares?: ShareLink[]; parts?: MeetingPart[]; translation?: Translation | null; pending?: PendingStep[] };
   utterances?: Utterance[];
   notes?: { doc: JSONContent; blocks: { t: number; text: string }[] };
 };

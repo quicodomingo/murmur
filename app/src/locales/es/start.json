@@ -14,5 +14,35 @@
   "roomGroup": "En el micrófono",
   "markdown": "Markdown",
   "markdownLabel": "Guardar esta reunión en Markdown",
-  "markdownHint": "Al terminar, guarda el resumen y la transcripción en un archivo .md en tu carpeta"
+  "markdownHint": "Al terminar, guarda el resumen y la transcripción en un archivo .md en tu carpeta",
+  "languageMissing": "Hay que descargarlo · {{size}}",
+  "languageDownloading": "Descargando: {{done}} de {{total}}",
+  "download": "Descargar",
+  "languageReady": "«{{language}}» ya está.",
+  "chooseIt": "Elegirla",
+  "languageNow": "Idioma de esta reunión: {{language}}",
+  "missing": {
+    "title": "«{{language}}» aún se está descargando",
+    "text": "Puedes empezar ya: Murmur graba el audio y, cuando termine la reunión, la transcribirá entera en {{language}}. Mientras tanto no habrá texto en directo, pero sí las notas y las capturas.",
+    "titleArrived": "«{{language}}» ya está",
+    "textArrived": "Ya puedes grabar con texto en directo.",
+    "arrived": "listo",
+    "wait": "Esperar",
+    "switch": "Cambiar a {{language}}",
+    "record": "Grabar en {{language}}",
+    "recordNow": "Empezar a grabar",
+    "recordHint": "Sin texto en directo hasta que termine la descarga"
+  },
+  "without": {
+    "title": "Grabando, sin texto en directo",
+    "text": "El modelo aún se está descargando. Cuando termine la reunión, Murmur la transcribirá entera en {{language}}. Puedes ir tomando notas y haciendo capturas.",
+    "arrived": "El modelo ya está. Cuando termine la reunión, Murmur la transcribirá entera en {{language}}. Puedes ir tomando notas y haciendo capturas."
+  },
+  "deferred": {
+    "waiting": "Esperando el modelo para transcribir «{{title}}»…",
+    "pending": "Esta reunión se grabó sin texto en directo y aún no se ha transcrito.",
+    "transcribe": "Transcribir la reunión",
+    "noAudio": "No se ha encontrado el audio de esta reunión."
+  },
+  "beta": "en pruebas"
 }

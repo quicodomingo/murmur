@@ -1,0 +1,40 @@
+{
+  "nav": "Bilerak",
+  "deleteMeeting": "Ezabatu bilera…",
+  "newMeeting": "Bilera berria",
+  "search": "Bilatu bilera guztietan",
+  "clearSearch": "Garbitu bilaketa",
+  "recording": "Grabatzen",
+  "verifyingSpeakers": "Hizlariak egiaztatzen",
+  "localOnly": "Dena Mac honetan geratzen da",
+  "settings": "Ezarpenak",
+  "settingsShortcut": "Ezarpenak (⌘,)",
+  "searching": "Bilatzen…",
+  "noResults": "Emaitzarik ez.",
+  "results": "Bilaketaren emaitzak",
+  "note": "oharra",
+  "moreHits_one": "eta beste {{count}}",
+  "moreHits_other": "eta beste {{count}}",
+  "mobile": {
+    "label": "Mugikorra: {{state}}",
+    "upToDate": "Eguneratuta",
+    "syncing": "Sinkronizatzen…",
+    "receiving": "«{{title}}» jasotzen…",
+    "receivingUntitled": "Bilera bat jasotzen…",
+    "waitingShort_one": "{{count}} bilera prozesatzeko",
+    "waitingShort_other": "{{count}} bilera prozesatzeko",
+    "problem": {
+      "offline": "Sarerik ez: mugikorrak ezin du ordenagailu hau aurkitu.",
+      "listen": "Ezin da mugikorrarekiko konexioa ireki ordenagailu honetan."
+    },
+    "phones_one": "{{count}} mugikor",
+    "phones_other": "{{count}} mugikor",
+    "waiting": "Azken pasadaren zain",
+    "meetings_one": "{{count}} bilera",
+    "meetings_other": "{{count}} bilera",
+    "none": "Bat ere ez",
+    "lastSync": "Azken sinkronizazioa",
+    "never": "Oraindik ez",
+    "settings": "Mugikorraren ezarpenak"
+  }
+}

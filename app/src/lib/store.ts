@@ -16,6 +16,7 @@ import {
   type Meeting,
   type MeetingPart,
   type MeetingSummary,
+  type PendingStep,
   type PostStage,
   type Screen,
   type ShareLink,
@@ -110,7 +111,9 @@ export type Action =
   | { type: "postDone"; id: string }
   /** The steps left undone when it ended, that can still be done later. */
   /** The steps left to do since it ended (chosen and not yet done, or left for later). */
-  | { type: "pending"; id: string; steps: PostStage[] };
+  | { type: "pending"; id: string; steps: PendingStep[] }
+  /** A meeting recorded without live text: its audio is being transcribed into it now. */
+  | { type: "transcribing"; id: string };
 
 /** A step done: it's no longer pending. */
 const done = (m: Meeting, stage: PostStage | null): Meeting =>
@@ -126,6 +129,7 @@ const summaryOf = (m: Meeting): MeetingSummary => ({
   shares: m.shares,
   device: m.device,
   pending: m.pending,
+  language: m.language,
 });
 
 /** Tag names ignore capitals: the first spelling of each one stays. */
@@ -272,6 +276,8 @@ export function reducer(state: State, action: Action): State {
     }
     case "pending":
       return updateMeeting(state, action.id, (m) => ({ ...m, pending: action.steps }));
+    case "transcribing":
+      return updateMeeting(state, action.id, (m) => ({ ...m, status: "recording", utterances: [], pending: (m.pending ?? []).filter((s) => s !== "transcribe") }));
     case "speakersVerified":
       return updateMeeting(state, action.id, (m) => done(relabel(m, action.base, action.assignments), "speakers"));
     case "retranscribed": {

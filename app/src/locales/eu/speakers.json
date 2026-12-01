@@ -1,0 +1,9 @@
+{
+  "defaultName": "{{n}}. hizlaria",
+  "changeSpeaker": "{{name}}: aldatu hizlaria",
+  "guestsLabel": "Gonbidatuak: «{{name}}» hau da…",
+  "rename": "Aldatu izena: «{{name}}»…",
+  "newSpeaker": "Hizlari berria…",
+  "nameLabel": "Hizlariaren izena",
+  "mergeInto": "«{{name}}»(r)en esaldi guztiak hauenak dira…"
+}

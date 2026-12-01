@@ -1,0 +1,44 @@
+{
+  "title": "Murmur-i buruz",
+  "version": "{{version}} bertsioa",
+  "description": "Bileren transkripzioa zuzenean, katalana erdigunean dela. Dena Mac honetan prozesatzen da: audioa eta testua ez dira inoiz ordenagailutik ateratzen. Lokala pribatua da.",
+  "analytics": "Desaktibatzen ez badituzu, Murmur-ek erabilera-estatistika anonimoak bidaltzen ditu Aptabase-rekin: zein funtzio erabiltzen diren, bilerek zenbat irauten duten, bertsioa eta sistema. Inolako identifikatzailerik gabe eta bileretako ezer gabe (izenburuak, testua, izenak, oharrak edo audioa). Ezarpenak › Orokorra atalean desaktibatzen dira.",
+  "chips": {
+    "local": "Bilerak ez dira Mac-etik ateratzen",
+    "noCloud": "Hodeirik eta konturik gabe",
+    "languages": "Katalana eta gaztelania"
+  },
+  "openSource": "Kode irekiko ereduak eta tresnak",
+  "thanks": "Murmur proiektu hauei esker existitzen da. Eskerrik asko horietan laguntzen duten guztiei.",
+  "roles": {
+    "transcription": "Transkripzioa",
+    "english": "Ingelesezko transkripzioa",
+    "final": "Azken transkripzioa gaztelaniaz eta ingelesez",
+    "finalCa": "Azken transkripzioa katalanez",
+    "vad": "Ahotsaren detekzioa",
+    "speakers": "Hizlariak",
+    "turns": "Hitz egiteko txandak",
+    "verification": "Hizlarien egiaztapena",
+    "punctuation": "Puntuazioa eta letra larriak",
+    "cover": "Laburpena",
+    "basque": "Euskarazko transkripzioa (probetan)"
+  },
+  "conformerName": "Conformer katalana eta gaztelania",
+  "conformerAuthor": "AINA proiektua (BSC), NVIDIAren eredu batetik abiatuta",
+  "bscAuthor": "BSC, Whisper large-v3-tik abiatuta",
+  "fullstopName": "Fullstop katalana",
+  "tool": "Tresna",
+  "tools": {
+    "echo": "WebRTC oihartzun-ezeztapena (sonora)",
+    "publicDomain": "Jabari publikoa",
+    "radix": "Radix UI eta shadcn/ui",
+    "docx": "docx (Word-era esportatzea)",
+    "lucide": "Lucide ikonoak"
+  },
+  "hideTools": "Ezkutatu tresnak",
+  "showTools": "Ikusi lizentzia eta mendekotasun guztiak",
+  "madeBy": "Bartzelonan egina, Quico Domingok",
+  "pcBy": "Windows eta Linux bertsioak, Xavi Vinaixari esker",
+  "basqueName": "Conformer euskara eta gaztelania",
+  "basqueAuthor": "HiTZ eta Aholab (UPV/EHU)"
+}

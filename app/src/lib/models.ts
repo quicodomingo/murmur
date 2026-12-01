@@ -18,7 +18,7 @@ export type ModelsState = {
   loaded: boolean;
 };
 
-const MODEL_IDS: ModelId[] = ["transcription", "punctuation", "llm", "english", "whisper", "whisper-ca"];
+const MODEL_IDS: ModelId[] = ["transcription", "punctuation", "llm", "english", "whisper", "whisper-ca", "basque"];
 
 /** Each model's name, as the subject of a sentence ("El model de transcripció"); read in the interface language. */
 export const MODEL_NAMES = Object.defineProperties(
@@ -92,6 +92,9 @@ export function useModels(): ModelsState {
 
 export const modelInstalled = (id: ModelId) => !!state.status[id]?.installed;
 
+/** The models' state now, outside React (StartOptions' downloads). */
+export const getModels = () => state;
+
 /** Resolves when the download of `id` ends: true if the model is now installed. */
 function finished(id: ModelId): Promise<boolean> {
   return new Promise((resolve) => waiters.set(id, [...(waiters.get(id) ?? []), resolve]));
@@ -115,6 +118,17 @@ export async function downloadQueue(ids: ModelId[]): Promise<boolean> {
     }
   }
   return true;
+}
+
+/**
+ * Resolves true once `id` is on this computer: at once if it already is, when its download ends
+ * if one is going, or after starting one. False if it fails or is cancelled.
+ */
+export async function whenInstalled(id: ModelId): Promise<boolean> {
+  if (state.status[id]?.installed) return true;
+  const done = finished(id);
+  if (!state.downloading[id] && !state.queued.includes(id)) await downloadModel(id);
+  return done;
 }
 
 /** FAKE: fills the bar in about four seconds, then the model is "installed". */

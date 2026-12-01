@@ -1,0 +1,47 @@
+{
+  "participants_one": "{{count}} parte-hartzaile",
+  "participants_other": "{{count}} parte-hartzaile",
+  "listening": "Entzuten… Transkripzioa hemen agertuko da norbaitek hitz egiten duenean.",
+  "empty": "Bilera honek ez du transkripziorik.",
+  "backToLive": "Itzuli zuzenekora",
+  "titleLabel": "Bileraren izenburua",
+  "linkedNote": "Lotutako oharra",
+  "playFrom": "Entzun {{time}} minututik aurrera",
+  "edited": "editatua",
+  "copy": "Kopiatu",
+  "copied": "Kopiatuta",
+  "editUtterance": "Editatu esaldia",
+  "almostDone": "gutxi falta da",
+  "minutesLeft": "{{minutes}} min inguru",
+  "paused": "pausatuta",
+  "pausedRecording": "Grabatzen amaitzen duzunean jarraituko du, grabazio berria ondo joan dadin.",
+  "pausedCall": "Dei bat abian dago. Amaitzen denean jarraituko du, ordenagailua ez kargatzeko.",
+  "stages": {
+    "speakers": {
+      "title": "Hizlariak egiaztatzen…",
+      "hint": "Bilera osoa berriro aztertzen da ahotsak hobeto bereizteko. Irakurtzen eta editatzen jarrai dezakezu."
+    },
+    "text": {
+      "title": "Transkripzioa hobetzen…",
+      "hint": "Whisper-ek bilera berriro entzuten du eta testua berridazten du, puntuazioarekin eta letra larriekin. Zuzendu dituzun esaldiak ez dira ukitzen."
+    },
+    "punctuation": {
+      "title": "Puntuazioa jartzen…",
+      "hint": "Puntuak, komak eta letra larriak. Zuzendu dituzun esaldiak ez dira ukitzen."
+    },
+    "cover": {
+      "title": "Laburpena prestatzen…",
+      "hint": "Hizkuntza-eredu lokala transkripzioa irakurtzen ari da. Irakurtzen eta editatzen jarrai dezakezu."
+    }
+  },
+  "pause": "Etenaldia, {{from}}-{{to}} · {{duration}}",
+  "original": "Jatorrizkoa",
+  "removeTranslation": "Kendu itzulpena",
+  "translatedBy": "{{model}} bidez itzulia",
+  "translating": "Transkripzioa itzultzen ({{language}})",
+  "translatingLines": "{{done}} / {{total}} esaldi",
+  "translationOfOlder": "jatorrizkoaren itzulpena, zuzendu aurretikoa",
+  "translationMissing_one": "Ezin izan da esaldi {{count}} itzuli: jatorrizkoa erakusten da.",
+  "translationMissing_other": "Ezin izan dira {{count}} esaldi itzuli: jatorrizkoa erakusten da.",
+  "translationFailed": "Ezin izan da itzuli: {{error}}"
+}

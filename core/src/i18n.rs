@@ -12,16 +12,19 @@ pub enum Lang {
     Ca = 0,
     Es = 1,
     En = 2,
+    /// Basque: its texts are in i18n_eu.rs; one missing there falls back to Catalan.
+    Eu = 3,
 }
 
 static LANG: AtomicU8 = AtomicU8::new(Lang::Ca as u8);
 
-/// "ca", "es" or "en"; anything else is ignored. Returns whether the language changed.
+/// "ca", "es", "en" or "eu"; anything else is ignored. Returns whether the language changed.
 pub fn set(code: &str) -> bool {
     let lang = match code {
         "ca" => Lang::Ca,
         "es" => Lang::Es,
         "en" => Lang::En,
+        "eu" => Lang::Eu,
         _ => return false,
     };
     LANG.swap(lang as u8, Ordering::Relaxed) != lang as u8
@@ -31,6 +34,7 @@ pub fn lang() -> Lang {
     match LANG.load(Ordering::Relaxed) {
         1 => Lang::Es,
         2 => Lang::En,
+        3 => Lang::Eu,
         _ => Lang::Ca,
     }
 }
@@ -38,6 +42,7 @@ pub fn lang() -> Lang {
 /// The text for `key` in the current language (the key itself if it doesn't exist).
 pub fn t(key: &'static str) -> &'static str {
     match strings(key) {
+        Some(s) if lang() == Lang::Eu => crate::i18n_eu::basque(key).unwrap_or(s[0]),
         Some(s) => s[lang() as usize],
         None => {
             debug_assert!(false, "missing text: {key}");
@@ -555,6 +560,17 @@ mod tests {
         set("ca");
         assert_eq!(tr!("tray_start"), "Comença a gravar");
         assert!(!set("fr"));
+    }
+
+    #[test]
+    fn every_text_has_its_basque() {
+        let source = include_str!("i18n.rs");
+        let body = &source[source.find("Some(match key {").unwrap()..source.find("_ => return None").unwrap()];
+        let keys: Vec<&str> = body.lines().filter_map(|l| l.trim().strip_prefix('"')?.split_once("\" => [").map(|(k, _)| k)).collect();
+        assert!(keys.len() > 100);
+        let missing: Vec<&&str> = keys.iter().filter(|k| crate::i18n_eu::basque(k).is_none()).collect();
+        assert!(missing.is_empty(), "no Basque for {missing:?}");
+        assert!(!include_str!("i18n_eu.rs").contains('\u{2014}'));
     }
 
     #[test]

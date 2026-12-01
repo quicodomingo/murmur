@@ -139,7 +139,8 @@ export function ToastWindow() {
   );
 }
 
-const chip = "-ml-1 inline-flex h-6 items-center gap-1 rounded-md px-1 text-[12px] text-mm-toast-secondary hover:bg-mm-toast-border hover:text-mm-toast-text";
+// A control with a border, as on the start screen: easy to see it's a menu (docs/mockups/models.html, step 5).
+const chip = "inline-flex h-6 items-center gap-1 rounded-md px-1.5 text-[12px] text-mm-toast-text shadow-[inset_0_0_0_1px_var(--mm-toast-border)] hover:bg-mm-toast-border";
 
 /**
  * The meeting's language and people in the room, under the alert's text. The window is small,
@@ -154,9 +155,9 @@ function ToastChoice({ value, onChange, englishReady }: { value: StartChoice; on
     popup(
       MEETING_LANGUAGES.map((l) =>
         CheckMenuItem.new({
+          // One still to download can be chosen too: starting then offers to record without live text.
           text: l.value === "en" && !englishReady ? `${languageName(l.value)} (${t("englishMissingShort")})` : languageName(l.value),
           checked: l.value === value.language,
-          enabled: l.value !== "en" || englishReady,
           action: () => onChange({ language: l.value }),
         }),
       ),

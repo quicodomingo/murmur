@@ -10,13 +10,13 @@ import { isMac } from "./platform";
  * Strings live in `src/locales/<language>/<namespace>.json`, one namespace per component or
  * module; this file picks them all up, so adding a namespace needs no registration.
  */
-export const UI_LANGUAGES = ["ca", "es", "en"] as const;
+export const UI_LANGUAGES = ["ca", "es", "en", "eu"] as const;
 export type UiLanguage = (typeof UI_LANGUAGES)[number];
 /** The setting: a language, or "system" to follow the system's. */
 export type UiLanguagePref = UiLanguage | "system";
 
 /** Each language's own name, for the selector. */
-export const UI_LANGUAGE_NAMES: Record<UiLanguage, string> = { ca: "Català", es: "Español", en: "English" };
+export const UI_LANGUAGE_NAMES: Record<UiLanguage, string> = { ca: "Català", es: "Español", en: "English", eu: "Euskara" };
 
 const files = import.meta.glob<Record<string, unknown>>("../locales/*/*.json", { eager: true, import: "default" });
 const resources: Record<string, Record<string, Record<string, unknown>>> = {};
@@ -60,8 +60,11 @@ export const resolveLanguage = (pref: UiLanguagePref | undefined): UiLanguage =>
 /** The current interface language. */
 export const uiLanguage = (): UiLanguage => (i18n.resolvedLanguage ?? "ca") as UiLanguage;
 
+/** A language's name inside a sentence: "grava en anglès", "grabar en inglés", but "record in English". */
+export const inSentence = (name: string): string => (uiLanguage() === "en" ? name : name.toLocaleLowerCase(locale()));
+
 /** BCP 47 tag for dates and numbers (Intl, toLocale…). */
-export const locale = (): string => ({ ca: "ca-ES", es: "es-ES", en: "en-US" })[uiLanguage()];
+export const locale = (): string => ({ ca: "ca-ES", es: "es-ES", en: "en-US", eu: "eu-ES" })[uiLanguage()];
 
 /** For code outside React (lib/*.ts): `t("export:notes")`. Components use `useTranslation`. */
 export const t = i18n.t.bind(i18n);

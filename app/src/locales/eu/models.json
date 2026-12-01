@@ -1,0 +1,13 @@
+{
+  "names": {
+    "transcription": "Transkripzio-eredua",
+    "punctuation": "Puntuazio-eredua",
+    "llm": "Hizkuntza-eredua",
+    "english": "Ingeleserako eredua",
+    "whisper": "Whisper",
+    "whisper-ca": "Katalanerako Whisper",
+    "basque": "Euskara eta gaztelaniaren eredua"
+  },
+  "downloadFailed": "Ezin izan da deskargatu: {{error}}",
+  "ready": "{{name}} prest dago"
+}

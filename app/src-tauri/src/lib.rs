@@ -111,7 +111,14 @@ async fn start_recording(
     file: Option<String>,
     guests: Vec<String>,
     resume: Option<Resume>,
+    live: Option<bool>,
 ) -> Result<Started, String> {
+    // `live: false`: the meeting's language isn't on this computer yet (its model is downloading).
+    // It records with the model that's always there, shows no text, keeps the audio whatever
+    // the settings say, and the interface transcribes that audio in the right language once it
+    // ends (docs/mockups/models.html, step 8).
+    let live = live.unwrap_or(true) || file.is_some();
+    let (save_audio, verify_speakers, final_text) = if live { (save_audio, verify_speakers, final_text) } else { (true, false, false) };
     {
         // An opened file ends on its own, without stop_recording: once its worker is done, the
         // slot is free.
@@ -125,7 +132,7 @@ async fn start_recording(
     // "ca-es" goes sentence by sentence (retranscribe.rs): told "Catalan", Whisper would turn
     // the Spanish into Catalan.
     let final_language = (final_text && matches!(language.as_str(), "ca" | "es" | "en" | "ca-es")).then(|| language.clone());
-    let models = models(&state, LiveModel::for_language(&language))?;
+    let models = models(&state, LiveModel::for_language(if live { &language } else { "ca-es" }))?;
     let (audio_tx, audio_rx) = unbounded::<audio::Frame>();
     let (stop_tx, stop_rx) = unbounded::<()>();
     let (ready_tx, ready_rx) = unbounded::<Result<(), String>>();
@@ -146,7 +153,7 @@ async fn start_recording(
     let importing = file.is_some();
     // Never the device's name ("AirPods de la Marta"): only whether one was chosen.
     log::info!(
-        "{} started: mic={mic} system={system} language={language} room={room_speakers} device={} final_text={}",
+        "{} started: mic={mic} system={system} language={language} room={room_speakers} device={} final_text={} live={live}",
         if file.is_some() { "import" } else { "recording" },
         if mic_device.is_some() { "chosen" } else { "default" },
         final_text
@@ -332,6 +339,10 @@ async fn start_recording(
             pipeline.mic_speakers(1);
         }
         let emit = |events: Vec<engine::Event>| {
+            // Without live text, the sentences of the stand-in model go nowhere.
+            if !live {
+                return;
+            }
             for event in events {
                 let _ = app.emit("transcript", event);
             }
@@ -416,6 +427,11 @@ async fn start_recording(
         let _ = app.emit("transcript-done", ());
         if !importing {
             shell::set_recording(&app, false);
+        }
+        // Without live text there's nothing to review yet: the interface transcribes the audio
+        // first, and that run has its own final pass.
+        if !live {
+            return;
         }
         // The interface asks which steps to run ("Què en faig ara?") and answers with
         // `run_final_pass`; meanwhile the audio waits here.
@@ -1674,6 +1690,17 @@ async fn search_meetings(app: AppHandle, query: String) -> Result<Vec<db::Hit>, 
     with_db(&app, |db| db.search(&query, 60))
 }
 
+/// A meeting recorded without live text keeps its audio to be transcribed afterwards; once that's
+/// done, if "Desa l'àudio" is off, it goes. Only ever an .ogg the app wrote.
+#[tauri::command]
+fn discard_audio(path: String) -> Result<(), String> {
+    let path = std::path::PathBuf::from(path);
+    if path.extension().is_some_and(|e| e == "ogg") && path.exists() {
+        std::fs::remove_file(path).map_err(|e| tr!("audio_delete_failed", error = e))?;
+    }
+    Ok(())
+}
+
 #[tauri::command]
 async fn delete_meeting(
     app: AppHandle,
@@ -1813,7 +1840,11 @@ async fn record_voice(
         let (tx, rx) = unbounded::<audio::Frame>();
         let capture = audio::start_capture(true, device.as_deref(), false, tx).map_err(|e| format!("{e:#}"))?;
         // The live model, for the karaoke (cached as for recording; the audio waits meanwhile).
-        let kind = if language == "en" && models::ENGLISH.installed(&models_dir()) { LiveModel::English } else { LiveModel::CatalanSpanish };
+        let kind = match language.as_str() {
+            "en" if models::ENGLISH.installed(&models_dir()) => LiveModel::English,
+            "eu" if models::BASQUE.installed(&models_dir()) => LiveModel::Basque,
+            _ => LiveModel::CatalanSpanish,
+        };
         let live = models(&app.state::<AppState>(), kind).ok();
         let words: Vec<&str> = sentence.split_whitespace().collect();
         let want = (seconds.clamp(3.0, 30.0) * SAMPLE_RATE as f32) as usize;
@@ -2098,6 +2129,7 @@ pub fn run() {
             mobile_cancel_pairing,
             mobile_unpair,
             mobile_set_history,
+            discard_audio,
             feedback_available,
             feedback_preview,
             feedback_send,

@@ -9,6 +9,7 @@
     <string>ca</string>
     <string>es</string>
     <string>en</string>
+    <string>eu</string>
   </array>
   <key>NSMicrophoneUsageDescription</key>
   <string>Murmur fa servir el micròfon per transcriure la reunió. L'àudio es processa en aquest Mac i no surt mai de l'ordinador.</string>

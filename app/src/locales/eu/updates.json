@@ -1,0 +1,26 @@
+{
+  "models": {
+    "transcription": "Transkripzio-eredua",
+    "punctuation": "Puntuazio-eredua",
+    "llm": "Hizkuntza-eredua",
+    "english": "Ingeleserako eredua",
+    "whisper": "Whisper"
+  },
+  "appVersion": "Murmur {{version}}",
+  "newVersion": "Aplikazioaren bertsio berria",
+  "modelFailed": "Ezin izan da eguneratu",
+  "checking": "Eguneratzeak bilatzen…",
+  "upToDate": "Murmur eguneratuta dago",
+  "restarting": "Murmur berrabiarazten…",
+  "done": "Dena eguneratuta",
+  "failed": "Ezin izan da dena eguneratu",
+  "updating": "Murmur eguneratzen",
+  "upToDateHint": "Aplikazioaren eta ereduen azken bertsioa duzu.",
+  "updatingHint": "Lanean jarrai dezakezu. Aplikazioa eguneratzen bada, bere kabuz berrabiaraziko da amaitzean, inoiz ez grabatzen ari zarela edo azken pasada egiten ari dela.",
+  "waitingHint": "Grabatzen amaitzen duzunean edo azken pasada amaitzen denean instalatuko da, eta Murmur bere kabuz berrabiaraziko da.",
+  "failedHint": "Eguneratu ez dena berriro saiatuko da Murmur irekitzen duzun hurrengoan.",
+  "itemDone": "Eginda",
+  "itemError": "Errorea",
+  "later": "Geroago",
+  "ok": "Ados"
+}

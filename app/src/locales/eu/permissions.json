@@ -1,0 +1,8 @@
+{
+  "micDenied": "Murmur-ek ez du mikrofonoa erabiltzeko baimenik",
+  "micDeniedHelp": "Aktibatu Murmur Sistemaren ezarpenak › Pribatutasuna eta segurtasuna › Mikrofonoa atalean.",
+  "systemAudioDenied": "Murmur-ek ezin du sistemaren audioa entzun",
+  "systemAudioDeniedHelp": "Aktibatu Murmur Sistemaren ezarpenak › Pantaila eta sistemaren audioa grabatzea › Sistemaren audioa soilik atalean.",
+  "systemAudioDeniedHelpMic": "Aktibatu Murmur Sistemaren ezarpenak › Pantaila eta sistemaren audioa grabatzea › Sistemaren audioa soilik atalean. Bitartean, bilera hau mikrofonoarekin bakarrik grabatzen da.",
+  "openSettings": "Ireki Sistemaren ezarpenak"
+}

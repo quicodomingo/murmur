@@ -137,6 +137,19 @@ Entre reunions (bloc 5):
 - [x] Google Calendar amb el seu inici de sessió (OAuth) a tots els sistemes: projecte de Google Cloud, client «Desktop», permisos `calendar.calendarlist.readonly` i `calendar.events.readonly`.
 - [ ] La verificació de Google (pàgina de privadesa amb el paràgraf de *Limited Use*, vídeo, justificació dels permisos) per sortir del mode de proves: fins llavors només hi poden entrar els usuaris de prova i la sessió caduca cada 7 dies. Mentrestant, a l'app publicada no surt (`GOOGLE_CALENDAR`, a `app/src/lib/features.ts`): quan Google ho aprovi, es posa a `true` i es torna a explicar als README.
 - [x] Whisper frase a frase per a les reunions en català i castellà: mesurat amb `examples/mixed_probe.rs` en un programa de ràdio barrejat (WER 6 % davant del 21 % tot en català, RTF 0,25 davant de 0,14; vegeu ARQUITECTURA), a la passada final de «Català + castellà», i els dos Whisper a l'onboarding i a la configuració.
+- [ ] Euskera ([`docs/mockups/models.html`](mockups/models.html) per a com es tria i es baixa una llengua):
+  - [x] El Conformer d'euskera i castellà de HiTZ (`HiTZ/stt_eseu_conformer_transducer_large`, Apache 2.0) exportat a sherpa-onnx amb `tools/export_conformer_sherpa.py`: WER 3,9 % en euskera i 5,1 % bilingüe al test del Parlament Basc, RTF 0,019 (fp32; l'int8 és pitjor i més lent). El test és del mateix domini que l'entrenament: cal una reunió real.
+  - [x] El Whisper basc de HiTZ (`HiTZ/whisper-large-v3-eu`) a ggml q5_0: puntua, però WER 20,7 % (el turbo, 41,8 %) i destrossa el castellà. Idea: mantenir les paraules del Conformer i copiar-ne només la puntuació i les majúscules.
+  - [ ] Provar-ho amb una reunió real en euskera.
+  - [x] Les llicències noves a «Quant a» (HiTZ).
+  - [x] A l'app, en proves (0.19.2): «Euskera + castellà», amb el model a `quicodomingo/murmur-models`, sense Whisper i sense puntuació.
+  - [x] La interfície de l'ordinador en euskera (0.19.2), traduïda amb un model de llenguatge.
+  - [ ] Que la revisi algú que en sàpiga, i el mòbil, la landing i l'App Store en euskera.
+  - [ ] Posar la puntuació a l'euskera: copiar la del Whisper basc sobre les paraules del Conformer, o entrenar un model.
+- [ ] Gallec: `proxectonos/stt_gl_conformer_ctc_large_v1.0` (CTC, només gallec, sense WER publicat) i `HiTZ/whisper-large-v3-gl`, per mesurar.
+- [x] Models i llengües ([`docs/mockups/models.html`](mockups/models.html)): la pestanya Models (quant ocupen, «En ús» / «No el fas servir», Allibera), l'avís en canviar de llengua, el total a l'onboarding, el selector de llengua més visible, «Descarrega» al mateix menú i gravar sense text en directe mentre es baixa.
+  - Descartat: que el text en directe comenci a mitja reunió quan arriba el model. Canviar de model enmig d'una gravació és massa arriscat; la reunió es transcriu sencera en acabar.
+  - [ ] Provar-ho a l'app: Models, l'avís en canviar de llengua, el menú amb «Descarrega» i una gravació sense text en directe amb l'anglès encara baixant.
 - [ ] Confirmar el Whisper frase a frase amb una reunió real barrejada (no només amb el programa de ràdio), i mirar quant tarda en un PC sense GPU.
 - [ ] Mesurar els models «Recomanats» d'OpenRouter (`RECOMMENDED`, `lib/cloud.ts`) amb el banc de proves abans de deixar-los com a recomanació: ara són un model conegut per empresa.
 - [ ] Vocabulari personalitzat (marques i noms propis: WordPress, WooCommerce, noms de l'equip…).

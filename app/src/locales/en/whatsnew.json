@@ -6,6 +6,34 @@
   "dontShow": "Don't show this again",
   "ok": "Got It",
   "releases": {
+    "0.19.2": [
+      {
+        "title": "Basque, in beta",
+        "text": "You can now record meetings in Basque, also mixed with Spanish, with HiTZ's model from the University of the Basque Country. It's a beta: the text comes without punctuation and Whisper doesn't go over it yet.",
+        "link": "transcription",
+        "linkLabel": "Settings › Transcription"
+      },
+      {
+        "title": "Murmur, in Basque",
+        "text": "The interface can now be used in Basque. If you see something that could be said better, send us feedback.",
+        "link": "general",
+        "linkLabel": "Settings › General"
+      },
+      {
+        "title": "The meeting's language, easier to see",
+        "text": "The language picker is now before the record button. Languages you don't have download from the same menu and, if they're still downloading, you can record anyway: the meeting is transcribed in full when it ends."
+      },
+      {
+        "title": "How much the models take",
+        "text": "Settings › Models shows how much space they take and which ones you use, and deletes the rest at once.",
+        "link": "models",
+        "linkLabel": "Settings › Models"
+      },
+      {
+        "title": "Smoother while recording",
+        "text": "The level bars follow the voice smoothly, and the sentence being written shows “…” until it's clear who's speaking."
+      }
+    ],
     "0.19.1": [
       {
         "title": "Whisper for mixed Catalan and Spanish too",

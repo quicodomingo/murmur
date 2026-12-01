@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="ca" data-theme="acid" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Models i llengües</title>
+<link rel="stylesheet" href="../../app/src/murmur-theme.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 0 0 60px; background: var(--mm-fill-subtle); color: var(--mm-text-primary); font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  [data-mode="dark"] body { background: var(--mm-sidebar); }
+  .i { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+  button { font: inherit; color: inherit; }
+  .top { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 12px; padding: 12px 24px; background: var(--mm-background); border-bottom: 1px solid var(--mm-separator); }
+  .top h1 { margin: 0; font-size: 14px; flex: 1; }
+  .switch { display: flex; background: var(--mm-segmented-track); border-radius: 7px; padding: 2px; font-size: 12px; }
+  .switch button { all: unset; cursor: pointer; padding: 2px 12px; border-radius: 5px; color: var(--mm-text-secondary); }
+  .switch button[aria-pressed="true"] { background: var(--mm-segmented-selected); color: var(--mm-text-primary); font-weight: 500; box-shadow: 0 1px 2px rgb(0 0 0 / .12); }
+  .lead, h2, .cap, .stage { width: 820px; margin-left: auto; margin-right: auto; }
+  .lead { margin-top: 28px; color: var(--mm-text-secondary); }
+  .lead b, .cap b { color: var(--mm-text-primary); }
+  h2 { margin-top: 40px; margin-bottom: 10px; font-size: 15px; }
+  .cap { margin-top: 12px; color: var(--mm-text-secondary); }
+
+  /* Settings window */
+  .st { width: 820px; min-height: 520px; margin: 0 auto; background: var(--mm-settings-background); border-radius: 12px; overflow: hidden; display: flex; box-shadow: 0 20px 50px rgb(0 0 0 / .18), 0 0 0 1px var(--mm-separator); position: relative; }
+  .st.short { height: auto; min-height: 380px; }
+  .st nav { width: 184px; flex: none; background: var(--mm-sidebar); border-right: 1px solid var(--mm-separator); padding: 40px 8px 8px; }
+  .st nav div { height: 32px; display: flex; align-items: center; gap: 8px; padding: 0 10px; border-radius: 6px; color: var(--mm-text-secondary); }
+  .st nav div.on { background: var(--mm-sidebar-selection); color: var(--mm-text-primary); font-weight: 500; }
+  .st nav div.new::after { content: "nou"; margin-left: auto; font-size: 10px; font-weight: 600; padding: 0 5px; border-radius: 4px; background: var(--mm-fill-subtle); color: var(--mm-text-secondary); }
+  .st main { flex: 1; min-width: 0; padding: 36px 24px 24px; overflow: auto; }
+  .intro { margin: 0 4px 16px; font-size: 12px; color: var(--mm-text-secondary); }
+  .gt { padding: 0 4px 6px; font-size: 12px; font-weight: 600; color: var(--mm-text-secondary); display: flex; }
+  .gt span { margin-left: auto; font-weight: 400; font-variant-numeric: tabular-nums; }
+  .grp { border: 1px solid var(--mm-separator); border-radius: 10px; background: var(--mm-background); margin-bottom: 18px; overflow: hidden; }
+  .row { display: flex; align-items: center; gap: 12px; padding: 10px 12px; transition: opacity .25s, background .25s; }
+  .row + .row { border-top: 1px solid var(--mm-separator); }
+  .row .l { flex: 1; min-width: 0; }
+  .row .n { display: flex; align-items: center; gap: 6px; }
+  .row .h { font-size: 11px; color: var(--mm-text-secondary); margin-top: 2px; }
+  .size { font-size: 12px; color: var(--mm-text-secondary); font-variant-numeric: tabular-nums; width: 64px; text-align: right; flex: none; }
+  .btn { all: unset; cursor: pointer; height: 24px; display: inline-flex; align-items: center; gap: 6px; padding: 0 10px; border-radius: 6px; font-size: 12px; background: var(--mm-background); box-shadow: inset 0 0 0 1px var(--mm-separator); white-space: nowrap; }
+  .btn.danger { color: var(--mm-recording-label); }
+  .btn.primary { background: var(--mm-accent); color: var(--mm-on-accent); box-shadow: none; font-weight: 600; height: 28px; padding: 0 12px; font-size: 13px; }
+  .btn.ghost { box-shadow: none; color: var(--mm-text-secondary); }
+  .btn[disabled] { opacity: .45; cursor: default; }
+  .tag { font-size: 10px; font-weight: 600; padding: 1px 6px; border-radius: 4px; white-space: nowrap; }
+  .tag.use { background: var(--mm-fill-subtle); color: var(--mm-text-primary); }
+  .tag.idle { background: transparent; color: var(--mm-text-secondary); box-shadow: inset 0 0 0 1px var(--mm-separator); }
+  .tag.need { background: var(--mm-fill-subtle); color: var(--mm-text-secondary); }
+  .row.idle .n b { color: var(--mm-text-secondary); font-weight: 500; }
+  .row.gone { opacity: 0; }
+  .bar { height: 4px; border-radius: 2px; background: var(--mm-meter-off); overflow: hidden; margin-top: 6px; width: 220px; }
+  .bar i { display: block; height: 100%; width: 38%; background: var(--mm-toggle-on); }
+
+  /* Storage summary */
+  .sum { border: 1px solid var(--mm-separator); border-radius: 10px; background: var(--mm-background); padding: 14px 14px 12px; margin-bottom: 22px; }
+  .sum .big { display: flex; align-items: baseline; gap: 8px; }
+  .sum .big b { font-size: 22px; font-weight: 700; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+  .sum .big span { color: var(--mm-text-secondary); }
+  .sum .big .btn { margin-left: auto; align-self: center; }
+  .stack { display: flex; height: 8px; border-radius: 4px; overflow: hidden; margin: 10px 0 8px; background: var(--mm-meter-off); gap: 2px; }
+  .stack i { display: block; height: 100%; transition: flex-basis .3s; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 11px; color: var(--mm-text-secondary); }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .legend i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+  .c1 { background: var(--mm-speaker-1); } .c2 { background: var(--mm-speaker-3); } .c3 { background: var(--mm-speaker-4); } .c4 { background: var(--mm-speaker-2); }
+  .cx { background: var(--mm-text-tertiary); }
+  .freed { font-size: 12px; color: var(--mm-text-secondary); margin-top: 8px; display: none; }
+  .freed.on { display: block; }
+
+  /* Confirmation */
+  .scrim { position: absolute; inset: 0; background: rgb(0 0 0 / .25); display: none; place-items: center; }
+  .scrim.on { display: grid; }
+  .dlg { width: 360px; background: var(--mm-background); border-radius: 12px; box-shadow: 0 24px 60px rgb(0 0 0 / .3), 0 0 0 1px var(--mm-separator); padding: 18px 18px 14px; }
+  .dlg h3 { margin: 0 0 6px; font-size: 14px; }
+  .dlg p { margin: 0; font-size: 12px; color: var(--mm-text-secondary); }
+  .dlg ul { margin: 10px 0 0; padding: 0; list-style: none; font-size: 12px; }
+  .dlg li { display: flex; padding: 4px 0; border-top: 1px solid var(--mm-separator); }
+  .dlg li span { margin-left: auto; color: var(--mm-text-secondary); font-variant-numeric: tabular-nums; }
+  .dlg .act { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+
+  /* Compact line elsewhere */
+  .uses { display: flex; align-items: center; gap: 8px; padding: 9px 12px; background: var(--mm-fill-subtle); font-size: 11px; color: var(--mm-text-secondary); }
+  .uses .i { width: 13px; height: 13px; }
+  .uses a { margin-left: auto; color: var(--mm-link); cursor: pointer; white-space: nowrap; }
+  .check { width: 16px; height: 16px; border-radius: 4px; background: var(--mm-text-primary); color: var(--mm-background); display: grid; place-items: center; }
+  .check .i { width: 11px; height: 11px; stroke-width: 3; }
+
+  /* Notice after changing language */
+  .notice { display: flex; gap: 10px; align-items: flex-start; padding: 12px; border-radius: 10px; background: var(--mm-background); border: 1px solid var(--mm-separator); margin-bottom: 18px; }
+  .notice .l { flex: 1; font-size: 12px; color: var(--mm-text-secondary); }
+  .notice .l b { color: var(--mm-text-primary); font-weight: 600; display: block; font-size: 13px; margin-bottom: 2px; }
+  .notice .act { display: flex; gap: 6px; margin-top: 8px; }
+  .seg { display: inline-flex; background: var(--mm-segmented-track); border-radius: 7px; padding: 2px; font-size: 12px; }
+  .seg b { font-weight: 400; padding: 2px 12px; border-radius: 5px; color: var(--mm-text-secondary); }
+  .seg b.on { background: var(--mm-segmented-selected); color: var(--mm-text-primary); font-weight: 500; box-shadow: 0 1px 2px rgb(0 0 0 / .12); }
+
+  /* Onboarding */
+  .ob { width: 720px; margin: 0 auto; background: var(--mm-background); border-radius: 12px; box-shadow: 0 20px 50px rgb(0 0 0 / .18), 0 0 0 1px var(--mm-separator); overflow: hidden; }
+  .ob .body { padding: 28px 40px 8px; }
+  .ob h3 { margin: 0; font-size: 22px; letter-spacing: -.01em; }
+  .ob .sub { margin: 4px 0 18px; color: var(--mm-text-secondary); }
+  .ob .m { display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid var(--mm-separator); }
+  .ob .m .l { flex: 1; }
+  .ob .m .h { font-size: 12px; color: var(--mm-text-secondary); }
+  .ob .total { display: flex; padding: 12px 0 4px; border-top: 1px solid var(--mm-text-primary); font-weight: 600; }
+  .ob .total span { margin-left: auto; font-variant-numeric: tabular-nums; }
+  .ob .later { font-size: 12px; color: var(--mm-text-secondary); padding-bottom: 14px; }
+  .ob footer { height: 60px; border-top: 1px solid var(--mm-separator); display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding: 0 20px; }
+
+  /* Main window bits */
+  .win { width: 820px; margin: 0 auto; background: var(--mm-background); border-radius: 12px; overflow: hidden; display: flex; box-shadow: 0 20px 50px rgb(0 0 0 / .18), 0 0 0 1px var(--mm-separator); position: relative; }
+  .win nav { width: 230px; flex: none; background: var(--mm-sidebar); border-right: 1px solid var(--mm-separator); padding: 48px 12px 12px; }
+  .win .newm { height: 32px; border-radius: 8px; background: var(--mm-new-meeting); color: var(--mm-on-new-meeting); display: flex; align-items: center; gap: 8px; padding: 0 10px; font-weight: 600; }
+  .win .newm span { flex: 1; } .win .newm kbd { font: 500 11px inherit; opacity: .6; }
+  .win .l { height: 30px; margin-top: 6px; border-radius: 6px; background: var(--mm-fill-subtle); }
+  .win main { flex: 1; min-width: 0; display: grid; place-items: center; min-height: 420px; padding: 30px; position: relative; }
+  .old-opts { margin-top: 8px; font-size: 12px; color: var(--mm-text-secondary); display: flex; gap: 6px; justify-content: center; }
+  .old-opts.side { justify-content: flex-start; padding: 4px 2px 0; font-size: 11px; }
+  .home { display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 380px; }
+  .home .logo { width: 56px; height: 56px; border-radius: 14px; background: var(--mm-logo-background); display: grid; place-items: center; }
+  .home .logo b { width: 6px; height: 22px; border-radius: 3px; background: var(--mm-logo-bar-1); display: inline-block; margin: 0 2px; } .home .logo b + b { background: var(--mm-logo-bar-2); height: 15px; }
+  .home h3 { margin: 16px 0 0; font-size: 22px; }
+  .home p { margin: 8px 0 0; font-size: 13px; color: var(--mm-text-secondary); }
+  .start { margin-top: 18px; height: 32px; display: inline-flex; align-items: center; gap: 8px; padding: 0 14px; border-radius: 8px; background: var(--mm-new-meeting); color: var(--mm-on-new-meeting); font-weight: 600; }
+  .consent { font-size: 12px; color: var(--mm-text-secondary); margin-top: 12px; }
+  /* The new picker: two real controls, with their label */
+  .pick { margin-top: 18px; display: flex; gap: 8px; }
+  .pick .ctl { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+  .pick .ctl small { font-size: 11px; color: var(--mm-text-secondary); padding-left: 2px; }
+  .sel { height: 30px; display: inline-flex; align-items: center; gap: 7px; padding: 0 9px 0 10px; border-radius: 7px; background: var(--mm-background); box-shadow: inset 0 0 0 1px var(--mm-separator), 0 1px 2px rgb(0 0 0 / .05); font-size: 13px; font-weight: 500; white-space: nowrap; }
+  .sel .i { width: 14px; height: 14px; color: var(--mm-text-secondary); }
+  .sel .chev { width: 12px; height: 12px; color: var(--mm-text-secondary); }
+  .sel.open { box-shadow: inset 0 0 0 1.5px var(--mm-text-primary); }
+  .side-pick { margin-top: 8px; display: flex; gap: 6px; }
+  .side-pick .sel { height: 26px; font-size: 12px; flex: 1; padding: 0 7px; gap: 5px; }
+  .side-pick .sel span { flex: 1; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+  .side-pick .sel.room { flex: none; }
+  /* Menu */
+  .menu { position: absolute; width: 300px; background: var(--mm-background); border-radius: 10px; box-shadow: 0 12px 32px rgb(0 0 0 / .18), 0 0 0 1px var(--mm-separator); padding: 5px; text-align: left; z-index: 3; }
+  .menu .hd { font-size: 11px; font-weight: 600; color: var(--mm-text-secondary); padding: 6px 10px 4px; }
+  .menu .it { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 6px; font-size: 13px; }
+  .menu .it .ck { width: 14px; height: 14px; color: var(--mm-text-primary); }
+  .menu .it .sp { width: 14px; }
+  .menu .it .r { margin-left: auto; font-size: 11px; color: var(--mm-text-secondary); display: flex; align-items: center; gap: 6px; }
+  .menu .it .dl { font-size: 11px; font-weight: 500; padding: 2px 7px; border-radius: 5px; box-shadow: inset 0 0 0 1px var(--mm-separator); color: var(--mm-text-primary); }
+  .menu .it.hover { background: var(--mm-fill-subtle); }
+  .menu .it .two { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+  .menu .it .two small { font-size: 11px; color: var(--mm-text-secondary); }
+  .menu .mini { height: 3px; border-radius: 2px; background: var(--mm-meter-off); margin-top: 4px; overflow: hidden; }
+  .menu .mini i { display: block; height: 100%; background: var(--mm-toggle-on); width: 38%; }
+  .menu hr { border: 0; border-top: 1px solid var(--mm-separator); margin: 4px 6px; }
+  /* Recording without live text */
+  .rec-top { position: absolute; top: 0; left: 0; right: 0; height: 52px; border-bottom: 1px solid var(--mm-separator); display: flex; align-items: center; gap: 10px; padding: 0 14px; }
+  .pill { height: 30px; display: inline-flex; align-items: center; gap: 10px; border-radius: 15px; background: var(--mm-recording-pill); color: var(--mm-on-recording-pill); padding: 0 3px 0 12px; box-shadow: 0 0 0 1px var(--mm-recording-pill-border); font-size: 13px; }
+  .pill .lv { display: flex; gap: 3px; align-items: center; height: 14px; }
+  .pill .lv i { width: 4px; height: 14px; border-radius: 2px; background: var(--mm-recording-level); } .pill .lv i + i { transform: scaleY(.55); }
+  .pill .tm { opacity: .7; font-variant-numeric: tabular-nums; }
+  .pill .stp { width: 24px; height: 24px; border-radius: 50%; background: rgb(255 255 255 / .2); display: grid; place-items: center; } .pill .stp b { width: 10px; height: 10px; border-radius: 2px; background: currentColor; }
+  .lang-tag { font-size: 12px; color: var(--mm-text-secondary); display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 6px; background: var(--mm-fill-subtle); }
+  .lang-tag .i { width: 13px; height: 13px; }
+  .waiting { max-width: 420px; text-align: center; margin-top: 30px; }
+  .waveform { display: flex; gap: 3px; align-items: center; justify-content: center; height: 46px; }
+  .waveform i { width: 4px; border-radius: 2px; background: var(--mm-text-tertiary); }
+  .waiting h3 { margin: 18px 0 4px; font-size: 16px; }
+  .waiting p { margin: 0; font-size: 13px; color: var(--mm-text-secondary); }
+  .dlbox { margin: 16px auto 0; width: 300px; text-align: left; padding: 10px 12px; border-radius: 10px; background: var(--mm-fill-subtle); font-size: 12px; color: var(--mm-text-secondary); }
+  .dlbox b { color: var(--mm-text-primary); font-weight: 500; }
+  .dlbox .bar { width: 100%; }
+  .utt { width: 100%; max-width: 560px; text-align: left; margin-top: 90px; }
+  .utt .div { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--mm-text-secondary); margin: 6px 0 18px; }
+  .utt .div::before, .utt .div::after { content: ""; flex: 1; border-top: 1px dashed var(--mm-separator); }
+  .utt .flag { font-size: 12px; font-weight: 600; padding: 1px 7px; border-radius: 5px; background: var(--mm-fill-subtle); color: var(--mm-text-secondary); }
+  .utt p { margin: 4px 0 0; font-size: 16px; line-height: 1.65; color: var(--mm-text-secondary); }
+  .ghost-lines i { display: block; height: 10px; border-radius: 5px; background: var(--mm-fill-subtle); margin: 9px 0; }
+  .toastish { position: absolute; top: 64px; left: 50%; transform: translateX(-50%); background: var(--mm-text-primary); color: var(--mm-background); font-size: 12px; padding: 6px 12px; border-radius: 8px; white-space: nowrap; }
+  .twocol { display: flex; gap: 20px; width: 820px; margin: 0 auto; }
+  .twocol > div { flex: 1; min-width: 0; }
+  .twocol .win { width: auto; }
+  .label-ab { font-size: 11px; font-weight: 600; color: var(--mm-text-secondary); margin: 0 0 6px 2px; text-transform: uppercase; letter-spacing: .06em; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="box" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/></symbol>
+  <symbol id="sl" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+  <symbol id="wave" viewBox="0 0 24 24"><path d="M3 12h2M7 8v8M11 5v14M15 8v8M19 11v2"/></symbol>
+  <symbol id="spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></symbol>
+  <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></symbol>
+  <symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="ph" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+  <symbol id="disk" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 14h18M7 17h.01"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></symbol>
+  <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="dl" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+</svg>
+
+<div class="top">
+  <h1>Models i llengües · on són, quant ocupen, i com es tria i es baixa una llengua</h1>
+  <div class="switch" role="group" aria-label="Mode">
+    <button data-mode-set="light" aria-pressed="true">Clar</button>
+    <button data-mode-set="dark" aria-pressed="false">Fosc</button>
+  </div>
+</div>
+
+<p class="lead">Ara els models es gestionen a quatre llocs (Transcripció, Intel·ligència, l'onboarding i un avís) i enlloc es veu quant ocupen en total ni quins ja no fas servir. Proposta: <b>una pestanya «Models»</b>, l'única on es baixen i s'esborren, que diu <b>quant ocupa Murmur</b>, <b>quins fa servir la teva configuració</b> i permet <b>alliberar d'un cop</b> els que no. La resta de pestanyes només diuen en una línia què fan servir. L'exemple: reunions en «Català + castellà», resums amb Claude, i Gemma i l'anglès baixats d'abans.</p>
+
+<h2>1 · Configuració › Models</h2>
+<div class="stage">
+  <div class="st" id="win">
+    <nav>
+      <div><svg class="i"><use href="#sl"/></svg>General</div>
+      <div><svg class="i"><use href="#cal"/></svg>Calendari</div>
+      <div><svg class="i"><use href="#mic"/></svg>Àudio</div>
+      <div><svg class="i"><use href="#wave"/></svg>Transcripció</div>
+      <div><svg class="i"><use href="#spark"/></svg>Intel·ligència</div>
+      <div class="on new"><svg class="i"><use href="#box"/></svg>Models</div>
+      <div><svg class="i"><use href="#ph"/></svg>Mòbil</div>
+    </nav>
+    <main>
+      <p class="intro">Els models fan la feina a l'ordinador, sense internet. Es baixen quan actives una funció i els pots esborrar quan vulguis: si en tornes a necessitar algun, Murmur te'l tornarà a oferir.</p>
+
+      <div class="sum">
+        <div class="big"><b id="total">8,0 GB</b><span>ocupen els models de Murmur en aquest ordinador</span>
+          <button class="btn" id="free">Allibera <span id="freeSize">5,6 GB</span>…</button>
+        </div>
+        <div class="stack" id="stack">
+          <i class="c1" style="flex-basis:7.4%" title="En directe"></i>
+          <i class="cx" data-idle style="flex-basis:5.7%" title="Anglès, no el fas servir"></i>
+          <i class="c2" style="flex-basis:20.6%" title="Repàs en acabar"></i>
+          <i class="c3" style="flex-basis:1.6%" title="Puntuació"></i>
+          <i class="cx" data-idle style="flex-basis:64.4%" title="Gemma, no el fas servir"></i>
+        </div>
+        <div class="legend">
+          <span><i class="c1"></i>En directe</span>
+          <span><i class="c2"></i>Repàs en acabar</span>
+          <span><i class="c3"></i>Puntuació</span>
+          <span id="lgIdle"><i class="cx"></i>No els fas servir · 5,6 GB</span>
+        </div>
+        <div class="freed" id="freed">S'han esborrat Gemma i Parakeet: has alliberat 5,6 GB.</div>
+      </div>
+
+      <div class="gt">En directe<span>Transcriu mentre parleu</span></div>
+      <div class="grp">
+        <div class="row">
+          <div class="l"><div class="n"><b>Català i castellà</b><span class="tag use">En ús</span></div><div class="h">Conformer del Projecte AINA · Per a «Català», «Castellà» i «Català + castellà»</div></div>
+          <span class="size">590 MB</span><span class="tag need">Necessari</span>
+        </div>
+        <div class="row idle" data-idle>
+          <div class="l"><div class="n"><b>Anglès</b><span class="tag idle">No el fas servir</span></div><div class="h">Parakeet, de NVIDIA · Les teves reunions són en català i castellà</div></div>
+          <span class="size">460 MB</span><button class="btn danger">Esborra</button>
+        </div>
+        <div class="row">
+          <div class="l"><div class="n"><b>Euskera i castellà</b></div><div class="h">Conformer de HiTZ · Per a reunions en euskera</div></div>
+          <span class="size">500 MB</span><button class="btn">Descarrega</button>
+        </div>
+      </div>
+
+      <div class="gt">Repàs en acabar<span>Whisper torna a escoltar la reunió</span></div>
+      <div class="grp">
+        <div class="row">
+          <div class="l"><div class="n"><b>Whisper català</b><span class="tag use">En ús</span></div><div class="h">Del BSC · Escriu les frases en català</div></div>
+          <span class="size">1,08 GB</span><button class="btn danger">Esborra</button>
+        </div>
+        <div class="row">
+          <div class="l"><div class="n"><b>Whisper turbo</b><span class="tag use">En ús</span></div><div class="h">D'OpenAI · Sap la llengua de cada frase i escriu les castellanes</div>
+            <div class="bar"><i></i></div><div class="h">Actualitzant: 218 de 574 MB</div></div>
+          <span class="size">570 MB</span><button class="btn">Atura</button>
+        </div>
+      </div>
+
+      <div class="gt">Puntuació<span>Punts, comes i majúscules</span></div>
+      <div class="grp">
+        <div class="row">
+          <div class="l"><div class="n"><b>Puntuació en català</b><span class="tag use">En ús</span></div><div class="h">De Softcatalà · Després del Whisper català</div></div>
+          <span class="size">130 MB</span><button class="btn danger">Esborra</button>
+        </div>
+      </div>
+
+      <div class="gt">Resums<span>Escriu la portada de la reunió</span></div>
+      <div class="grp">
+        <div class="row idle" data-idle>
+          <div class="l"><div class="n"><b>Gemma</b><span class="tag idle">No el fas servir</span></div><div class="h">De Google · Els resums els escriu Claude, amb la teva clau</div></div>
+          <span class="size">5,15 GB</span><button class="btn danger">Esborra</button>
+        </div>
+      </div>
+    </main>
+    <div class="scrim" id="scrim">
+      <div class="dlg" role="alertdialog" aria-labelledby="dlgT">
+        <h3 id="dlgT">Vols alliberar 5,6 GB?</h3>
+        <p>S'esborraran els models que la teva configuració no fa servir. Si en tornes a necessitar algun, Murmur te l'oferirà quan activis la funció.</p>
+        <ul><li>Gemma<span>5,15 GB</span></li><li>Anglès (Parakeet)<span>460 MB</span></li></ul>
+        <div class="act"><button class="btn" id="cancel">Cancel·la</button><button class="btn primary" id="ok" style="background:var(--mm-recording-dot);color:#fff">Esborra'ls</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+<p class="cap">Entre Intel·ligència i Mòbil. A dalt, <b>quant ocupa tot</b> i una barra per grups; el gris són els que no fas servir. <b>«En ús» / «No el fas servir»</b> surt de la configuració (llengua, Whisper, puntuació, qui escriu els resums), amb el motiu a la línia de sota. <b>«Necessari»</b>: el de la llengua de les reunions, que no es pot esborrar. Els que no hi són surten amb «Descarrega» i la mida, i les baixades i actualitzacions, amb la barra a la seva fila. Prem «Allibera 5,6 GB…» per veure la confirmació i el resultat.</p>
+
+<h2>2 · A les altres pestanyes, una sola línia</h2>
+<div class="stage">
+  <div class="st short">
+    <nav>
+      <div><svg class="i"><use href="#sl"/></svg>General</div>
+      <div><svg class="i"><use href="#cal"/></svg>Calendari</div>
+      <div><svg class="i"><use href="#mic"/></svg>Àudio</div>
+      <div class="on"><svg class="i"><use href="#wave"/></svg>Transcripció</div>
+      <div><svg class="i"><use href="#spark"/></svg>Intel·ligència</div>
+      <div><svg class="i"><use href="#box"/></svg>Models</div>
+      <div><svg class="i"><use href="#ph"/></svg>Mòbil</div>
+    </nav>
+    <main>
+      <div class="gt">En acabar una reunió</div>
+      <div class="grp">
+        <div class="row"><div class="l"><div class="n"><b style="font-weight:400">Torna a escoltar amb Whisper</b></div><div class="h">Uns 15 minuts per hora si barreja català i castellà, perquè va frase a frase.</div></div><span class="check"><svg class="i"><use href="#check"/></svg></span></div>
+        <div class="uses"><svg class="i"><use href="#box"/></svg>Fa servir el Whisper català i el Whisper turbo · 1,65 GB, descarregats<a>Models ›</a></div>
+        <div class="row" style="border-top:1px solid var(--mm-separator)"><div class="l"><div class="n"><b style="font-weight:400">Puntuació i majúscules</b></div><div class="h">Posa punts, comes i majúscules a les reunions en català.</div></div><span class="check"><svg class="i"><use href="#check"/></svg></span></div>
+        <div class="uses"><svg class="i"><use href="#box"/></svg>Fa servir la puntuació de Softcatalà · 130 MB, descarregat<a>Models ›</a></div>
+      </div>
+    </main>
+  </div>
+</div>
+<p class="cap">On abans hi havia una fila sencera per a cada model (amb Descarrega, Esborra i la barra), ara hi ha una línia que diu quins fa servir aquella funció, quant ocupen i si hi són, i porta a Models. Si en falta algun: «Falta el Whisper català (1,08 GB) · Descarrega». Activar la funció continua baixant el que calgui, com ara.</p>
+
+<h2>3 · En canviar de llengua</h2>
+<div class="stage">
+  <div class="st short">
+    <nav>
+      <div><svg class="i"><use href="#sl"/></svg>General</div>
+      <div><svg class="i"><use href="#cal"/></svg>Calendari</div>
+      <div><svg class="i"><use href="#mic"/></svg>Àudio</div>
+      <div class="on"><svg class="i"><use href="#wave"/></svg>Transcripció</div>
+      <div><svg class="i"><use href="#spark"/></svg>Intel·ligència</div>
+      <div><svg class="i"><use href="#box"/></svg>Models</div>
+      <div><svg class="i"><use href="#ph"/></svg>Mòbil</div>
+    </nav>
+    <main>
+      <div class="gt">Idioma</div>
+      <div class="grp"><div class="row"><div class="l"><b style="font-weight:400">Idioma de les reunions</b><div style="margin-top:8px"><span class="seg"><b>Català</b><b>Castellà</b><b>Català + castellà</b><b class="on">Anglès</b></span></div></div></div></div>
+      <div class="notice">
+        <svg class="i" style="margin-top:1px;color:var(--mm-text-secondary)"><use href="#disk"/></svg>
+        <div class="l"><b>Hi ha 1,2 GB que ja no fas servir</b>Les reunions en anglès no fan servir el Whisper català (1,08 GB) ni la puntuació en català (130 MB). Si tornes a gravar en català, te'ls tornarà a oferir.
+          <div class="act"><button class="btn danger">Esborra'ls</button><button class="btn ghost">Deixa'ls</button></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<p class="cap">Just sota el selector, només quan el canvi deixa algun model sense fer servir. «Deixa'ls» el tanca i no hi torna per a aquesta llengua; a Models seguiran sortint com a «No el fas servir». L'anglès que necessita, si no hi és, es baixa com ara.</p>
+
+<h2>4 · A l'onboarding, el total</h2>
+<div class="stage">
+  <div class="ob">
+    <div class="body">
+      <h3>Descarrega els models</h3>
+      <p class="sub">Murmur fa la feina en aquest ordinador. Només es baixa el que necessites per a la llengua que has triat.</p>
+      <div class="m"><div class="l"><b>Model de transcripció</b><div class="h">Necessari · català i castellà</div></div><span class="size">590 MB</span></div>
+      <div class="m"><div class="l"><b>Repàs en acabar</b><div class="h">Opcional · Whisper català i Whisper turbo, frase a frase</div></div><span class="size">1,65 GB</span></div>
+      <div class="m"><div class="l"><b>Resums</b><div class="h">Al núvol, amb Claude: no cal baixar res</div></div><span class="size">–</span></div>
+      <div class="total">En total<span>2,24 GB</span></div>
+      <div class="later">Ho pots canviar, i esborrar el que no facis servir, a Configuració › Models.</div>
+    </div>
+    <footer><button class="btn ghost">Enrere</button><button class="btn primary">Descarrega i comença</button></footer>
+  </div>
+</div>
+<p class="cap">Les tres files de sempre i, a sota, el total que es baixarà (canvia amb la llengua i les opcions) i on es pot gestionar després. Res més: per començar ja és prou clar.</p>
+
+<h2 style="margin-top:64px">5 · La llengua de la reunió, que es vegi</h2>
+<p class="cap" style="margin-top:0;margin-bottom:14px">Ara és un text petit en gris, sense vora («Català + castellà ⌄ · Només jo ⌄»), i molta gent no veu que és un menú. Proposta: <b>dos controls de debò</b>, amb vora i icona, i a la pantalla d'inici amb la seva etiqueta a sobre. Són el primer que es mira abans de gravar.</p>
+<div class="twocol">
+  <div>
+    <div class="label-ab">Ara</div>
+    <div class="win" style="min-height:360px">
+      <main style="min-height:360px">
+        <div class="home">
+          <div class="logo"><b></b><b></b></div>
+          <h3>Grava la primera reunió</h3>
+          <p>Murmur transcriu mentre parleu i separa qui diu què.</p>
+          <span class="start"><svg class="i" style="width:14px;height:14px"><use href="#mic"/></svg>Comença a gravar</span>
+          <div class="old-opts"><span>Català + castellà ⌄</span><span>·</span><span>Només jo ⌄</span></div>
+          <div class="consent">Per gravar cal el consentiment de tothom.</div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <div>
+    <div class="label-ab">Proposta</div>
+    <div class="win" style="min-height:360px">
+      <main style="min-height:360px">
+        <div class="home">
+          <div class="logo"><b></b><b></b></div>
+          <h3>Grava la primera reunió</h3>
+          <p>Murmur transcriu mentre parleu i separa qui diu què.</p>
+          <div class="pick">
+            <div class="ctl"><small>Llengua de la reunió</small><span class="sel"><svg class="i"><use href="#globe"/></svg>Català + castellà<svg class="i chev"><use href="#chev"/></svg></span></div>
+            <div class="ctl"><small>Al micròfon</small><span class="sel"><svg class="i"><use href="#user"/></svg>Només jo<svg class="i chev"><use href="#chev"/></svg></span></div>
+          </div>
+          <span class="start"><svg class="i" style="width:14px;height:14px"><use href="#mic"/></svg>Comença a gravar</span>
+          <div class="consent">Per gravar cal el consentiment de tothom.</div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+<div class="twocol" style="margin-top:16px">
+  <div>
+    <div class="label-ab">Barra lateral, ara</div>
+    <div class="win"><nav style="width:100%;padding-top:20px;border:0">
+      <div class="newm"><svg class="i" style="width:14px;height:14px"><use href="#plus"/></svg><span>Nova reunió</span><kbd>⌘N</kbd></div>
+      <div class="old-opts side"><span>Català + castellà · Només jo ⌄</span></div>
+      <div class="l" style="margin-top:14px"></div><div class="l"></div>
+    </nav></div>
+  </div>
+  <div>
+    <div class="label-ab">Barra lateral, proposta</div>
+    <div class="win"><nav style="width:100%;padding-top:20px;border:0">
+      <div class="newm"><svg class="i" style="width:14px;height:14px"><use href="#plus"/></svg><span>Nova reunió</span><kbd>⌘N</kbd></div>
+      <div class="side-pick">
+        <span class="sel"><svg class="i"><use href="#globe"/></svg><span>Català + castellà</span><svg class="i chev"><use href="#chev"/></svg></span>
+        <span class="sel room" title="Al micròfon: només jo"><svg class="i"><use href="#user"/></svg>1<svg class="i chev"><use href="#chev"/></svg></span>
+      </div>
+      <div class="l" style="margin-top:14px"></div><div class="l"></div>
+    </nav></div>
+  </div>
+</div>
+<p class="cap">A la pantalla d'inici els controls van <b>abans</b> del botó, perquè es llegeixen de dalt a baix: primer què, després «Comença». A la barra lateral no hi cap l'etiqueta: la llengua ocupa l'amplada i la gent a la sala és una icona amb el nombre (1, o «+» amb més gent), amb el nom complet en passar-hi el ratolí. Als avisos «Comença d'aquí a 2 minuts» i «Reunió detectada», el mateix control amb vora sota el text. I durant la gravació, la llengua surt al costat de la píndola (pas 8), per veure-ho de seguida si era la que no tocava.</p>
+
+<h2>6 · El menú, amb les llengües que falten</h2>
+<div class="stage">
+  <div class="win" style="min-height:470px">
+    <main style="min-height:470px;align-items:start;padding-top:44px">
+      <div class="home">
+        <div class="pick" style="margin-top:0">
+          <div class="ctl"><small>Llengua de la reunió</small><span class="sel open"><svg class="i"><use href="#globe"/></svg>Català + castellà<svg class="i chev"><use href="#chev"/></svg></span></div>
+          <div class="ctl"><small>Al micròfon</small><span class="sel"><svg class="i"><use href="#user"/></svg>Només jo<svg class="i chev"><use href="#chev"/></svg></span></div>
+        </div>
+      </div>
+      <div class="menu" style="top:100px;left:calc(50% - 168px)">
+        <div class="hd">Llengua de la reunió</div>
+        <div class="it"><span class="sp"></span>Català</div>
+        <div class="it"><span class="sp"></span>Castellà</div>
+        <div class="it"><svg class="i ck"><use href="#check"/></svg>Català + castellà</div>
+        <hr>
+        <div class="it hover"><span class="sp"></span><div class="two">Anglès<small>Cal baixar-lo · 460 MB</small></div><span class="r"><span class="dl">Descarrega</span></span></div>
+        <div class="it"><span class="sp"></span><div class="two">Euskara + castellano<small>Euskera i castellà · Baixant: 190 de 500 MB</small><div class="mini"><i></i></div></div></div>
+        <div class="it"><span class="sp"></span><div class="two">Galego<small>Gallec · Cal baixar-lo · 490 MB</small></div><span class="r"><span class="dl">Descarrega</span></span></div>
+        <hr>
+        <div class="it" style="font-size:12px;color:var(--mm-text-secondary)"><span class="sp"></span>Gestiona els models…</div>
+      </div>
+    </main>
+  </div>
+</div>
+<p class="cap">Les que ja tens, a dalt i com sempre. Les que falten, a sota d'una ratlla, <b>amb el seu nom en la seva llengua</b> (Euskara, Galego), què és en la de la interfície, la mida i <b>«Descarrega»</b>: no cal anar a Configuració. Mentre es baixa, la barra és a la mateixa fila i el menú es pot tancar; quan acaba, un avís «L'euskera ja hi és» amb «Tria-la». Si tens el repàs activat, baixa també el seu Whisper (es diu a l'avís, no aquí, per no omplir el menú). «Gestiona els models…» porta a Configuració › Models.</p>
+
+<h2>7 · Si la reunió ja comença i la llengua encara no hi és</h2>
+<div class="stage">
+  <div class="win" style="min-height:330px">
+    <main style="min-height:330px;background:rgb(0 0 0 / .04)">
+      <div class="dlg" style="width:400px">
+        <h3>L'euskera encara s'està baixant</h3>
+        <p>Falten uns 2 minuts. Pots començar ara: Murmur grava l'àudio i, quan la reunió s'acabi, la transcriurà sencera amb el model d'euskera. Mentrestant no hi haurà text en directe, però sí les notes i les captures.</p>
+        <div class="dlbox" style="width:auto;margin-top:12px"><b>Euskera i castellà</b> · 190 de 500 MB<div class="bar" style="width:100%"><i style="width:38%"></i></div></div>
+        <div class="act" style="margin-top:14px;align-items:flex-end"><button class="btn">Espera</button><button class="btn">Canvia a català + castellà</button><span style="display:flex;flex-direction:column;align-items:flex-end;gap:4px"><button class="btn primary">Grava en euskera</button></span></div>
+        <p style="margin-top:8px;text-align:right;font-size:11px">Sense text en directe fins que acabi la baixada</p>
+      </div>
+    </main>
+  </div>
+</div>
+<p class="cap">Surt en prémer «Comença a gravar» (o ⌘N, o des d'un avís) amb una llengua triada que no hi és o s'està baixant. Si encara no s'havia començat a baixar, el diàleg diu la mida i la baixada comença en aquest moment. Els botons diuen la llengua. <b>«Grava en euskera»</b> és el principal: comença ara, sense text en directe fins que acabi la baixada, i cap reunió es perd per una baixada. <b>«Canvia a català + castellà»</b> torna a l'última llengua que tens i grava amb text en directe des del primer moment, per si l'euskera era un error. «Espera» tanca el diàleg i la baixada segueix.</p>
+
+<h2>8 · Gravant sense text en directe</h2>
+<div class="twocol">
+  <div>
+    <div class="label-ab">Mentre es baixa</div>
+    <div class="win" style="min-height:440px">
+      <main style="min-height:440px">
+        <div class="rec-top">
+          <span class="pill"><span class="lv"><i></i><i></i></span>Gravant<span class="tm">04:12</span><span class="stp"><b></b></span></span>
+          <span class="lang-tag"><svg class="i"><use href="#globe"/></svg>Euskara + castellano</span>
+        </div>
+        <div class="waiting">
+          <div class="waveform" id="wf"></div>
+          <h3>S'està gravant, sense text en directe</h3>
+          <p>El model d'euskera encara s'està baixant. Quan la reunió s'acabi, Murmur la transcriurà sencera. Pots anar prenent notes i fent captures.</p>
+          <div class="dlbox"><b>Euskera i castellà</b> · 410 de 500 MB<div class="bar"><i style="width:82%"></i></div></div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <div>
+    <div class="label-ab">El model arriba a mitja reunió</div>
+    <div class="win" style="min-height:440px">
+      <main style="min-height:440px">
+        <div class="rec-top">
+          <span class="pill"><span class="lv"><i></i><i></i></span>Gravant<span class="tm">06:48</span><span class="stp"><b></b></span></span>
+          <span class="lang-tag"><svg class="i"><use href="#globe"/></svg>Euskara + castellano</span>
+        </div>
+        <div class="waiting">
+          <div class="waveform" style="opacity:.6"><i style="height:20px"></i><i style="height:34px"></i><i style="height:14px"></i><i style="height:40px"></i><i style="height:24px"></i><i style="height:30px"></i><i style="height:12px"></i><i style="height:36px"></i><i style="height:22px"></i><i style="height:28px"></i></div>
+          <h3>S'està gravant, sense text en directe</h3>
+          <p>El model ja hi és. Quan la reunió s'acabi, Murmur la transcriurà sencera en euskera. Pots anar prenent notes i fent captures.</p>
+          <div class="dlbox"><b>Euskera i castellà</b> · a punt<div class="bar"><i style="width:100%"></i></div></div>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+<p class="cap">La finestra de la reunió no queda buida: <b>l'ona de l'àudio</b> (es mou amb el nivell del micròfon, que és la prova que grava), una frase que diu què passa i la baixada. Les notes i les captures funcionen igual. <b>Si el model arriba abans d'acabar</b>, la gravació continua igual, sense text en directe: canviar de model enmig d'una gravació és massa arriscat. La reunió es transcriu sencera en acabar. Quan s'atura, el primer pas de «Què en faig ara?» és <b>«Transcriu la reunió»</b> (o només el tram que falta), marcat i sense poder-lo treure, abans de parlants, Whisper i resum. A la barra lateral, la reunió porta el punt de passos pendents fins llavors.</p>
+
+<script>
+const $ = (id) => document.getElementById(id);
+// A waveform that moves, as the level of the microphone does.
+const wf = $("wf");
+const bars = [];
+for (let i = 0; i < 38; i++) { const b = document.createElement("i"); wf.appendChild(b); bars.push(b); }
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const draw = (t) => bars.forEach((b, i) => (b.style.height = `${6 + Math.abs(Math.sin(i * 0.55 + t)) * Math.abs(Math.cos(i * 0.21 - t * 0.7)) * 40}px`));
+draw(0);
+if (!still) setInterval(() => draw(performance.now() / 600), 90);
+$("free").addEventListener("click", () => $("scrim").classList.add("on"));
+$("cancel").addEventListener("click", () => $("scrim").classList.remove("on"));
+$("ok").addEventListener("click", () => {
+  $("scrim").classList.remove("on");
+  for (const r of document.querySelectorAll(".row[data-idle]")) { r.classList.add("gone"); setTimeout(() => r.remove(), 260); }
+  for (const s of document.querySelectorAll("#stack [data-idle]")) s.style.flexBasis = "0%";
+  $("total").textContent = "2,4 GB";
+  $("free").setAttribute("disabled", ""); $("freeSize").textContent = "0 GB";
+  $("lgIdle").remove();
+  $("freed").classList.add("on");
+});
+for (const b of document.querySelectorAll("[data-mode-set]")) {
+  b.addEventListener("click", () => {
+    document.documentElement.dataset.mode = b.dataset.modeSet;
+    for (const s of b.parentElement.children) s.setAttribute("aria-pressed", s === b);
+  });
+}
+</script>
+</body>
+</html>

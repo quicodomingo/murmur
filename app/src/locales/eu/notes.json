@@ -1,0 +1,19 @@
+{
+  "title": "Oharrak",
+  "placeholder": "Idatzi oharrak… Lerro bakoitza bileraren unearekin markatzen da.",
+  "editorLabel": "Bileraren oharrak",
+  "showTranscript": "Erakutsi transkripzioa ere",
+  "expand": "Zabaldu oharrak",
+  "toolbar": "Formatua",
+  "paragraph": "Testua",
+  "heading1": "1. izenburua",
+  "heading2": "2. izenburua",
+  "heading3": "3. izenburua",
+  "bold": "Lodia",
+  "italic": "Etzana",
+  "underline": "Azpimarratua",
+  "strike": "Marratua",
+  "bulletList": "Zerrenda",
+  "orderedList": "Zenbakidun zerrenda",
+  "taskList": "Zereginak"
+}

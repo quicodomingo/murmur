@@ -4,6 +4,8 @@ import { listen } from "@tauri-apps/api/event";
 import { Camera, Check, Square, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
+import { LevelBars } from "@/components/LevelBars";
+
 /** How long the stop confirmation waits before going back to normal. */
 const CONFIRM_MS = 4000;
 /** Clicks this soon after the stop button don't count as confirming (a double click). */
@@ -48,7 +50,6 @@ export function IndicatorWindow() {
     };
   }, [confirming]);
 
-  const sound = level > 0.003;
   const open = () => invoke("indicator_open").catch(() => {});
   const stop = () => {
     if (confirming === null || Date.now() - confirming < CONFIRM_GUARD_MS) return;
@@ -64,15 +65,9 @@ export function IndicatorWindow() {
       >
         <button type="button" onClick={open} title={t("openTitle")} aria-label={t("open")} className="flex flex-col items-center gap-2.5 rounded-full px-3 py-2.5 hover:bg-white/[0.14]">
           <span className="mm-rec size-3 rounded-full bg-mm-recording-dot" aria-hidden />
-          {/* Level bars, half a cycle apart; they only move while there's sound. */}
+          {/* The microphone's level, smoothed (LevelBars). */}
           <span className="flex h-4 items-center gap-[3px]" aria-hidden>
-            {[0, 1].map((i) => (
-              <span
-                key={i}
-                className={`h-4 w-1 rounded-[2px] bg-mm-recording-level ${sound ? `mm-bar${i === 1 ? " mm-bar-2" : ""}` : ""}`}
-                style={sound ? undefined : { transform: "scaleY(0.45)" }}
-              />
-            ))}
+            <LevelBars level={level} barClassName="h-4 w-1" />
           </span>
         </button>
 

@@ -22,7 +22,7 @@ export function ago(ms: number, now = Date.now()): string {
 }
 
 /** BCP 47 tag of a language other than the interface's (`locale()` is the interface's). */
-const tagOf = (lng?: UiLanguage) => (lng ? { ca: "ca-ES", es: "es-ES", en: "en-US" }[lng] : locale());
+const tagOf = (lng?: UiLanguage) => (lng ? { ca: "ca-ES", es: "es-ES", en: "en-US", eu: "eu-ES" }[lng] : locale());
 
 /**
  * "52 min", "1 h 04 min" — the sidebar's duration style. `lng`: another language than the

@@ -8,17 +8,20 @@ import type { Language, ModelId } from "./types";
  * tells each one's language and writes the Spanish ones, so it's the one they need; the BSC's
  * writes the Catalan ones if it's there (`finalModels`).
  */
-export function preferredFinalModel(language: Language): ModelId {
+export function preferredFinalModel(language: Language): ModelId | null {
+  // Basque (beta): HiTZ's Whisper got more wrong than the live model (docs/ROADMAP.md › Euskera).
+  if (language === "eu-es") return null;
   return language === "ca" ? "whisper-ca" : "whisper";
 }
 
 /** Every Whisper worth having for meetings in `language`, to download together. */
 export function finalModels(language: Language): ModelId[] {
-  return language === "ca-es" ? ["whisper", "whisper-ca"] : [preferredFinalModel(language)];
+  const preferred = preferredFinalModel(language);
+  return language === "ca-es" ? ["whisper", "whisper-ca"] : preferred ? [preferred] : [];
 }
 
 /** The one that will run now: in Catalan without the BSC's model yet, the turbo, as before. */
-export function finalPassModel(language: Language): ModelId {
+export function finalPassModel(language: Language): ModelId | null {
   const preferred = preferredFinalModel(language);
   if (preferred === "whisper-ca" && !modelInstalled("whisper-ca")) return "whisper";
   return preferred;

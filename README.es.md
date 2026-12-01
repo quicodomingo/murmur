@@ -23,7 +23,7 @@ Nació para reuniones en **catalán**, donde la mayoría de servicios de transcr
 
 ## Qué hace
 
-- **Transcripción en directo** en catalán, en castellano, en catalán y castellano mezclados o en inglés. Al empezar eliges el idioma y si hay más gente en la sala, y más adelante puedes volver a transcribir una reunión en otro idioma.
+- **Transcripción en directo** en catalán, en castellano, en catalán y castellano mezclados o en inglés, y en pruebas, en euskera (también mezclado con el castellano, con el modelo de HiTZ, de la UPV/EHU). Al empezar eliges el idioma y si hay más gente en la sala, y más adelante puedes volver a transcribir una reunión en otro idioma.
 - **El micrófono y la llamada, por separado.** Murmur graba el micrófono y el audio del sistema (Zoom, Meet, Teams…) en dos canales y elimina el eco. Por eso funciona también con altavoces, no solo con auriculares. Nunca graba la pantalla: solo hace una captura cuando tú la pides. En Linux, el audio del sistema llega de PulseAudio o PipeWire.
 - **Hablantes.** Las voces se agrupan en directo. Al terminar, una segunda pasada por toda la grabación comprueba quién ha dicho cada cosa. Puedes cambiar «Hablante 1» por el nombre real o elegirlo entre los invitados del evento del calendario, y si una misma persona sale como dos hablantes, los juntas con un clic. Si sois más de uno en la sala, cada uno puede decir «Murmur, soy Marta» y Murmur pondrá el nombre a su hablante, también si es uno de los invitados. Y si quieres, Murmur puede guardar una huella de tu voz (solo en el ordenador, y se puede borrar) para reconocerte siempre como «Tú».
 - **Pasada final con Whisper.** Cuando detienes la grabación, Whisper vuelve a escuchar la reunión y reescribe el texto. Si mezcla catalán y castellano, lo hace frase a frase, cada una con el Whisper de su lengua. No toca las frases que hayas corregido a mano. En catalán, lo hace un Whisper del Barcelona Supercomputing Center, que en nuestras pruebas ha sido el mejor con el catalán central, el valenciano y el balear. En castellano e inglés, Whisper large-v3-turbo, que además pone la puntuación y los nombres propios. Mientras termina, el sitio del resumen brilla, y el texto y el resumen nuevos aparecen cuando una luz los recorre de arriba abajo.
@@ -45,7 +45,7 @@ Nació para reuniones en **catalán**, donde la mayoría de servicios de transcr
 - **Notion.** «Conectar con Notion» te conecta desde el navegador, sin tener que crear ninguna clave. Eliges la página donde van las reuniones y se guardan allí a mano desde Exportar o solas al terminar, con el resumen, las notas y la transcripción. Solo se envía el texto.
 - **Murmur para iPhone.** Graba y transcribe en el teléfono, sin conexión, cuando no tienes el ordenador a mano. Si lo conectas al ordenador (Configuración › Móvil, con un código QR), las reuniones pasan solas por la red local, cifradas, y el ordenador hace la pasada final y el resumen. Después vuelven al teléfono revisadas. Si quieres, el ordenador también le envía sus reuniones, solo el texto, para leerlas y buscarlas desde el teléfono.
 - **Búsqueda** en todas las reuniones, y exportación a Markdown, Word, PDF, audio (.m4a en macOS, .ogg en Windows y Linux), capturas y subtítulos (SRT y WebVTT, con el nombre de quien habla y, si la has traducido, en el otro idioma). En Word y Markdown eliges si va todo, el resumen o la transcripción.
-- **Interfaz** en catalán, castellano e inglés, con tres temas de color y modo claro y oscuro.
+- **Interfaz** en catalán, castellano, inglés y euskera, con tres temas de color y modo claro y oscuro.
 - **macOS, Windows y Linux.** La misma app en los tres sistemas, y se actualiza sola en todos. De momento hay cosas que solo están en el Mac: el calendario del sistema (en los demás, con enlaces iCal), las capturas de pantalla, el aviso cuando empieza una llamada y el menú Compartir.
 
 ## Privacidad
@@ -64,7 +64,7 @@ Nació para reuniones en **catalán**, donde la mayoría de servicios de transcr
 - **Windows:** Windows 10 u 11 de 64 bits, en un PC x86-64 con un procesador con AVX2 (Intel desde 2013, AMD desde 2015) o en un PC con ARM (Snapdragon), con Windows 11. WebView2 ya viene con Windows, y si no está el instalador lo añade.
 - **Linux:** una distribución de 64 bits (x86-64) con WebKitGTK 4.1, como Ubuntu 22.04 o posterior, Debian 12 o Fedora 38 o posterior, con un procesador con AVX2. Para guardar las claves, un Secret Service (GNOME Keyring o KWallet).
 - 8 GB de memoria. Para el resumen local se recomiendan 16. En Windows x64 y en Linux, la pasada final y el resumen usan la tarjeta gráfica si la hay (Vulkan: NVIDIA, AMD o Intel, con los controladores al día), y si no, el procesador. En los PC con ARM, de momento, siempre el procesador.
-- Unos 600 MB de disco para los modelos básicos. Los opcionales ocupan más: inglés, 458 MB; Whisper catalán, 1,1 GB; Whisper para castellano e inglés, 574 MB; Gemma, 5,2 GB.
+- Unos 600 MB de disco para los modelos básicos. Los opcionales ocupan más: inglés, 458 MB; Whisper catalán, 1,1 GB; Whisper para castellano e inglés, 574 MB; Gemma, 5,2 GB. En Configuración › Modelos se ve cuánto ocupan, cuáles usas y se pueden borrar los que no.
 
 ## Instalación
 
@@ -169,7 +169,7 @@ npm run interficie && npm run importa    # la interfaz, con tauri-driver (Window
 
 ## Traducciones
 
-La interfaz está en catalán, castellano e inglés. Los textos están en `app/src/locales/<idioma>/`. Para corregir una traducción o añadir un idioma, consulta [docs/TRADUCCIONS.md](docs/TRADUCCIONS.md).
+La interfaz está en catalán, castellano, inglés y euskera. Los textos están en `app/src/locales/<idioma>/`. Para corregir una traducción o añadir un idioma, consulta [docs/TRADUCCIONS.md](docs/TRADUCCIONS.md).
 
 ## Hoja de ruta
 

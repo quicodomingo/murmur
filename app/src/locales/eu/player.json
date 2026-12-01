@@ -1,0 +1,10 @@
+{
+  "region": "Bileraren audioa",
+  "pause": "Pausatu",
+  "listen": "Entzun bilera",
+  "position": "Posizioa",
+  "positionValue": "{{time}} / {{duration}}",
+  "speed": "Abiadura: {{rate}}×. Aldatu",
+  "preparing": "Audioa prestatzen…",
+  "openFailed": "Erreproduzitzaileak ezin izan du audioa ireki"
+}

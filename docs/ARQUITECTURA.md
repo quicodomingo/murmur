@@ -99,12 +99,14 @@ El motor és a `core/` (`murmur-core`), separat de l'app de l'ordinador perquè 
 
 ### Idioma de la reunió
 
-`settings.language`: `ca`, `es`, `ca-es` (per defecte) o `en`, a Configuració › Transcripció.
+`settings.language`: `ca`, `es`, `ca-es` (per defecte), `en` o `eu-es` (en proves), a Configuració › Transcripció.
 
-- Tria el model en directe (`engine.rs`, `LiveModel`): el Conformer ca-es per a tot menys l'anglès, que fa servir **Parakeet TDT-CTC 110M** (`models/parakeet-en/`, model opcional `english`, 458 MB, ja posa puntuació).
+- Tria el model en directe (`engine.rs`, `LiveModel`): el Conformer ca-es per a tot menys l'anglès, que fa servir **Parakeet TDT-CTC 110M** (`models/parakeet-en/`, model opcional `english`, 458 MB, ja posa puntuació), i l'euskera.
+- **Euskera (`eu-es`, en proves):** el Conformer euskera i castellà de HiTZ i Aholab (UPV/EHU, Apache 2.0), exportat igual que el d'AINA i publicat a `quicodomingo/murmur-models` (`conformer-eu-es-sherpa/`, model opcional `basque`, 499 MB). Al test del Parlament Basc: WER 3,9 % en euskera i 5,1 % bilingüe, RTF 0,019. Escriu sense puntuació, i no hi passa Whisper: el de HiTZ (`whisper-large-v3-eu`) va donar un 20,7 % (`preferredFinalModel` torna `null`). El resum d'una reunió en `eu-es` s'escriu en euskera.
 - Amb el model `whisper` descarregat, la passada final hi afegeix Whisper; en `ca-es`, frase a frase (vegeu la passada final).
 - La puntuació de Softcatalà s'aplica a `ca-es` i a `ca`, després del Whisper català del BSC (que escriu sense puntuació). Només se la salta el turbo, que ja puntua (`whisperPunctuates`, `lib/finalpass.ts`: en `ca-es`, només si no hi ha el del BSC).
-- Cada reunió desa l'idioma en què es va gravar (`meeting.language`, columna `language`).
+- Cada reunió desa l'idioma en què es va gravar (`meeting.language`, columna `language`, que també va a la llista de la barra lateral: `Summary.language`).
+- **Una llengua que encara no hi és** (`MissingLanguage.tsx`, `downloadLanguage` a `StartOptions.tsx`): el menú de llengua la mostra amb «Descarrega», i en prémer «Comença a gravar» es pot gravar igualment, sense text en directe. `start_recording` amb `live: false` grava amb el Conformer ca-es (que sempre hi és), no emet cap frase, desa l'àudio encara que «Desa l'àudio» estigui apagat i no anuncia cap passada final. La reunió porta `pending: ["transcribe"]`. En aturar-se, `transcribeRecorded` (`App.tsx`) espera el model (`whenInstalled`) i passa l'àudio pel motor com un fitxer obert, cap a la mateixa reunió (es queden les notes i les captures; `transcribing` al magatzem); després fa els passos d'una gravació. Si «Desa l'àudio» és apagat, l'Ogg s'esborra en acabar (`discard_audio`): la passada final ja té la seva còpia. Si no s'ha pogut transcriure (Murmur s'ha tancat, el model no ha arribat), la reunió ho diu amb «Transcriu la reunió».
 
 ### Desar i escoltar l'àudio
 
@@ -141,7 +143,9 @@ El motor és a `core/` (`murmur-core`), separat de l'app de l'ordinador perquè 
 
 ### Configuració (`SettingsDialog.tsx`)
 
-⌘, o «Configuració…» al menú de l'app (emet `open-settings`). Es desa a `localStorage` (`transcriptor.settings.v1`) i es passa a `start_recording`. Sis pestanyes: General, Aparença, Calendari, Àudio, Transcripció i Intel·ligència (vegeu [DESIGN.md](design/DESIGN.md)).
+⌘, o «Configuració…» al menú de l'app (emet `open-settings`). Es desa a `localStorage` (`transcriptor.settings.v1`) i es passa a `start_recording`. Les pestanyes, a [DESIGN.md](design/DESIGN.md).
+
+- **Models** (`ModelsSettings.tsx`, `lib/modelUsage.ts`): l'únic lloc on es baixen i s'esborren. Un model és «En ús» si el demana la configuració (la llengua, el repàs, la puntuació, qui escriu els resums) **o** una reunió dels últims 30 dies: la llengua triada abans de gravar també passa a ser la de per defecte, i una reunió en anglès no ha de fer semblar que no fas servir els models del català. El Conformer ca-es és sempre «Necessari»: també grava les reunions la llengua de les quals encara es baixa. «Allibera» esborra d'un cop els que no fas servir; mai res sol. Les altres pestanyes només en diuen una línia (`ModelsLine`), i canviar la llengua de les reunions avisa dels que hi queden sense fer servir.
 
 ### Notes (`NotesPanel.tsx`, `lib/notes.ts`)
 

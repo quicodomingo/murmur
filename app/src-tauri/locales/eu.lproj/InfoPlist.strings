@@ -1,0 +1,6 @@
+/* macOS permission prompts (docs/TRADUCCIONS.md). Catalan is the source: Info.plist. */
+"NSMicrophoneUsageDescription" = "Murmur-ek mikrofonoa erabiltzen du bilera transkribatzeko. Audioa Mac honetan prozesatzen da eta ez da inoiz ordenagailutik ateratzen.";
+"NSAudioCaptureUsageDescription" = "Murmur-ek deiaren beste aldeko audioa entzuten du (Zoom, Meet, Teams…) hura transkribatzeko. Dena Mac honetan prozesatzen da.";
+"NSCalendarsFullAccessUsageDescription" = "Murmur-ek egutegia irakurtzen du bilera bat hastean abisatzeko eta gertaeraren izenburua jartzeko. Ez du ezer aldatzen, eta datuak ez dira Mac honetatik ateratzen.";
+"NSCalendarsUsageDescription" = "Murmur-ek egutegia irakurtzen du bilera bat hastean abisatzeko eta gertaeraren izenburua jartzeko. Ez du ezer aldatzen, eta datuak ez dira Mac honetatik ateratzen.";
+"NSLocalNetworkUsageDescription" = "Murmur-ek sare lokala zure mugikorrarekin konektatzeko soilik erabiltzen du, Ezarpenak › Mugikorra atalean konektatu baduzu. Datuak zifratuta doaz eta ez dira inongo zerbitzaritik igarotzen.";

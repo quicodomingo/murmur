@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ca" data-theme="acid" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nivell del micròfon</title>
+<link rel="stylesheet" href="../../app/src/murmur-theme.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 40px 24px; background: var(--mm-fill-subtle); color: var(--mm-text-primary); font: 13px/1.45 -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  h1 { font-size: 16px; margin: 0 0 6px; }
+  p { color: var(--mm-text-secondary); margin: 0 0 24px; }
+  .row { display: flex; gap: 40px; align-items: center; margin-bottom: 18px; }
+  .label { width: 90px; font-size: 12px; color: var(--mm-text-secondary); }
+  .pill { height: 30px; display: inline-flex; align-items: center; gap: 10px; border-radius: 15px; background: var(--mm-recording-pill); color: var(--mm-on-recording-pill); padding: 0 3px 0 12px; box-shadow: 0 0 0 1px var(--mm-recording-pill-border); font-size: 13px; font-weight: 500; }
+  .pill .lv { display: flex; gap: 3px; align-items: center; height: 14px; }
+  .pill .lv i { width: 4px; height: 14px; border-radius: 2px; background: var(--mm-recording-level); transform-origin: center; transform: scaleY(.45); }
+  .pill .tm { opacity: .7; font-variant-numeric: tabular-nums; }
+  .pill .stp { width: 24px; height: 24px; border-radius: 50%; background: rgb(255 255 255 / .2); display: grid; place-items: center; } .pill .stp b { width: 10px; height: 10px; border-radius: 2px; background: currentColor; }
+  @keyframes mm-level { 0%, 100% { transform: scaleY(0.45); } 50% { transform: scaleY(1); } }
+  .old .on { animation: mm-level 0.9s ease-in-out infinite; } .old .on.two { animation-delay: -0.45s; }
+  .src { font-size: 12px; color: var(--mm-text-secondary); margin-top: 18px; }
+  button { font: inherit; height: 28px; padding: 0 12px; border-radius: 7px; border: 0; background: var(--mm-accent); color: var(--mm-on-accent); font-weight: 600; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Les barres de nivell, abans i ara</h1>
+  <p>Parla (o deixa la veu simulada). «Ara» és com és avui: una animació fixa que s'engega i s'atura cada vegada que el so passa un llindar. «Proposta» segueix el volum, suavitzat: puja de pressa, baixa a poc a poc, i les dues barres es gronxen a contratemps.</p>
+  <div class="row"><span class="label">Ara</span><span class="pill old"><span class="lv"><i id="o1"></i><i id="o2" class="two"></i></span>Gravant<span class="tm">04:12</span><span class="stp"><b></b></span></span></div>
+  <div class="row"><span class="label">Proposta</span><span class="pill"><span class="lv"><i id="n1"></i><i id="n2"></i></span>Gravant<span class="tm">04:12</span><span class="stp"><b></b></span></span></div>
+  <button id="mic">Fes servir el micròfon</button>
+  <div class="src" id="src">Ara: veu simulada.</div>
+</div>
+<script>
+// The same numbers as app/src/components/LevelBars.tsx.
+const REST = 0.45, ATTACK_S = 0.07, RELEASE_S = 0.35;
+const loudness = (rms) => (rms <= 0 ? 0 : Math.min(1, Math.max(0, (20 * Math.log10(rms) + 50) / 38)));
+let rms = 0, analyser = null, buf = null;
+
+// A simulated voice: syllables, words with pauses, as the app's "level" event (20 a second).
+setInterval(() => {
+  if (analyser) {
+    analyser.getFloatTimeDomainData(buf);
+    rms = Math.sqrt(buf.reduce((a, x) => a + x * x, 0) / buf.length);
+  } else {
+    const t = performance.now() / 1000;
+    const word = Math.sin(t * 1.7) > -0.2 ? 1 : 0;
+    const syll = 0.5 + 0.5 * Math.abs(Math.sin(t * 13 + Math.sin(t * 3)));
+    rms = word ? 0.002 + 0.08 * syll * Math.random() : 0.001 * Math.random();
+  }
+  // Today's behaviour: on above the threshold, off below it.
+  const on = rms > 0.003;
+  for (const id of ["o1", "o2"]) document.getElementById(id).classList.toggle("on", on);
+}, 50);
+
+let smooth = 0, last = performance.now();
+const n = [document.getElementById("n1"), document.getElementById("n2")];
+(function draw(now) {
+  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  const goal = loudness(rms);
+  smooth += (goal - smooth) * (1 - Math.exp(-dt / (goal > smooth ? ATTACK_S : RELEASE_S)));
+  const sway = Math.sin(now / 160);
+  [sway, -sway].forEach((s, i) => (n[i].style.transform = `scaleY(${(REST + (1 - REST) * smooth * (0.78 + 0.22 * s)).toFixed(3)})`));
+  requestAnimationFrame(draw);
+})(performance.now());
+
+document.getElementById("mic").onclick = async () => {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const ctx = new AudioContext();
+    analyser = ctx.createAnalyser(); analyser.fftSize = 1024;
+    buf = new Float32Array(analyser.fftSize);
+    ctx.createMediaStreamSource(stream).connect(analyser);
+    document.getElementById("src").textContent = "Ara: el micròfon de l'ordinador.";
+  } catch (e) {
+    document.getElementById("src").textContent = "No s'ha pogut obrir el micròfon: continua la veu simulada.";
+  }
+};
+</script>
+</body>
+</html>

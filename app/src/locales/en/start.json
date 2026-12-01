@@ -14,5 +14,35 @@
   "roomGroup": "On the microphone",
   "markdown": "Markdown",
   "markdownLabel": "Save this meeting as Markdown",
-  "markdownHint": "When it ends, saves the summary and transcript to a .md file in your folder"
+  "markdownHint": "When it ends, saves the summary and transcript to a .md file in your folder",
+  "languageMissing": "Needs downloading · {{size}}",
+  "languageDownloading": "Downloading: {{done}} of {{total}}",
+  "download": "Download",
+  "languageReady": "\"{{language}}\" is ready.",
+  "chooseIt": "Choose It",
+  "languageNow": "This meeting's language: {{language}}",
+  "missing": {
+    "title": "\"{{language}}\" is still downloading",
+    "text": "You can start now: Murmur records the audio and, when the meeting ends, transcribes all of it in {{language}}. Meanwhile there's no live text, but notes and screenshots work.",
+    "titleArrived": "\"{{language}}\" is ready",
+    "textArrived": "You can record with live text now.",
+    "arrived": "ready",
+    "wait": "Wait",
+    "switch": "Switch to {{language}}",
+    "record": "Record in {{language}}",
+    "recordNow": "Start Recording",
+    "recordHint": "No live text until the download ends"
+  },
+  "without": {
+    "title": "Recording, without live text",
+    "text": "The model is still downloading. When the meeting ends, Murmur will transcribe all of it in {{language}}. You can take notes and screenshots meanwhile.",
+    "arrived": "The model is here. When the meeting ends, Murmur will transcribe all of it in {{language}}. You can take notes and screenshots meanwhile."
+  },
+  "deferred": {
+    "waiting": "Waiting for the model to transcribe \"{{title}}\"…",
+    "pending": "This meeting was recorded without live text and hasn't been transcribed yet.",
+    "transcribe": "Transcribe the Meeting",
+    "noAudio": "This meeting's audio wasn't found."
+  },
+  "beta": "beta"
 }

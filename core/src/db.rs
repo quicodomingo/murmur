@@ -132,6 +132,8 @@ pub struct Summary {
     /// Steps left undone after recording (["speakers", "text", "punctuation", "cover"]): the
     /// sidebar marks the meeting, and "Acaba de processar…" offers them.
     pub pending: Value,
+    /// Its language ("ca-es"), if it has one: which models the recent meetings needed (Models).
+    pub language: Option<String>,
 }
 
 /// Metadata fields the UI can change; absent fields are left alone.
@@ -259,7 +261,7 @@ impl Db {
 
     pub fn list(&self) -> Result<Vec<Summary>> {
         let mut stmt = self.conn.prepare(
-            "SELECT id, title, created_at, duration, status, shares, device, pending FROM meetings ORDER BY created_at DESC",
+            "SELECT id, title, created_at, duration, status, shares, device, pending, language FROM meetings ORDER BY created_at DESC",
         )?;
         let rows = stmt.query_map([], |r| {
             Ok(Summary {
@@ -275,6 +277,7 @@ impl Db {
                     .unwrap_or(json!([])),
                 device: r.get::<_, Option<String>>(6)?.and_then(|s| serde_json::from_str(&s).ok()).unwrap_or(Value::Null),
                 pending: r.get::<_, Option<String>>(7)?.and_then(|s| serde_json::from_str(&s).ok()).unwrap_or(json!([])),
+                language: r.get::<_, Option<String>>(8)?.and_then(|s| serde_json::from_str(&s).ok()),
             })
         })?;
         let mut list: Vec<Summary> = rows.collect::<rusqlite::Result<_>>()?;

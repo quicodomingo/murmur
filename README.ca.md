@@ -23,7 +23,7 @@ Va néixer per a reunions en **català**, on la majoria de serveis de transcripc
 
 ## Què fa
 
-- **Transcripció en directe** en català, en castellà, en català i castellà barrejats o en anglès. En començar tries l'idioma i si hi ha més gent a la sala, i més endavant pots tornar a transcriure una reunió en un altre idioma.
+- **Transcripció en directe** en català, en castellà, en català i castellà barrejats o en anglès, i en proves, en euskera (també barrejat amb el castellà, amb el model de HiTZ, de la UPV/EHU). En començar tries l'idioma i si hi ha més gent a la sala, i més endavant pots tornar a transcriure una reunió en un altre idioma.
 - **El micròfon i la trucada, per separat.** Murmur grava el micròfon i l'àudio del sistema (Zoom, Meet, Teams…) en dos canals i n'elimina l'eco. Per això funciona també amb altaveus, no només amb auriculars. Mai no grava la pantalla: només en fa una captura quan tu la demanes. A Linux, l'àudio del sistema arriba de PulseAudio o PipeWire.
 - **Parlants.** Les veus s'agrupen en directe. En acabar, una segona passada per tota la gravació comprova qui ha dit cada cosa. Pots canviar «Parlant 1» pel nom real o triar-lo entre els convidats de l'esdeveniment del calendari, i si una mateixa persona surt com a dos parlants, els ajuntes amb un clic. Si sou més d'un a la sala, cadascú pot dir «Murmur, sóc la Marta» i Murmur posarà el nom al seu parlant, també quan és un dels convidats. I si vols, Murmur pot desar una empremta de la teva veu (només a l'ordinador, i es pot esborrar) per reconèixer-te sempre com a «Tu».
 - **Passada final amb Whisper.** Quan atures la gravació, Whisper torna a escoltar la reunió i en reescriu el text. Si barreja català i castellà, ho fa frase a frase, cadascuna amb el Whisper de la seva llengua. No toca les frases que hagis corregit a mà. En català, ho fa un Whisper del Barcelona Supercomputing Center, que en les nostres proves ha estat el millor amb el català central, el valencià i el balear. En castellà i anglès, Whisper large-v3-turbo, que també hi posa la puntuació i els noms propis. Mentre s'acaba, el lloc del resum brilla, i el text i el resum nous apareixen quan hi passa una llum de dalt a baix.
@@ -45,7 +45,7 @@ Va néixer per a reunions en **català**, on la majoria de serveis de transcripc
 - **Notion.** «Connecta amb Notion» t'hi connecta des del navegador, sense haver de crear cap clau. Tries la pàgina on van les reunions i s'hi desen a mà des d'Exporta o soles en acabar, amb el resum, les notes i la transcripció. Només s'hi envia el text.
 - **Murmur per a iPhone.** Grava i transcriu al telèfon, sense connexió, quan no tens l'ordinador a mà. Si el connectes a l'ordinador (Configuració › Mòbil, amb un codi QR), les reunions hi passen soles per la xarxa local, xifrades, i l'ordinador en fa la passada final i el resum. Després tornen al telèfon revisades. Si vols, l'ordinador també hi envia les seves reunions, només el text, per llegir-les i buscar-les des del telèfon.
 - **Cerca** a totes les reunions, i exportació a Markdown, Word, PDF, àudio (.m4a a macOS, .ogg a Windows i Linux), captures i subtítols (SRT i WebVTT, amb el nom de qui parla i, si l'has traduïda, en l'altra llengua). Al Word i al Markdown tries si hi va tot, el resum o la transcripció.
-- **Interfície** en català, castellà i anglès, amb tres temes de color i mode clar i fosc.
+- **Interfície** en català, castellà, anglès i euskera, amb tres temes de color i mode clar i fosc.
 - **macOS, Windows i Linux.** La mateixa app als tres sistemes, i s'actualitza sola a tots. De moment hi ha coses que només són al Mac: el calendari del sistema (als altres, amb enllaços iCal), les captures de pantalla, l'avís quan comença una trucada i el menú Compartir.
 
 ## Privadesa
@@ -64,7 +64,7 @@ Va néixer per a reunions en **català**, on la majoria de serveis de transcripc
 - **Windows:** Windows 10 o 11 de 64 bits, en un PC x86-64 amb un processador amb AVX2 (Intel des del 2013, AMD des del 2015) o en un PC amb ARM (Snapdragon), amb Windows 11. WebView2 ja ve amb Windows, i si no hi és l'instal·lador l'afegeix.
 - **Linux:** una distribució de 64 bits (x86-64) amb WebKitGTK 4.1, com Ubuntu 22.04 o posterior, Debian 12 o Fedora 38 o posterior, amb un processador amb AVX2. Per desar les claus, un Secret Service (GNOME Keyring o KWallet).
 - 8 GB de memòria. Per al resum local se'n recomanen 16. A Windows x64 i a Linux, la passada final i el resum fan servir la targeta gràfica si n'hi ha (Vulkan: NVIDIA, AMD o Intel, amb els controladors al dia), i si no, el processador. Als PC amb ARM, de moment, sempre el processador.
-- Uns 600 MB de disc per als models bàsics. Els opcionals n'ocupen més: anglès, 458 MB; Whisper català, 1,1 GB; Whisper per al castellà i l'anglès, 574 MB; Gemma, 5,2 GB.
+- Uns 600 MB de disc per als models bàsics. Els opcionals n'ocupen més: anglès, 458 MB; Whisper català, 1,1 GB; Whisper per al castellà i l'anglès, 574 MB; Gemma, 5,2 GB. A Configuració › Models es veu quant ocupen, quins fas servir i es poden esborrar els que no.
 
 ## Instal·lació
 
@@ -168,7 +168,7 @@ npm run interficie && npm run importa    # la interfície, amb tauri-driver (Win
 
 ## Traduccions
 
-La interfície està en català, castellà i anglès. Els textos són a `app/src/locales/<idioma>/`. Per corregir una traducció o afegir un idioma, mira [docs/TRADUCCIONS.md](docs/TRADUCCIONS.md).
+La interfície està en català, castellà, anglès i euskera. Els textos són a `app/src/locales/<idioma>/`. Per corregir una traducció o afegir un idioma, mira [docs/TRADUCCIONS.md](docs/TRADUCCIONS.md).
 
 ## Full de ruta
 

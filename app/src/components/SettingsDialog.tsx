@@ -3,7 +3,7 @@ import { getVersion } from "@tauri-apps/api/app";
 import { disable as disableAutostart, enable as enableAutostart, isEnabled as autostartEnabled } from "@tauri-apps/plugin-autostart";
 import { ask, open as openDialog } from "@tauri-apps/plugin-dialog";
 import { openUrl } from "@tauri-apps/plugin-opener";
-import { AudioLines, CalendarDays, Check, ChevronRight, CloudUpload, Contrast, Copy, FileOutput, Link2, Lock, Mic, Plug, SlidersHorizontal, Smartphone, Sparkles, Wifi, X } from "lucide-react";
+import { AudioLines, CalendarDays, Check, ChevronRight, CloudUpload, Contrast, Copy, FileOutput, HardDrive, Link2, Lock, Mic, Package, Plug, SlidersHorizontal, Smartphone, Sparkles, Wifi, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
@@ -12,7 +12,7 @@ import { Switch } from "@/components/ui/switch";
 import { THEMES, type Theme } from "@/lib/appearance";
 import * as backend from "@/lib/backend";
 import type { CfAccount, ShareSetupStep } from "@/lib/backend";
-import { locale, systemLanguage, UI_LANGUAGE_NAMES, UI_LANGUAGES, type UiLanguagePref } from "@/lib/i18n";
+import { inSentence, locale, systemLanguage, UI_LANGUAGE_NAMES, UI_LANGUAGES, type UiLanguagePref } from "@/lib/i18n";
 import { ModelPicker } from "@/components/ModelPicker";
 import { cloudModel, connectCloud, KEY_PLACEHOLDER, coverEngine, disconnectCloud, KEYS_URL, loadCloudModels, PROVIDERS, useCloud } from "@/lib/cloud";
 import { coverDocument, llmTasks, PROMPTS, promptText, type PromptId } from "@/lib/cover";
@@ -21,7 +21,9 @@ import { spellingNote } from "@/lib/glossary";
 import { bytes, deleteModel, downloadModel, useModels } from "@/lib/models";
 import { DEFAULT_SETTINGS, type AfterSteps, type Settings } from "@/lib/settings";
 import { connectShare, disconnectShare, setupShare, useShareStatus } from "@/lib/share";
-import type { CloudProvider, Language, LlmProgress, LlmResult, Meeting, ModelId } from "@/lib/types";
+import type { CloudProvider, Language, LlmProgress, LlmResult, Meeting, MeetingSummary, ModelId } from "@/lib/types";
+import { modelUsage } from "@/lib/modelUsage";
+import { ModelsLine, ModelsSettings } from "@/components/ModelsSettings";
 import { finalModels } from "@/lib/finalpass";
 import { cn } from "@/lib/utils";
 import { copyText } from "@/lib/clipboard";
@@ -41,6 +43,8 @@ type Props = {
   recording: boolean;
   /** The open meeting, to try prompts on (only a finished one with a transcript). */
   meeting: Meeting | null;
+  /** Every meeting (the sidebar's): which models the recent ones needed (Models). */
+  meetings: MeetingSummary[];
   /** "Comprova ara": the updates window (UpdatesDialog). */
   onCheckUpdates: () => void;
   /** "Mostra-les": this version's notes (WhatsNewDialog). */
@@ -56,6 +60,7 @@ const TABS = [
   { id: "audio", icon: Mic },
   { id: "transcription", icon: AudioLines },
   { id: "intelligence", icon: Sparkles },
+  { id: "models", icon: Package },
   { id: "export", icon: FileOutput },
   { id: "share", icon: Link2 },
   { id: "claude", icon: Plug },
@@ -68,7 +73,7 @@ const decimal = (n: number, digits: number) => n.toLocaleString(locale(), { mini
 export type Tab = (typeof TABS)[number]["id"];
 
 /** Native-style Preferences window: icon tabs on top, grouped rows below. */
-export function SettingsDialog({ open, onOpenChange, settings, onChange, recording, meeting, onCheckUpdates, onShowWhatsNew, initialTab }: Props) {
+export function SettingsDialog({ open, onOpenChange, settings, onChange, recording, meeting, meetings, onCheckUpdates, onShowWhatsNew, initialTab }: Props) {
   const { t } = useTranslation("settings");
   const [tab, setTab] = useState<Tab>("general");
   // Settings apply and are kept as soon as they change: a word in the title bar says so.
@@ -153,8 +158,9 @@ export function SettingsDialog({ open, onOpenChange, settings, onChange, recordi
           {tab === "appearance" && <AppearanceTab settings={settings} onChange={change} />}
           {tab === "calendar" && <CalendarSettings settings={settings} onChange={change} />}
           {tab === "audio" && <AudioTab open={open} settings={settings} onChange={change} recording={recording} />}
-          {tab === "transcription" && <TranscriptionTab settings={settings} onChange={change} recording={recording} />}
-          {tab === "intelligence" && <IntelligenceTab settings={settings} onChange={change} meeting={meeting} onLlmLoaded={() => (llmLoaded.current = true)} />}
+          {tab === "transcription" && <TranscriptionTab settings={settings} onChange={change} recording={recording} meetings={meetings} onGoTo={setTab} />}
+          {tab === "intelligence" && <IntelligenceTab settings={settings} onChange={change} meeting={meeting} onLlmLoaded={() => (llmLoaded.current = true)} onGoTo={setTab} />}
+          {tab === "models" && <ModelsSettings settings={settings} meetings={meetings} />}
           {tab === "export" && <ExportTab settings={settings} onChange={change} />}
           {tab === "share" && <ShareTab />}
           {tab === "claude" && <ClaudeTab open={open} />}
@@ -1011,12 +1017,30 @@ function InputLevel({ device }: { device: string | null }) {
 /** Meeting languages, in the order shown; `key` names their strings under transcription.languages. */
 const LANGUAGES = MEETING_LANGUAGES;
 
-function TranscriptionTab({ settings, onChange, recording }: { settings: Settings; onChange: Props["onChange"]; recording: boolean }) {
+function TranscriptionTab({
+  settings,
+  onChange,
+  recording,
+  meetings,
+  onGoTo,
+}: {
+  settings: Settings;
+  onChange: Props["onChange"];
+  recording: boolean;
+  meetings: MeetingSummary[];
+  onGoTo: (tab: Tab) => void;
+}) {
   const { t } = useTranslation("settings");
   const models = useModels();
   const language = LANGUAGES.find((l) => l.value === settings.language) ?? LANGUAGES[2];
+  /** Downloaded models the new language leaves unused (docs/mockups/models.html, step 3). */
+  const [unused, setUnused] = useState<ModelId[]>([]);
   /** A language that needs a model fetches it straight away. */
   const setLanguage = (value: Language) => {
+    const installed = (id: ModelId) => !!models.status[id]?.installed;
+    const before = modelUsage({ settings, meetings, installed });
+    const after = modelUsage({ settings: { ...settings, language: value }, meetings, installed });
+    setUnused((Object.keys(after) as ModelId[]).filter((id) => installed(id) && after[id].state === "idle" && before[id].state !== "idle"));
     onChange({ language: value });
     // Catalan: the BSC's Whisper, which writes without punctuation, so the punctuation model too.
     const final = settings.finalPass ? finalModels(value) : [];
@@ -1040,10 +1064,9 @@ function TranscriptionTab({ settings, onChange, recording }: { settings: Setting
           </div>
           <div className="mt-1.5 break-words text-[11px] leading-snug text-muted-foreground">{t(`transcription.languages.${language.key}Hint`)}</div>
         </div>
-        {settings.language === "en" && (
-          <ModelRow id="english" name={t("transcription.parakeetModel")} enabled onDisable={() => onChange({ language: "ca-es" })} />
-        )}
+        {settings.language === "en" && <ModelsLine ids={["english"]} onGoTo={() => onGoTo("models")} />}
       </Group>
+      {unused.length > 0 && <UnusedModels ids={unused} language={settings.language} onDone={() => setUnused([])} />}
       <GlossaryGroup />
       <Group title={t("transcription.liveSpeakers")}>
         <VoiceRow open device={settings.micDevice} recording={recording} />
@@ -1094,14 +1117,50 @@ function TranscriptionTab({ settings, onChange, recording }: { settings: Setting
           <Switch checked={settings.askAfter} onCheckedChange={(askAfter) => onChange({ askAfter })} />
         </Row>
         <AfterTable settings={settings} onChange={onChange} />
-        <ModelRow id="whisper-ca" name={t("transcription.whisperCaModel")} purpose={t("transcription.whisperCaPurpose")} enabled={settings.finalPass} onDisable={() => {}} />
-        <ModelRow id="whisper" name={t("transcription.whisperModel")} purpose={t("transcription.whisperPurpose")} enabled={settings.finalPass} onDisable={() => {}} />
+        {(settings.finalPass || settings.fileSteps.finalPass) && <ModelsLine ids={finalModels(settings.language)} onGoTo={() => onGoTo("models")} />}
         <Row label={t("transcription.punctuate")} hint={t("transcription.punctuateHint")}>
           <Switch checked={settings.punctuate} onCheckedChange={(on) => enableWithModel(models, "punctuation", on, () => onChange({ punctuate: on }))} />
         </Row>
-        <ModelRow id="punctuation" name={t("transcription.punctuationModel")} enabled={settings.punctuate || settings.fileSteps.punctuate} onDisable={() => onChange({ punctuate: false, fileSteps: { ...settings.fileSteps, punctuate: false } })} />
+        {(settings.punctuate || settings.fileSteps.punctuate) && <ModelsLine ids={["punctuation"]} onGoTo={() => onGoTo("models")} />}
       </Group>
     </>
+  );
+}
+
+/**
+ * Changing the meetings' language left some downloaded models unused (docs/mockups/models.html,
+ * step 3): say how much, and offer to delete them. "Deixa'ls" just closes it; Models still shows
+ * them as unused.
+ */
+function UnusedModels({ ids, language, onDone }: { ids: ModelId[]; language: Language; onDone: () => void }) {
+  const { t } = useTranslation("settings");
+  const { status } = useModels();
+  const size = ids.reduce((n, id) => n + (status[id]?.bytes ?? 0), 0);
+  const list = new Intl.ListFormat(locale(), { type: "conjunction" }).format(ids.map((id) => `${t(`modelsTab.short.${id}`)} (${bytes(status[id]?.bytes ?? 0)})`));
+  const languageName = inSentence(t(`transcription.languages.${language === "ca-es" ? "caEs" : language}`));
+  return (
+    <div className="-mt-2 mb-5 flex gap-2.5 rounded-[10px] border border-border bg-background p-3" role="status">
+      <HardDrive className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden />
+      <div className="min-w-0 flex-1 text-[12px] text-muted-foreground">
+        <div className="mb-0.5 text-[13px] font-semibold text-foreground">{t("modelsTab.unusedTitle", { size: bytes(size) })}</div>
+        {t("modelsTab.unusedText", { language: languageName, list })}
+        <div className="mt-2 flex gap-1.5">
+          <button
+            type="button"
+            className="h-6 rounded-md border border-input bg-background px-2.5 text-[12px] text-destructive hover:bg-muted"
+            onClick={async () => {
+              for (const id of ids) await deleteModel(id);
+              onDone();
+            }}
+          >
+            {t("modelsTab.unusedDelete")}
+          </button>
+          <button type="button" className="h-6 rounded-md px-2.5 text-[12px] text-muted-foreground hover:bg-muted" onClick={onDone}>
+            {t("modelsTab.unusedKeep")}
+          </button>
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -1259,11 +1318,13 @@ function IntelligenceTab({
   onChange,
   meeting,
   onLlmLoaded,
+  onGoTo,
 }: {
   settings: Settings;
   onChange: Props["onChange"];
   meeting: Meeting | null;
   onLlmLoaded: () => void;
+  onGoTo: (tab: Tab) => void;
 }) {
   const { t } = useTranslation("settings");
   const models = useModels();
@@ -1311,7 +1372,7 @@ function IntelligenceTab({
         {provider ? (
           <CloudRow key={provider} provider={provider} settings={settings} onChange={onChange} />
         ) : (
-          <ModelRow id="llm" name={t("intelligence.gemmaModel")} enabled={settings.summarize} onDisable={() => onChange({ summarize: false })} />
+          <ModelsLine ids={["llm"]} onGoTo={() => onGoTo("models")} />
         )}
         <Row label={<span id="cover-language-label">{t("intelligence.coverLanguage")}</span>} hint={t("intelligence.coverLanguageHint")}>
           <Segmented
@@ -2243,80 +2304,6 @@ function enableWithModel(models: ReturnType<typeof useModels>, id: ModelId, on: 
   apply();
   const status = models.status[id];
   if (on && status && !status.installed && status.downloadable && !models.downloading[id]) downloadModel(id);
-}
-
-/** A model's state under its feature: size, download progress, download/stop/delete. */
-function ModelRow({ id, name, purpose, enabled, onDisable }: { id: ModelId; name: string; purpose?: string; enabled: boolean; onDisable: () => void }) {
-  const { t } = useTranslation("settings");
-  const { status: all, downloading: active } = useModels();
-  const status = all[id];
-  const downloading = active[id];
-  if (!status) return null;
-
-  const remove = async () => {
-    const message = t("model.deleteMessage", { name, size: bytes(status.bytes) });
-    const confirmed = backend.isTauri()
-      ? await ask(message, { title: t("model.deleteTitle"), kind: "warning", okLabel: t("model.deleteConfirm"), cancelLabel: t("common:cancel") })
-      : window.confirm(message);
-    if (!confirmed) return;
-    await deleteModel(id);
-    if (enabled) onDisable();
-  };
-
-  const button = "h-6 shrink-0 rounded-md border border-input bg-background px-2.5 text-[13px] hover:bg-muted disabled:opacity-50";
-  let text: string;
-  let action: React.ReactNode = null;
-  if (downloading) {
-    const share = downloading.total ? downloading.done / downloading.total : 0;
-    text = t("model.downloading", { percent: Math.floor(share * 100), done: bytes(downloading.done), total: bytes(downloading.total || status.bytes) });
-    action = (
-      <button type="button" className={button} onClick={() => backend.cancelModelDownload(id)}>
-        {t("model.stop")}
-      </button>
-    );
-  } else if (status.installed) {
-    text = t("model.downloaded", { size: bytes(status.bytes) });
-    action = (
-      <button type="button" className={cn(button, "text-destructive")} onClick={remove}>
-        {t("model.delete")}
-      </button>
-    );
-  } else if (!status.downloadable) {
-    text = t("model.notDownloadable", { size: bytes(status.bytes) });
-  } else {
-    text = status.downloaded
-      ? t("model.paused", { done: bytes(status.downloaded), total: bytes(status.bytes) })
-      : t("model.notDownloaded", { size: bytes(status.bytes) });
-    action = (
-      <span className="flex shrink-0 gap-1.5">
-        {status.downloaded > 0 && (
-          <button type="button" className="h-6 rounded-md px-2 text-[13px] text-muted-foreground hover:bg-black/5 dark:hover:bg-white/10" onClick={remove}>
-            {t("model.discard")}
-          </button>
-        )}
-        <button type="button" className={button} onClick={() => downloadModel(id)}>
-          {status.downloaded ? t("model.resume") : t("model.download")}
-        </button>
-      </span>
-    );
-  }
-  return (
-    <div className="flex items-center gap-4 bg-black/[0.015] py-2 pl-6 pr-3 dark:bg-white/[0.02]">
-      <div className="min-w-0 flex-1">
-        <div className="text-[12px]">{name}</div>
-        <div className="mt-0.5 text-[11px] tabular-nums text-muted-foreground">
-          {purpose && `${purpose} · `}
-          {text}
-        </div>
-        {downloading && (
-          <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-mm-meter-off" role="progressbar" aria-label={t("model.progress", { name })} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.floor((downloading.done / (downloading.total || 1)) * 100)}>
-            <div className="h-full rounded-full bg-primary transition-[width] duration-300" style={{ width: `${(downloading.done / (downloading.total || 1)) * 100}%` }} />
-          </div>
-        )}
-      </div>
-      {action}
-    </div>
-  );
 }
 
 /** Edit the prompt behind each part of the cover and try it on the open meeting. */

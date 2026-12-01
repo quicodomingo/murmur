@@ -61,7 +61,8 @@ export type Meeting = {
   /** The phone it was recorded on, if it came from one (mobile.rs). */
   device?: MeetingDevice | null;
   /** Steps left undone when it ended that can still be done ("Acaba de processar…"). */
-  pending?: PostStage[];
+  /** Steps left: the final pass's, and "transcribe" for a meeting recorded without live text. */
+  pending?: PendingStep[];
 };
 
 /** A paired phone, as a meeting remembers it: its key (hex) and its name. */
@@ -108,7 +109,7 @@ export type Cover = {
 };
 
 /** What the sidebar shows; the full meeting is loaded when opened. */
-export type MeetingSummary = Pick<Meeting, "id" | "title" | "createdAt" | "duration" | "status" | "tags" | "shares" | "device" | "pending">;
+export type MeetingSummary = Pick<Meeting, "id" | "title" | "createdAt" | "duration" | "status" | "tags" | "shares" | "device" | "pending" | "language">;
 
 /** A full-text search result (db.rs `Hit`). Matches are wrapped in \u0002 … \u0003. */
 export type SearchHit = {
@@ -135,10 +136,12 @@ export type EngineEvent =
  * The language of a meeting: picks the live model (engine.rs LiveModel) and, in a single
  * language, the Whisper final pass (retranscribe.rs). "ca-es": Catalan and Spanish mixed.
  */
-export type Language = "ca" | "es" | "ca-es" | "en";
+export type Language = "ca" | "es" | "ca-es" | "en" | "eu-es";
 
 /** What runs after a recording, in this order. */
 export type PostStage = "speakers" | "text" | "punctuation" | "cover";
+/** What can be left to do on a meeting: a final pass step, or transcribing its audio (recorded without live text). */
+export type PendingStep = PostStage | "transcribe";
 
 /** Final pass events (lib.rs final_pass). */
 export type FinalPassStarted = { meetingId: string; stage: "speakers" | "text"; estimateSeconds: number };
@@ -149,7 +152,7 @@ export type FinalPassText = { meetingId: string; base: number; texts: { start: n
 export type FinalPassDone = { meetingId: string; error: string | null };
 
 /** Optional models (models.rs). */
-export type ModelId = "transcription" | "punctuation" | "llm" | "english" | "whisper" | "whisper-ca";
+export type ModelId = "transcription" | "punctuation" | "llm" | "english" | "whisper" | "whisper-ca" | "basque";
 export type ModelStatus = { id: ModelId; installed: boolean; bytes: number; downloaded: number; downloadable: boolean; required: boolean };
 
 /**

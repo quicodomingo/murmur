@@ -10,6 +10,7 @@
     "audio": "Audio",
     "transcription": "Transcripción",
     "intelligence": "Inteligencia",
+    "models": "Modelos",
     "export": "Exportar",
     "share": "Compartir",
     "claude": "Claude",
@@ -191,7 +192,9 @@
       "caEs": "Catalán + castellano",
       "caEsHint": "Entiende las dos lenguas, también mezcladas en una misma frase. Al terminar, Whisper vuelve a escuchar la reunión frase a frase: las catalanas con el Whisper catalán y las castellanas con el general (unos 15 minutos por hora de reunión).",
       "en": "Inglés",
-      "enHint": "En directo transcribe Parakeet, de NVIDIA. Al terminar, Whisper vuelve a escuchar la reunión y reescribe el texto (unos 6 minutos por hora de reunión)."
+      "enHint": "En directo transcribe Parakeet, de NVIDIA. Al terminar, Whisper vuelve a escuchar la reunión y reescribe el texto (unos 6 minutos por hora de reunión).",
+      "euEs": "Euskera + castellano",
+      "euEsHint": "En pruebas. Entiende el euskera y el castellano, también mezclados en una misma frase. El texto sale sin puntuación y aún no pasa Whisper. Modelo de HiTZ, de la UPV/EHU."
     },
     "languageGroup": "Idioma",
     "meetingLanguage": "Idioma de las reuniones",
@@ -472,5 +475,83 @@
     "none": "Ningún modelo coincide con «{{query}}»",
     "noneHint": "Prueba con el nombre de la empresa, como «google» o «mistral».",
     "escape": "Esc para cerrar"
+  },
+  "modelsTab": {
+    "intro": "Los modelos hacen el trabajo en este ordenador, sin internet. Se descargan cuando activas una función y puedes borrarlos cuando quieras: si vuelves a necesitar alguno, Murmur te lo volverá a ofrecer.",
+    "total": "ocupan los modelos de Murmur en este ordenador",
+    "free": "Liberar {{size}}…",
+    "freeTitle": "¿Quieres liberar {{size}}?",
+    "freeMessage": "Se borrarán los modelos que tu configuración no usa. Si vuelves a necesitar alguno, Murmur te lo ofrecerá cuando actives la función.",
+    "freeConfirm": "Borrarlos",
+    "idleLegend": "No los usas · {{size}}",
+    "groups": {
+      "live": "En directo",
+      "final": "Repaso al terminar",
+      "punctuation": "Puntuación",
+      "summary": "Resúmenes"
+    },
+    "groupHints": {
+      "live": "Transcribe mientras habláis",
+      "final": "Whisper vuelve a escuchar la reunión",
+      "punctuation": "Puntos, comas y mayúsculas",
+      "summary": "Escribe la portada de la reunión"
+    },
+    "names": {
+      "transcription": "Catalán y castellano",
+      "english": "Inglés",
+      "whisper-ca": "Whisper catalán",
+      "whisper": "Whisper turbo",
+      "punctuation": "Puntuación en catalán",
+      "llm": "Gemma",
+      "basque": "Euskera y castellano"
+    },
+    "short": {
+      "transcription": "el modelo de catalán y castellano",
+      "english": "el modelo de inglés",
+      "whisper-ca": "el Whisper catalán",
+      "whisper": "el Whisper turbo",
+      "punctuation": "la puntuación de Softcatalà",
+      "llm": "Gemma",
+      "basque": "el modelo de euskera y castellano"
+    },
+    "sources": {
+      "transcription": "Conformer del Projecte AINA",
+      "english": "Parakeet, de NVIDIA",
+      "whisper-ca": "Del BSC",
+      "whisper": "De OpenAI",
+      "punctuation": "De Softcatalà",
+      "llm": "De Google",
+      "basque": "Conformer de HiTZ (UPV/EHU)"
+    },
+    "purposes": {
+      "transcription": "Para «Catalán», «Castellano» y «Catalán + castellano»",
+      "english": "Para las reuniones en inglés",
+      "whisper-ca": "Escribe las frases en catalán",
+      "whisper": "Escribe el castellano y el inglés, y sabe el idioma de cada frase",
+      "punctuation": "Después del Whisper catalán",
+      "llm": "Escribe los resúmenes en este ordenador",
+      "basque": "Para «Euskera + castellano», en pruebas"
+    },
+    "why": {
+      "language": "Tus reuniones son en {{language}}",
+      "noFinalPass": "«Volver a escuchar con Whisper» está apagado",
+      "noPunctuation": "«Puntuación y mayúsculas» está apagado",
+      "noSummary": "Los resúmenes están apagados",
+      "cloudSummary": "Los resúmenes los escribe {{provider}}, con tu clave"
+    },
+    "needed": "Necesario",
+    "inUse": "En uso",
+    "idle": "No lo usas",
+    "delete": "Borrar",
+    "downloading": "Descargando: {{done}} de {{total}}",
+    "lineUses_one": "Usa {{names}} · {{size}}, descargado",
+    "lineUses_other": "Usa {{names}} · {{size}}, descargados",
+    "lineMissing": "Falta {{names}} ({{size}})",
+    "lineDownloading": "Descargando {{names}}…",
+    "goTo": "Modelos ›",
+    "unusedTitle": "Hay {{size}} que ya no usas",
+    "unusedText": "Las reuniones en {{language}} no usan {{list}}. Si vuelves a grabar en un idioma que los necesite, te los volverá a ofrecer.",
+    "unusedDelete": "Borrarlos",
+    "unusedKeep": "Dejarlos"
   }
 }

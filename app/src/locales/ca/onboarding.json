@@ -121,7 +121,10 @@
     "cloudConnected": "{{name}} connectat. Clau desada al clauer, acaba en …{{hint}}",
     "model": "Model:",
     "offlineCloud": "L'àudio no surt mai d'aquest ordinador. Per fer els resums, només s'envia el text de la reunió, amb la teva clau.",
-    "analytics": "Envia estadístiques d'ús anònimes: quines funcions es fan servir, sense res del que es diu a les reunions. Ho pots canviar a Configuració › General."
+    "analytics": "Envia estadístiques d'ús anònimes: quines funcions es fan servir, sense res del que es diu a les reunions. Ho pots canviar a Configuració › General.",
+    "total": "En total",
+    "later": "Ho pots canviar, i esborrar el que no facis servir, a Configuració › Models.",
+    "whisperBasque": "L'euskera és en proves: encara no hi ha cap Whisper que el millori, i el text es queda com en directe, sense puntuació."
   },
   "voice": {
     "kicker": "Opcional",

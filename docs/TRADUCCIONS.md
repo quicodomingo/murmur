@@ -1,6 +1,6 @@
 # Traduccions de la interfície
 
-Murmur es pot fer servir en **català**, **castellà** i **anglès**. Per defecte agafa l'idioma del sistema. Si el sistema no és en cap d'aquests tres idiomes, fa servir l'anglès. Es canvia a Configuració › General › Idioma.
+Murmur es pot fer servir en **català**, **castellà**, **anglès** i **euskera**. Per defecte agafa l'idioma del sistema. Si el sistema no és en cap d'aquests idiomes, fa servir l'anglès. Es canvia a Configuració › General › Idioma.
 
 L'idioma de la interfície i el de les reunions són dues coses separades. La interfície és `settings.uiLanguage`. Les reunions són `settings.language`, a Configuració › Transcripció.
 
@@ -40,6 +40,7 @@ t("speakers", { count: 3 })                       // speakers_one / speakers_oth
 - **Català:** és el text original. Tracta l'usuari de tu, i les ordres van en imperatiu («Obre Murmur», «Comença a gravar»).
 - **Castellà (Espanya):** tracta l'usuari de tú. Els botons i els menús van en infinitiu, com a macOS («Abrir Murmur», «Empezar a grabar»). Les cometes són « ».
 - **Anglès (EUA):** els menús, els botons i els títols de finestra van en *Title Case*, com a macOS («Start Recording»). Els textos d'ajuda i els missatges van en *sentence case*. Les cometes són “ ”.
+- **Euskera (batua):** tracta l'usuari de *zu*. Els botons i els menús van amb l'arrel del verb, com fa el programari en euskera («Gorde», «Ezabatu», «Hasi grabatzen»). Com que els sufixos no es poden enganxar a una variable (`{{name}}`), les frases amb variables es construeixen perquè el valor quedi sol («Hizkuntza: {{language}}»). La primera traducció es va fer amb un model de llenguatge (desembre del 2026) i l'ha de revisar algú que en sàpiga: els textos dels permisos de macOS i les rutes de Configuració del Sistema, sobretot. Els textos del motor en euskera són a `core/src/i18n_eu.rs`: el que hi falti surt en català.
 - Els noms propis no es tradueixen: Murmur, Whisper, Parakeet, Gemma, Google Meet…
 
 ## Comprovar

@@ -27,6 +27,13 @@ const models = (t: TFunction) => [
     url: "https://huggingface.co/nvidia/parakeet-tdt_ctc-110m",
   },
   {
+    role: t("roles.basque"),
+    name: t("basqueName"),
+    author: t("basqueAuthor"),
+    license: "Apache 2.0",
+    url: "https://huggingface.co/HiTZ/stt_eseu_conformer_transducer_large",
+  },
+  {
     role: t("roles.final"),
     name: "Whisper large-v3-turbo",
     author: "OpenAI",

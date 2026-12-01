@@ -1,0 +1,58 @@
+{
+  "about": {
+    "description": "Bileren transkripzioa zuzenean, katalana erdigunean dela. Dena ordenagailu honetan prozesatzen da: audioa eta testua ez dira inoiz handik ateratzen. Lokala pribatua da.",
+    "chips": {
+      "local": "Bilerak ez dira ordenagailutik ateratzen"
+    }
+  },
+  "app": {
+    "showAudioInFinder": "Erakutsi audioa karpetan",
+    "missingModelBody": "Murmur-ek ordenagailu honetan funtzionatzen duen eredu batekin transkribatzen du. Behin bakarrik deskargatu behar da.",
+    "emptyBody": "Grabatu bilera bat, eta transkripzioa zuzenean agertuko da, hizlarien arabera bereizita. Dena ordenagailu honetan prozesatzen da: lokala pribatua da.",
+    "showInFinder": "Erakutsi karpetan"
+  },
+  "onboarding": {
+    "features": {
+      "alerts": {
+        "text": "Murmur sistemaren erretiluan geratzen da: klik bat, eta grabatzen hasten da."
+      }
+    },
+    "models": {
+      "introChoose": "Murmur-ek ordenagailu honetan exekutatzen diren ereduekin funtzionatzen du. Behin bakarrik deskargatu behar dira.",
+      "transcriptionText": "Ahotsa testu bihurtzen du, katalanez eta beste hizkuntza batzuetan, ordenagailu honen barruan.",
+      "writers": {
+        "local": "Gemma, ordenagailu honetan"
+      },
+      "localText": "Gemma 4, Googlerena, ordenagailu honen barruan dabil. {{size}} hartzen ditu eta 16 GB memoria behar ditu."
+    }
+  },
+  "permissions": {
+    "micDeniedHelp": "Eman mikrofonoa erabiltzeko baimena sistemaren pribatutasun-ezarpenetan."
+  },
+  "settings": {
+    "permissions": {
+      "micDenied": "Ukatua. Eman mikrofonoa erabiltzeko baimena sistemaren pribatutasun-ezarpenetan.",
+      "micUndetermined": "Sistemak galdetzen badizu, eman baimena."
+    },
+    "intelligence": {
+      "engineLocal": "Ordenagailu hau",
+      "privacyCloud": "Laburpen bat sortzen den bakoitzean, transkripzioaren testua eta oharrak {{provider}}-(e)ra bidaltzen dira. Audioa ez da inoiz ordenagailu honetatik ateratzen, eta gakoa sistemaren gako-kateen artean gordetzen da."
+    },
+    "share": {
+      "privacy": "Partekatzean aukeratzen duzuna bakarrik bidaltzen da, ordenagailu honetan zifratuta. Audioa, markatzen baduzu bakarrik."
+    },
+    "claude": {
+      "intro": "Konektorearekin, Claudek zure bilerak irakurri eta bilatu ditzake, eta ordenagailu honetako audioak transkribatu Murmur-ekin. Transkripzioa hemen egiten da, eta Claudek eskatzen duen testua bakarrik jasotzen du.",
+      "desktopMissing": "Ez da Claude Desktop aurkitu ordenagailu honetan. Claude Code-rekin ere erabil dezakezu.",
+      "privacy": "Murmur-ek ez du ezer bidaltzen bere kabuz: Claudek tresnei eskatzen dien testua bakarrik jasotzen du, eta Anthropic-ekin dituzun baldintzen arabera tratatzen du. Audioa ez da inoiz ordenagailutik ateratzen."
+    }
+  },
+  "share": {
+    "privacy": "Murmur-ek ordenagailu honetan zifratzen du, zure Cloudflare Worker-era bidali aurretik. Estekarik gabe inork ezin du irakurri, ezta Cloudflarek ere.",
+    "privacyPassword": "Murmur-ek ordenagailu honetan zifratzen du, zure Cloudflare Worker-era bidali aurretik. Estekarik eta pasahitzik gabe inork ezin du irakurri, ezta Cloudflarek ere."
+  },
+  "sidebar": {
+    "localOnly": "Dena ordenagailu honetan geratzen da",
+    "settingsShortcut": "Ezarpenak (Ctrl+,)"
+  }
+}

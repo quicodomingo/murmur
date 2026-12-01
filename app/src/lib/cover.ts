@@ -156,7 +156,7 @@ export function llmTasks(overrides: Record<string, string>, only?: PromptId[], l
 export type CoverLanguagePref = "interface" | "meeting";
 
 /** A meeting language's cover language: Catalan and Spanish mixed is written in Catalan. */
-const fromMeetingLanguage: Record<Language, UiLanguage> = { ca: "ca", es: "es", "ca-es": "ca", en: "en" };
+const fromMeetingLanguage: Record<Language, UiLanguage> = { ca: "ca", es: "es", "ca-es": "ca", en: "en", "eu-es": "eu" };
 
 /** The language to write a meeting's cover in. Meetings recorded before it was saved use the interface's. */
 export const coverLanguageFor = (m: Meeting, pref: CoverLanguagePref): UiLanguage =>

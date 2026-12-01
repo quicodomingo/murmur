@@ -14,5 +14,35 @@
   "roomGroup": "Al micròfon",
   "markdown": "Markdown",
   "markdownLabel": "Desa aquesta reunió en Markdown",
-  "markdownHint": "En acabar, desa el resum i la transcripció en un fitxer .md a la teva carpeta"
+  "markdownHint": "En acabar, desa el resum i la transcripció en un fitxer .md a la teva carpeta",
+  "languageMissing": "Cal baixar-lo · {{size}}",
+  "languageDownloading": "Baixant: {{done}} de {{total}}",
+  "download": "Descarrega",
+  "languageReady": "«{{language}}» ja hi és.",
+  "chooseIt": "Tria-la",
+  "languageNow": "Llengua d'aquesta reunió: {{language}}",
+  "missing": {
+    "title": "«{{language}}» encara s'està baixant",
+    "text": "Pots començar ara: Murmur grava l'àudio i, quan la reunió s'acabi, la transcriurà sencera en {{language}}. Mentrestant no hi haurà text en directe, però sí les notes i les captures.",
+    "titleArrived": "«{{language}}» ja hi és",
+    "textArrived": "Ja pots gravar amb text en directe.",
+    "arrived": "a punt",
+    "wait": "Espera",
+    "switch": "Canvia a {{language}}",
+    "record": "Grava en {{language}}",
+    "recordNow": "Comença a gravar",
+    "recordHint": "Sense text en directe fins que acabi la baixada"
+  },
+  "without": {
+    "title": "S'està gravant, sense text en directe",
+    "text": "El model encara s'està baixant. Quan la reunió s'acabi, Murmur la transcriurà sencera en {{language}}. Pots anar prenent notes i fent captures.",
+    "arrived": "El model ja hi és. Quan la reunió s'acabi, Murmur la transcriurà sencera en {{language}}. Pots anar prenent notes i fent captures."
+  },
+  "deferred": {
+    "waiting": "Esperant el model per transcriure «{{title}}»…",
+    "pending": "Aquesta reunió es va gravar sense text en directe i encara no s'ha transcrit.",
+    "transcribe": "Transcriu la reunió",
+    "noAudio": "No s'ha trobat l'àudio d'aquesta reunió."
+  },
+  "beta": "en proves"
 }

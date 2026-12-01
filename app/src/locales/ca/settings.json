@@ -10,6 +10,7 @@
     "audio": "Àudio",
     "transcription": "Transcripció",
     "intelligence": "Intel·ligència",
+    "models": "Models",
     "export": "Exportar",
     "share": "Compartir",
     "claude": "Claude",
@@ -191,7 +192,9 @@
       "caEs": "Català + castellà",
       "caEsHint": "Entén totes dues llengües, també barrejades en una mateixa frase. En acabar, Whisper torna a escoltar la reunió frase a frase: les catalanes amb el Whisper català i les castellanes amb el general (uns 15 minuts per hora de reunió).",
       "en": "Anglès",
-      "enHint": "En directe transcriu Parakeet, d'NVIDIA. En acabar, Whisper torna a escoltar la reunió i reescriu el text (uns 6 minuts per hora de reunió)."
+      "enHint": "En directe transcriu Parakeet, d'NVIDIA. En acabar, Whisper torna a escoltar la reunió i reescriu el text (uns 6 minuts per hora de reunió).",
+      "euEs": "Euskera + castellà",
+      "euEsHint": "En proves. Entén l'euskera i el castellà, també barrejats en una mateixa frase. El text surt sense puntuació i encara no hi passa Whisper. Model de HiTZ, de la UPV/EHU."
     },
     "languageGroup": "Idioma",
     "meetingLanguage": "Idioma de les reunions",
@@ -472,5 +475,83 @@
     "none": "Cap model coincideix amb «{{query}}»",
     "noneHint": "Prova amb el nom de l'empresa, com «google» o «mistral».",
     "escape": "Esc per tancar"
+  },
+  "modelsTab": {
+    "intro": "Els models fan la feina en aquest ordinador, sense internet. Es baixen quan actives una funció i els pots esborrar quan vulguis: si en tornes a necessitar algun, Murmur te'l tornarà a oferir.",
+    "total": "ocupen els models de Murmur en aquest ordinador",
+    "free": "Allibera {{size}}…",
+    "freeTitle": "Vols alliberar {{size}}?",
+    "freeMessage": "S'esborraran els models que la teva configuració no fa servir. Si en tornes a necessitar algun, Murmur te l'oferirà quan activis la funció.",
+    "freeConfirm": "Esborra'ls",
+    "idleLegend": "No els fas servir · {{size}}",
+    "groups": {
+      "live": "En directe",
+      "final": "Repàs en acabar",
+      "punctuation": "Puntuació",
+      "summary": "Resums"
+    },
+    "groupHints": {
+      "live": "Transcriu mentre parleu",
+      "final": "Whisper torna a escoltar la reunió",
+      "punctuation": "Punts, comes i majúscules",
+      "summary": "Escriu la portada de la reunió"
+    },
+    "names": {
+      "transcription": "Català i castellà",
+      "english": "Anglès",
+      "whisper-ca": "Whisper català",
+      "whisper": "Whisper turbo",
+      "punctuation": "Puntuació en català",
+      "llm": "Gemma",
+      "basque": "Euskera i castellà"
+    },
+    "short": {
+      "transcription": "el model de català i castellà",
+      "english": "el model d'anglès",
+      "whisper-ca": "el Whisper català",
+      "whisper": "el Whisper turbo",
+      "punctuation": "la puntuació de Softcatalà",
+      "llm": "Gemma",
+      "basque": "el model d'euskera i castellà"
+    },
+    "sources": {
+      "transcription": "Conformer del Projecte AINA",
+      "english": "Parakeet, de NVIDIA",
+      "whisper-ca": "Del BSC",
+      "whisper": "D'OpenAI",
+      "punctuation": "De Softcatalà",
+      "llm": "De Google",
+      "basque": "Conformer de HiTZ (UPV/EHU)"
+    },
+    "purposes": {
+      "transcription": "Per a «Català», «Castellà» i «Català + castellà»",
+      "english": "Per a les reunions en anglès",
+      "whisper-ca": "Escriu les frases en català",
+      "whisper": "Escriu el castellà i l'anglès, i sap la llengua de cada frase",
+      "punctuation": "Després del Whisper català",
+      "llm": "Escriu els resums en aquest ordinador",
+      "basque": "Per a «Euskera + castellà», en proves"
+    },
+    "why": {
+      "language": "Les teves reunions són en {{language}}",
+      "noFinalPass": "«Torna a escoltar amb Whisper» està apagat",
+      "noPunctuation": "«Puntuació i majúscules» està apagat",
+      "noSummary": "Els resums estan apagats",
+      "cloudSummary": "Els resums els escriu {{provider}}, amb la teva clau"
+    },
+    "needed": "Necessari",
+    "inUse": "En ús",
+    "idle": "No el fas servir",
+    "delete": "Esborra",
+    "downloading": "Descarregant: {{done}} de {{total}}",
+    "lineUses_one": "Fa servir {{names}} · {{size}}, descarregat",
+    "lineUses_other": "Fa servir {{names}} · {{size}}, descarregats",
+    "lineMissing": "Falta {{names}} ({{size}})",
+    "lineDownloading": "Descarregant {{names}}…",
+    "goTo": "Models ›",
+    "unusedTitle": "Hi ha {{size}} que ja no fas servir",
+    "unusedText": "Les reunions en {{language}} no fan servir {{list}}. Si tornes a gravar en una llengua que els necessiti, te'ls tornarà a oferir.",
+    "unusedDelete": "Esborra'ls",
+    "unusedKeep": "Deixa'ls"
   }
 }
