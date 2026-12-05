@@ -309,7 +309,8 @@ mod tests {
         assert!(!s.os.is_empty() && !s.arch.is_empty());
         assert_eq!(s.language, "ca");
         if cfg!(target_os = "macos") {
-            assert!(s.machine.starts_with("Mac"), "{}", s.machine);
+            // "Mac14,2"; GitHub's runners are virtual machines: "VirtualMac2,1".
+            assert!(s.machine.starts_with("Mac") || s.machine.starts_with("VirtualMac"), "{}", s.machine);
             assert!(s.memory.ends_with(" GB"), "{}", s.memory);
         }
     }
