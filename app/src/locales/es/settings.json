@@ -273,6 +273,7 @@
     "engineLocal": "Este Mac",
     "engineCloud": "En la nube, con tu clave",
     "engineLocalHint": "Gemma, en el ordenador. La transcripción no sale de aquí, pero tarda unos 2–3 minutos para una reunión de 20 minutos.",
+    "engineLocalHintSmall": "Gemma, en el ordenador. La transcripción no sale de él, pero con 8 GB de memoria va mucho más lento y el ordenador puede ir cargado mientras escribe. Con Claude, OpenAI o Gemini es cuestión de segundos.",
     "engineCloudHint": "Más rápido y con más calidad, pero la transcripción se envía a {{provider}}. Hace falta una clave de API propia, que se paga aparte según el uso.",
     "providers": {
       "anthropic": "Claude",

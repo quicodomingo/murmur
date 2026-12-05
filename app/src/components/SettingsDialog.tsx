@@ -29,7 +29,7 @@ import { cn } from "@/lib/utils";
 import { copyText } from "@/lib/clipboard";
 import { MarkerBackground, useMarker } from "@/lib/motion";
 import { MEETING_LANGUAGES } from "./StartOptions";
-import { capabilities, isMac, OS } from "@/lib/platform";
+import { capabilities, isMac, OS, smallMemory } from "@/lib/platform";
 import { ago } from "@/lib/format";
 import { VoicePrivacy, VoiceRecorder } from "@/components/VoiceRecorder";
 import { PHONE_APP } from "@/lib/features";
@@ -1345,7 +1345,7 @@ function IntelligenceTab({
         </Row>
         <Row
           label={<span id="cover-engine-label">{t("intelligence.engine")}</span>}
-          hint={provider ? t("intelligence.engineCloudHint", { provider: t(`intelligence.companies.${provider}`) }) : t("intelligence.engineLocalHint")}
+          hint={provider ? t("intelligence.engineCloudHint", { provider: t(`intelligence.companies.${provider}`) }) : smallMemory() ? t("intelligence.engineLocalHintSmall") : t("intelligence.engineLocalHint")}
         >
           {/* A native menu, not a segmented control: the providers don't fit side by side. */}
           <select

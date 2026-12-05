@@ -97,7 +97,7 @@ fn machine() -> String {
 }
 
 /// The computer's memory, rounded to whole GB.
-fn memory_gb() -> Option<u64> {
+pub(crate) fn memory_gb() -> Option<u64> {
     let bytes: u64 = {
         #[cfg(target_os = "macos")]
         {

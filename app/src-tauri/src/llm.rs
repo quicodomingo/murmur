@@ -25,6 +25,11 @@ use serde::Serialize;
 const BATCH: usize = 1024;
 /// Room left after the document for each question and its answer.
 const ANSWER_ROOM: u32 = 4096;
+/// GPU memory kept free beside the model's layers: the compute buffers and the system's own
+/// (on a Mac the screen shares it: without it, it flickers pink and the Mac freezes).
+const GPU_RESERVE: u64 = 1_500_000_000;
+/// And for a long meeting's KV cache, to keep it on the GPU too.
+const KV_RESERVE: u64 = 2_000_000_000;
 
 fn backend() -> Result<&'static LlamaBackend> {
     static BACKEND: OnceLock<LlamaBackend> = OnceLock::new();
@@ -38,6 +43,36 @@ fn backend() -> Result<&'static LlamaBackend> {
 
 pub struct Llm {
     model: LlamaModel,
+    /// Layers on the GPU (0: everything on the CPU).
+    gpu_layers: u32,
+    /// The KV cache on the GPU too; otherwise in RAM.
+    kv_on_gpu: bool,
+}
+
+/// The GPU llama.cpp would use and the memory it has free (on a Mac, Metal's working set:
+/// about two thirds of the RAM), if there is one.
+fn gpu_free() -> Option<u64> {
+    use llama_cpp_2::{LlamaBackendDeviceType, list_llama_ggml_backend_devices};
+    // Development: `MURMUR_GPU_FREE=5330000000` tries an 8 GB Mac's GPU on a bigger one.
+    if let Some(bytes) = std::env::var("MURMUR_GPU_FREE").ok().and_then(|v| v.parse().ok()) {
+        return Some(bytes);
+    }
+    list_llama_ggml_backend_devices()
+        .into_iter()
+        .filter(|d| matches!(d.device_type, LlamaBackendDeviceType::Gpu | LlamaBackendDeviceType::IntegratedGpu))
+        .map(|d| d.memory_free as u64)
+        .max()
+}
+
+/// How much of a model of `bytes` with `layers` goes on a GPU with `free` bytes: all of it with
+/// room to spare, as many layers as fit beside the reserve, or none. And whether the KV cache fits
+/// there too. An 8 GB Mac (Metal gives it ~5.3 GB) can't take Gemma's 5.15 GB whole.
+fn split(bytes: u64, layers: u32, free: u64) -> (u32, bool) {
+    if bytes + GPU_RESERVE <= free {
+        return (layers, bytes + GPU_RESERVE + KV_RESERVE <= free);
+    }
+    let room = free.saturating_sub(GPU_RESERVE);
+    ((layers as u64 * room / bytes.max(1)) as u32, false)
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -58,16 +93,41 @@ impl Llm {
             let params = LlamaModelParams::default().with_n_gpu_layers(layers);
             LlamaModel::load_from_file(backend()?, path, &params).context(tr!("llm_load_failed"))
         };
-        // Everything on the GPU (Metal, or Vulkan if built with it; without a usable one,
-        // llama.cpp stays on the CPU by itself), and on the CPU if the GPU can't take it: too
-        // little video memory, or a driver that fails. `MURMUR_NO_GPU` skips the GPU.
+        // On the GPU (Metal, or Vulkan if built with it) as much as fits with room to spare, the
+        // rest on the CPU; all on the CPU if the GPU can't take it or its driver fails.
+        // `MURMUR_NO_GPU` skips the GPU.
         if std::env::var_os("MURMUR_NO_GPU").is_none() {
-            match load(999) {
-                Ok(model) => return Ok(Self { model }),
-                Err(e) => log::warn!("Gemma on the GPU failed, using the CPU: {e:#}"),
+            let bytes = std::fs::metadata(path).map(|m| m.len()).unwrap_or(0);
+            let (layers, kv_on_gpu) = match gpu_free() {
+                // Its layer count, from the file mapped on the CPU (nothing is read yet).
+                Some(free) => match load(0) {
+                    Ok(probe) => split(bytes, probe.n_layer(), free),
+                    Err(e) => return Err(e),
+                },
+                // No device reported: as before, all of it, and llama.cpp says if it can't.
+                None => (999, true),
+            };
+            log::info!("Gemma: {layers} layers on the GPU, KV cache on the {}", if kv_on_gpu { "GPU" } else { "CPU" });
+            if layers > 0 {
+                match load(layers) {
+                    Ok(model) => return Ok(Self { model, gpu_layers: layers, kv_on_gpu }),
+                    Err(e) => log::warn!("Gemma on the GPU failed, using the CPU: {e:#}"),
+                }
             }
         }
-        Ok(Self { model: load(0)? })
+        Self::load_cpu(path)
+    }
+
+    /// Everything on the CPU: slower, but it never fails for lack of GPU memory.
+    pub fn load_cpu(path: &Path) -> Result<Self> {
+        let params = LlamaModelParams::default().with_n_gpu_layers(0);
+        let model = LlamaModel::load_from_file(backend()?, path, &params).context(tr!("llm_load_failed"))?;
+        Ok(Self { model, gpu_layers: 0, kv_on_gpu: false })
+    }
+
+    /// Whether part of it runs on the GPU: if the GPU fails mid-way, it can be done on the CPU.
+    pub fn on_gpu(&self) -> bool {
+        self.gpu_layers > 0
     }
 
     /// Reads `system` + `document` into a fresh context. Questions are then asked in the same
@@ -85,7 +145,8 @@ impl Llm {
         };
         // A long meeting's KV cache may not fit next to the model in video memory: then it goes
         // to RAM, and the model stays on the GPU.
-        let ctx = match self.model.new_context(backend()?, params()) {
+        let first = if self.kv_on_gpu { params() } else { params().with_offload_kqv(false) };
+        let ctx = match self.model.new_context(backend()?, first) {
             Ok(ctx) => ctx,
             Err(e) => {
                 log::warn!("Gemma's context doesn't fit on the GPU, KV cache in RAM: {e:#}");
@@ -231,4 +292,22 @@ fn constrained_greedy(ctx: &LlamaContext<'_>, idx: i32, grammar: &mut LlamaSampl
     let mut all = ctx.token_data_array_ith(idx);
     grammar.apply(&mut all);
     all.sample_token_greedy()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn gemma_is_split_to_fit_the_gpu() {
+        const GEMMA: u64 = 5_154_941_280;
+        const GB: u64 = 1_000_000_000;
+        // A 16 GB Mac (~10.7 GB for Metal): all of it, the KV cache too.
+        assert_eq!(split(GEMMA, 42, 10_700_000_000), (42, true));
+        // An 8 GB Mac (~5.3 GB): about three quarters of the layers, the KV cache in RAM.
+        let (layers, kv) = split(GEMMA, 42, 5_330_000_000);
+        assert!((28..=32).contains(&layers) && !kv, "{layers}");
+        // A small graphics card: none.
+        assert_eq!(split(GEMMA, 42, GB), (0, false));
+    }
 }

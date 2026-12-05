@@ -40,7 +40,12 @@ export interface Capabilities {
   meetingDetection: boolean;
   /** The extension of the audio to listen to or export: "m4a" on the Mac, "ogg" elsewhere. */
   audioExtension: string;
+  /** The computer's memory in GB, if known: with 8 or less, the local summary is slow. */
+  memoryGb?: number | null;
 }
+
+/** Gemma doesn't fit whole on the GPU here (llm.rs): the local summary is slow. */
+export const smallMemory = () => (capabilities.memoryGb ?? 16) <= 8;
 
 /** Until the backend answers (or in a browser), what this OS can do in this version. */
 export let capabilities: Capabilities = {

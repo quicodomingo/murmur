@@ -577,6 +577,8 @@ struct Platform {
     meeting_detection: bool,
     /// The extension of the audio file to listen to or export (playback.rs).
     audio_extension: &'static str,
+    /// The computer's memory in GB: with 8 or less, Gemma's summary is slow (llm.rs splits it).
+    memory_gb: Option<u64>,
 }
 
 #[tauri::command]
@@ -591,6 +593,7 @@ fn platform() -> Platform {
         google_calendar: google::available(),
         meeting_detection: mac,
         audio_extension: playback::EXTENSION,
+        memory_gb: feedback::memory_gb(),
     }
 }
 
@@ -1300,8 +1303,8 @@ async fn run_llm(
                 llm
             }
         };
-        progress("reading", 0, None);
-        let results = (|| -> Result<Vec<LlmResult>, String> {
+        let attempt = |llm: &llm::Llm| -> Result<Vec<LlmResult>, String> {
+            progress("reading", 0, None);
             let mut session = llm.session(&system, &document, !keep_loaded).map_err(|e| format!("{e:#}"))?;
             let read = Some(session.read_seconds);
             let mut results = Vec::with_capacity(tasks.len());
@@ -1327,7 +1330,30 @@ async fn run_llm(
             }
             progress("done", tasks.len(), read);
             Ok(results)
-        })();
+        };
+        let mut results = attempt(&llm);
+        // The GPU ran out of memory mid-way ("Decode Error -3": the computation failed). An 8 GB
+        // Mac shares it with the screen. Once more, all on the CPU: slower, but it finishes.
+        let gpu_failed = |e: &str| e.contains("llama.cpp decode");
+        let failed = match &results {
+            Err(e) => gpu_failed(e),
+            Ok(rs) => rs.iter().any(|r| r.error.as_deref().is_some_and(gpu_failed)),
+        };
+        if failed && llm.on_gpu() {
+            log::warn!("Gemma failed on the GPU, again on the CPU: {:?}", results.as_ref().err());
+            drop(llm);
+            *state.llm.lock().unwrap() = None;
+            progress("loading", 0, None);
+            let path = models::LLM.file(&models_dir(), 0);
+            match llm::Llm::load_cpu(&path) {
+                Ok(cpu) => {
+                    let cpu = Arc::new(cpu);
+                    *state.llm.lock().unwrap() = Some(cpu.clone());
+                    results = attempt(&cpu);
+                }
+                Err(e) => log::error!("Gemma on the CPU: {e:#}"),
+            }
+        }
         if !keep_loaded {
             *state.llm.lock().unwrap() = None;
         }

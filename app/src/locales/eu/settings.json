@@ -273,6 +273,7 @@
     "engineLocal": "Mac hau",
     "engineCloud": "Hodeian, zure gakoarekin",
     "engineLocalHint": "Gemma, ordenagailuan. Transkripzioa ez da hemendik ateratzen, baina 2–3 minutu inguru behar ditu 20 minutuko bilera baterako.",
+    "engineLocalHintSmall": "Gemma, ordenagailuan. Transkripzioa ez da hortik ateratzen, baina 8 GB memoriarekin askoz motelagoa da, eta ordenagailua kargatuta egon daiteke idazten ari den bitartean. Claude, OpenAI edo Gemini-rekin segundo batzuk dira.",
     "engineCloudHint": "Azkarragoa eta kalitate handiagokoa, baina transkripzioa {{provider}} zerbitzura bidaltzen da. API gako propioa behar da, eta aparte ordaintzen da erabileraren arabera.",
     "providers": {
       "anthropic": "Claude",

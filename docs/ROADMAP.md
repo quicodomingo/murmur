@@ -62,7 +62,8 @@ En aturar la gravació, reprocessar l'àudio desat:
   - Gemma 4 té el raonament activat per defecte: cal `enable_thinking: false`.
 - [x] **Decisió:** les funcions de LLM (resum, acta, capítols, preguntes…) són **opcionals**. En activar-les, l'app descarrega **Gemma 4 E4B** (QAT q4_0 oficial, 5,15 GB, Apache 2.0).
 - [ ] Millorar el català de l'E4B: instruccions amb exemples, i revisió amb el corrector de Softcatalà (LanguageTool, local).
-- [ ] Provar l'E4B en un M1 de 8 GB (si no hi va, E2B com a alternativa per a equips petits).
+- [x] L'E4B en un Mac de 8 GB: un usuari (M2, 0.19.3) va tenir pampallugues roses, el Mac congelat i «Decode Error -3». Ara només hi van les capes que caben a la GPU, la resta pel processador, i si falla es torna a fer amb el processador; Configuració avisa que hi va lent.
+- [ ] Confirmar-ho en un Mac de 8 GB de debò, i mirar quant triga. Si encara va massa carregat, oferir-hi l'E2B (mesurant-lo abans).
 
 ### Usos del LLM (propostes a analitzar i prioritzar)
 
