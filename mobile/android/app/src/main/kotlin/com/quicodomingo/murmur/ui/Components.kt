@@ -51,12 +51,41 @@ import com.quicodomingo.murmur.R
 
 val LocalPalette = staticCompositionLocalOf { MurmurPalette.acidLight }
 
-/** The palette for the system's mode (the theme choice comes with Configuració). */
+/**
+ * The palette for the system's mode (the theme choice comes with Configuració), and Material 3
+ * dressed in it: Murmur has its own themes, never Material You's dynamic colour
+ * (docs/design/android/ANDROID.md).
+ */
 @Composable
 fun MurmurTheme(content: @Composable () -> Unit) {
-    val palette = if (isSystemInDarkTheme()) MurmurPalette.acidDark else MurmurPalette.acidLight
-    CompositionLocalProvider(LocalPalette provides palette, content = content)
+    val dark = isSystemInDarkTheme()
+    val c = if (dark) MurmurPalette.acidDark else MurmurPalette.acidLight
+    val scheme = (if (dark) androidx.compose.material3.darkColorScheme() else androidx.compose.material3.lightColorScheme()).copy(
+        primary = c.textPrimary, onPrimary = c.background,
+        secondary = c.textSecondary, onSecondary = c.background,
+        background = c.background, onBackground = c.textPrimary,
+        surface = c.background, onSurface = c.textPrimary,
+        surfaceVariant = c.fillSubtle, onSurfaceVariant = c.textSecondary,
+        surfaceContainer = c.fillSubtle, surfaceContainerHigh = c.fillSubtle, surfaceContainerHighest = c.fillSubtle,
+        surfaceContainerLow = c.background, surfaceContainerLowest = c.background,
+        inverseSurface = c.textPrimary, inverseOnSurface = c.background,
+        // The snackbar's action: the acid on a dark one, the olive (light theme's link) on a light one.
+        inversePrimary = if (dark) MurmurPalette.acidLight.link else c.accent,
+        outline = c.separator, outlineVariant = c.separator,
+        error = c.recordingLabel, onError = c.background,
+    )
+    androidx.compose.material3.MaterialTheme(colorScheme = scheme) {
+        CompositionLocalProvider(LocalPalette provides c, content = content)
+    }
 }
+
+/** Space Grotesk Bold, only for the "murmur" wordmark; the rest is the system's Roboto. */
+val BrandFont = androidx.compose.ui.text.font.FontFamily(
+    androidx.compose.ui.text.font.Font(
+        R.font.space_grotesk, FontWeight.Bold,
+        variationSettings = androidx.compose.ui.text.font.FontVariation.Settings(androidx.compose.ui.text.font.FontVariation.weight(700)),
+    ),
+)
 
 /** Times always with tabular figures, never a monospaced font (DESIGN.md). */
 val Tabular = TextStyle(fontFeatureSettings = "tnum")
@@ -102,6 +131,50 @@ fun MarkChip() {
         Icon(painterResource(R.drawable.ic_flag), null, tint = c.textPrimary, modifier = Modifier.width(13.dp).height(13.dp))
         Text(stringResource(R.string.rec_important), color = c.textPrimary, fontSize = 12.sp, fontWeight = FontWeight.Medium)
     }
+}
+
+/**
+ * The recording's level bars, as the desktop's (LevelBars.tsx) and the iPhone's: the level in
+ * decibels (−50 dB silence, −12 dB a loud voice), smoothed like a VU meter (rises in 0.07 s,
+ * falls in 0.35 s) with a gentle sway between neighbours while there's sound. `level` is read
+ * every frame. With animations off, still.
+ */
+@Composable
+fun LevelBars(level: () -> Float, color: androidx.compose.ui.graphics.Color, count: Int = 3, height: androidx.compose.ui.unit.Dp = 16.dp) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val still = remember {
+        android.provider.Settings.Global.getFloat(context.contentResolver, android.provider.Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
+    }
+    var smooth by remember { androidx.compose.runtime.mutableFloatStateOf(0f) }
+    var now by remember { androidx.compose.runtime.mutableLongStateOf(0L) }
+    androidx.compose.runtime.LaunchedEffect(still) {
+        if (still) return@LaunchedEffect
+        var last = 0L
+        while (true) {
+            androidx.compose.runtime.withFrameNanos { t ->
+                val dt = if (last == 0L) 0f else ((t - last) / 1e9f).coerceAtMost(0.1f)
+                last = t
+                val goal = loudness(level())
+                val tau = if (goal > smooth) 0.07f else 0.35f
+                smooth += (goal - smooth) * (1f - kotlin.math.exp(-dt / tau))
+                now = t
+            }
+        }
+    }
+    val sway = kotlin.math.sin(now / 1e6 / 160.0).toFloat()
+    Row(Modifier.height(height), horizontalArrangement = Arrangement.spacedBy(3.dp), verticalAlignment = Alignment.CenterVertically) {
+        repeat(count) { i ->
+            val s = if (i % 2 == 0) sway else -sway
+            val k = 0.45f + 0.55f * smooth * (0.78f + 0.22f * s)
+            Box(Modifier.width(4.dp).height(height * k).background(color, RoundedCornerShape(2.dp)))
+        }
+    }
+}
+
+/** The level as heard: decibels from −50 (silence) to −12 (a loud voice), as 0…1. */
+fun loudness(rms: Float): Float {
+    if (rms <= 0f) return 0f
+    return ((20f * kotlin.math.log10(rms) + 50f) / 38f).coerceIn(0f, 1f)
 }
 
 /** Three bars that follow the voice (the level, 0…1 after the square root, as on the iPhone). */

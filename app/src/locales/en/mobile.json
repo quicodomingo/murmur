@@ -11,7 +11,8 @@
     "recovering": "Recovering a meeting that was cut off while recording…",
     "fromComputer": "recorded on the computer",
     "search": "Search",
-    "delete": "Delete"
+    "delete": "Delete",
+    "searchAll": "Search all meetings"
   },
   "dock": {
     "meetings": "Meetings",
@@ -304,7 +305,11 @@
   "android": {
     "channelName": "Recording in progress",
     "channelText": "The pinned notification while Murmur records a meeting, with Mark, Pause and Stop.",
-    "loading": "Getting Murmur ready…"
+    "loading": "Getting Murmur ready…",
+    "record": "Record",
+    "rec": "REC",
+    "saved": "Meeting saved",
+    "open": "Open"
   },
   "feedback": {
     "title": "Send Feedback",

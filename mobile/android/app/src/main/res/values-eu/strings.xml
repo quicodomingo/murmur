@@ -4,6 +4,10 @@
     <string name="android_channelName">Grabazioa abian</string>
     <string name="android_channelText">Murmur bilera bat grabatzen ari den bitartean finko dagoen jakinarazpena, Markatu, Pausatu eta Gelditu aukerekin.</string>
     <string name="android_loading">Murmur prestatzen…</string>
+    <string name="android_open">Ireki</string>
+    <string name="android_rec">REC</string>
+    <string name="android_record">Grabatu</string>
+    <string name="android_saved">Bilera gorde da</string>
     <string name="cover_decisions">Erabakiak</string>
     <string name="cover_noDecisions">Ez da erabaki espliziturik hartu.</string>
     <string name="cover_noTasks">Bilera honetan ez da zereginik eskatu.</string>
@@ -59,6 +63,7 @@
     <string name="home_recovering">Grabatzen ari zela eten zen bilera bat berreskuratzen…</string>
     <string name="home_revised">ordenagailuan berrikusia</string>
     <string name="home_search">Bilatu</string>
+    <string name="home_searchAll">Bilatu bilera guztietan</string>
     <string name="home_thisWeek">Aste honetan</string>
     <string name="home_today">Gaur</string>
     <string name="home_yesterday">Atzo</string>

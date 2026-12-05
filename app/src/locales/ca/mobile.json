@@ -11,7 +11,8 @@
     "recovering": "Recuperant una reunió que es va tallar a mitja gravació…",
     "fromComputer": "gravada a l'ordinador",
     "search": "Cerca",
-    "delete": "Elimina"
+    "delete": "Elimina",
+    "searchAll": "Cerca a totes les reunions"
   },
   "dock": {
     "meetings": "Reunions",
@@ -304,7 +305,11 @@
   "android": {
     "channelName": "Gravació en curs",
     "channelText": "La notificació fixa mentre Murmur grava una reunió, amb Marca, Pausa i Atura.",
-    "loading": "Preparant Murmur…"
+    "loading": "Preparant Murmur…",
+    "record": "Grava",
+    "rec": "REC",
+    "saved": "Reunió desada",
+    "open": "Obre"
   },
   "feedback": {
     "title": "Envia un comentari",

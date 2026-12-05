@@ -247,6 +247,16 @@ Entre reunions (bloc 5):
   - [ ] Provar la trucada i la recuperació a l'iPhone de debò.
   - [x] La 1.2 de l'iPhone: l'euskera en proves (el model es baixa en triar-lo) i la interfície en euskera, «Envia un comentari», les barres de nivell suaus i el «…» a la frase provisional.
   - [ ] Gravar en euskera mentre el model es baixa, i transcriure-ho en acabar (com l'ordinador).
+  - [ ] Android amb el disseny propi (`docs/design/android/ANDROID.md`), per fases:
+    - [x] 1. Llista, cerca, botó «Grava» i «Gravant», avís en desar.
+    - [ ] 2. Gravació: barra flotant, Atura armat, pestanyes i notes (i les barres suaus, el «…», les trucades i recuperar les gravacions tallades).
+    - [ ] 3. Parlants, selecció i lliscar per eliminar (i «Murmur, sóc…»).
+    - [ ] 4. Arrencada, benvinguda, permisos, notificació d'Android 16 i gest enrere.
+    - [ ] 5. Tessel·la i widgets.
+    - [ ] 6. Configuració (euskera, «Envia un comentari», la teva veu, estadístiques).
+    - [ ] 7. Connectar amb l'ordinador, sincronitzar i la portada.
+    - [ ] 8. Plegables.
+    - [ ] Els models es baixen en obrir l'app el primer cop, com l'euskera a l'iPhone.
   - [ ] Les edicions després de revisar en tots dos sentits (avui el mòbil només conserva el títol i els noms que hi canvies).
   - [ ] iPad i iPhone Duo.
   - [ ] Android (`mobile/android/`, en curs; què hi ha i què falta a [`docs/MOBIL.md`](MOBIL.md#android-on-som)):

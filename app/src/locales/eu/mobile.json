@@ -11,7 +11,8 @@
     "recovering": "Grabatzen ari zela eten zen bilera bat berreskuratzen…",
     "fromComputer": "ordenagailuan grabatua",
     "search": "Bilatu",
-    "delete": "Ezabatu"
+    "delete": "Ezabatu",
+    "searchAll": "Bilatu bilera guztietan"
   },
   "dock": {
     "meetings": "Bilerak",
@@ -304,7 +305,11 @@
   "android": {
     "channelName": "Grabazioa abian",
     "channelText": "Murmur bilera bat grabatzen ari den bitartean finko dagoen jakinarazpena, Markatu, Pausatu eta Gelditu aukerekin.",
-    "loading": "Murmur prestatzen…"
+    "loading": "Murmur prestatzen…",
+    "record": "Grabatu",
+    "rec": "REC",
+    "saved": "Bilera gorde da",
+    "open": "Ireki"
   },
   "feedback": {
     "title": "Bidali iruzkin bat",

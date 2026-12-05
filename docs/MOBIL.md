@@ -199,7 +199,10 @@ Mesurat al Galaxy A13 (Android de 32 bits, vuit Cortex-A55, 4 GB): 33,5 s de veu
 
 L'app d'Android segueix l'app de l'iPhone pantalla per pantalla: els mateixos colors (`ui/Palette.kt`, generat dels tokens de l'ordinador amb `tools/mobile-theme.mjs`) i els mateixos textos (`res/values*/strings.xml`, generats de `app/src/locales/*/mobile.json` amb `node tools/mobile-strings.mjs`; no s'editen a mà).
 
+El disseny propi d'Android és a [`docs/design/android/`](design/android/ANDROID.md) (Material 3 amb la paleta de Murmur, 15 pantalles i 8 fases). Es fa per fases, amb un commit per fase.
+
 Fet:
+- **Fase 1 del disseny, la llista:** el tema de Material 3 vestit amb la paleta (sense color dinàmic), la barra de marca amb «murmur» en Space Grotesk (`res/font`, OFL a `assets/licenses`), la cerca de l'ordinador (`Db::search`) com a barra de 56 dp, les targetes noves (icona de micròfon o d'ordinador, i les reunions de l'ordinador), la reunió en curs perfilada amb «REC», el botó flotant «Grava» que passa a «Gravant 0:10» amb les barres de nivell suaus, i l'avís «Reunió desada» amb «Obre» en lloc d'obrir la reunió. Sense reunions, el text centrat amb la llum àcida i els xips d'idioma i de gent a la sala.
 - Gravar amb el text en directe, en un servei en primer pla amb la notificació fixa (Marca, Pausa, Atura) i la pantalla apagada.
 - La llista per dies, la reunió acabada amb les pestanyes Transcripció i Notes, canviar el nom i eliminar.
 - Les notes en el format de l'ordinador (títols, llistes, caselles, marques al seu minut i fotos de la càmera), també mentre es grava.

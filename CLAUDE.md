@@ -51,6 +51,12 @@ cd app/src-tauri && cargo run --release --example lang_probe -- ../../data/reuni
 - L'àcid (#D4FF3A) mai és text ni línia sobre fons clar.
 - Edició inline amb `<textarea>`, no amb `contentEditable`.
 
+**Disseny d'Android**
+- Per a qualsevol canvi a `mobile/android`, segueix `docs/design/android/ANDROID.md`.
+- Referències visuals: `docs/design/android/screens/`. Mides i textos exactes: `docs/design/android/mockups/`.
+- Colors només a través de `MurmurPalette` (`ui/Palette.kt`, generat amb `tools/mobile-theme.mjs`; no l'editis a mà).
+- Material 3 vestit amb la paleta de Murmur, sense color dinàmic.
+
 **Privadesa**
 - Tot es processa en local per defecte. Qualsevol connexió al núvol ha de ser opcional i explícita.
 - Si algun dia hi ha un model al núvol, serà amb la clau pròpia de l'usuari, desada al clauer del sistema, mai en text pla. Només s'hi enviaria text, mai àudio.

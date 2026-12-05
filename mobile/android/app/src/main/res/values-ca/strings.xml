@@ -4,6 +4,10 @@
     <string name="android_channelName">Gravació en curs</string>
     <string name="android_channelText">La notificació fixa mentre Murmur grava una reunió, amb Marca, Pausa i Atura.</string>
     <string name="android_loading">Preparant Murmur…</string>
+    <string name="android_open">Obre</string>
+    <string name="android_rec">REC</string>
+    <string name="android_record">Grava</string>
+    <string name="android_saved">Reunió desada</string>
     <string name="cover_decisions">Decisions</string>
     <string name="cover_noDecisions">No s\'hi ha pres cap decisió explícita.</string>
     <string name="cover_noTasks">En aquesta reunió no s\'han demanat tasques.</string>
@@ -59,6 +63,7 @@
     <string name="home_recovering">Recuperant una reunió que es va tallar a mitja gravació…</string>
     <string name="home_revised">revisada a l\'ordinador</string>
     <string name="home_search">Cerca</string>
+    <string name="home_searchAll">Cerca a totes les reunions</string>
     <string name="home_thisWeek">Aquesta setmana</string>
     <string name="home_today">Avui</string>
     <string name="home_yesterday">Ahir</string>

@@ -1596,6 +1596,35 @@
         }
       }
     },
+    "home.searchAll": {
+      "extractionState": "manual",
+      "localizations": {
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerca a totes les reunions"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar en todas las reuniones"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search all meetings"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilatu bilera guztietan"
+          }
+        }
+      }
+    },
     "home.thisWeek": {
       "extractionState": "manual",
       "localizations": {

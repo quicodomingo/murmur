@@ -4,6 +4,10 @@
     <string name="android_channelName">Recording in progress</string>
     <string name="android_channelText">The pinned notification while Murmur records a meeting, with Mark, Pause and Stop.</string>
     <string name="android_loading">Getting Murmur ready…</string>
+    <string name="android_open">Open</string>
+    <string name="android_rec">REC</string>
+    <string name="android_record">Record</string>
+    <string name="android_saved">Meeting saved</string>
     <string name="cover_decisions">Decisions</string>
     <string name="cover_noDecisions">No explicit decision was made.</string>
     <string name="cover_noTasks">No tasks were requested in this meeting.</string>
@@ -59,6 +63,7 @@
     <string name="home_recovering">Recovering a meeting that was cut off while recording…</string>
     <string name="home_revised">revised on the computer</string>
     <string name="home_search">Search</string>
+    <string name="home_searchAll">Search all meetings</string>
     <string name="home_thisWeek">This week</string>
     <string name="home_today">Today</string>
     <string name="home_yesterday">Yesterday</string>

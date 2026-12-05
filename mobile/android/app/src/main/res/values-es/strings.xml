@@ -4,6 +4,10 @@
     <string name="android_channelName">Grabación en curso</string>
     <string name="android_channelText">La notificación fija mientras Murmur graba una reunión, con Marca, Pausa y Detener.</string>
     <string name="android_loading">Preparando Murmur…</string>
+    <string name="android_open">Abrir</string>
+    <string name="android_rec">REC</string>
+    <string name="android_record">Grabar</string>
+    <string name="android_saved">Reunión guardada</string>
     <string name="cover_decisions">Decisiones</string>
     <string name="cover_noDecisions">No se ha tomado ninguna decisión explícita.</string>
     <string name="cover_noTasks">En esta reunión no se han pedido tareas.</string>
@@ -59,6 +63,7 @@
     <string name="home_recovering">Recuperando una reunión que se cortó a mitad de grabación…</string>
     <string name="home_revised">revisada en el ordenador</string>
     <string name="home_search">Buscar</string>
+    <string name="home_searchAll">Buscar en todas las reuniones</string>
     <string name="home_thisWeek">Esta semana</string>
     <string name="home_today">Hoy</string>
     <string name="home_yesterday">Ayer</string>

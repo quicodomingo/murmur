@@ -92,9 +92,31 @@ class Store(private val context: Context) {
     var runStartedAt = 0L
         private set
 
-    val language: String get() = prefs.getString("language", "ca-es") ?: "ca-es"
+    /** Goes up when a setting changes, so what shows it reads it again. */
+    var settingsVersion by mutableStateOf(0)
+        private set
+    val language: String get() { settingsVersion; return prefs.getString("language", "ca-es") ?: "ca-es" }
     val partialEvery: Float get() = prefs.getFloat("partialEvery", 1.5f)
-    val moreInRoom: Boolean get() = prefs.getBoolean("moreInRoom", true)
+    val moreInRoom: Boolean get() { settingsVersion; return prefs.getBoolean("moreInRoom", true) }
+
+    /** The meeting's language, also the default for the next ones; its models load now. */
+    fun setLanguage(code: String) {
+        prefs.edit().putString("language", code).apply()
+        settingsVersion++
+        engine?.let { e -> engineThread.execute { runCatching { e.prepare(code) } } }
+    }
+
+    fun setMoreInRoom(on: Boolean) {
+        prefs.edit().putBoolean("moreInRoom", on).apply()
+        settingsVersion++
+    }
+
+    /** The computer's search (titles, what was said, notes): every word, as a prefix. */
+    fun search(query: String): List<uniffi.murmur_mobile.SearchHit> =
+        if (query.isBlank()) emptyList() else runCatching { engine?.search(query) }.getOrNull() ?: emptyList()
+
+    /** A meeting just saved, for the list's "Reunió desada" with "Obre" (taken when shown). */
+    var savedNotice by mutableStateOf<String?>(null)
 
     init {
         engineThread.execute {
@@ -297,6 +319,7 @@ class Store(private val context: Context) {
             main.post {
                 stopping = false
                 justSaved = result.getOrNull()
+                savedNotice = result.getOrNull()
                 live = null
                 result.onFailure { error = it.message }
                 reload()

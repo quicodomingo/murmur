@@ -11,7 +11,8 @@
     "recovering": "Recuperando una reunión que se cortó a mitad de grabación…",
     "fromComputer": "grabada en el ordenador",
     "search": "Buscar",
-    "delete": "Eliminar"
+    "delete": "Eliminar",
+    "searchAll": "Buscar en todas las reuniones"
   },
   "dock": {
     "meetings": "Reuniones",
@@ -304,7 +305,11 @@
   "android": {
     "channelName": "Grabación en curso",
     "channelText": "La notificación fija mientras Murmur graba una reunión, con Marca, Pausa y Detener.",
-    "loading": "Preparando Murmur…"
+    "loading": "Preparando Murmur…",
+    "record": "Grabar",
+    "rec": "REC",
+    "saved": "Reunión guardada",
+    "open": "Abrir"
   },
   "feedback": {
     "title": "Enviar un comentario",

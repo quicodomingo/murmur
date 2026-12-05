@@ -57,9 +57,9 @@ private const val RECORDING = "recording"
 private fun App(store: Store) {
     val context = LocalContext.current
     var screen by rememberSaveable { mutableStateOf(if (store.live != null) RECORDING else HOME) }
-    // The recording ended: to the meeting just saved, or back to the list (discarded, or a failure).
+    // The recording ended: back to the list, which says "Reunió desada" with "Obre" (ANDROID.md 5).
     LaunchedEffect(store.live == null) {
-        if (store.live == null && screen == RECORDING) screen = store.justSaved ?: HOME
+        if (store.live == null && screen == RECORDING) screen = HOME
         store.justSaved = null
     }
 
