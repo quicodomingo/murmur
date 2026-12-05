@@ -154,7 +154,12 @@ export function FeedbackDialog({ open, context, onOpenChange }: { open: boolean;
                   placeholder={t("emailPlaceholder")}
                   className="h-8 rounded-[7px] border border-border bg-mm-field px-2.5 text-[13px] font-normal outline-none placeholder:text-mm-text-tertiary focus-visible:border-mm-text-secondary focus-visible:ring-[3px] focus-visible:ring-ring/30"
                 />
-                <span className="text-[11px] font-normal text-muted-foreground">{t("emailHint")}</span>
+                {/* Something isn't working and there's no way to answer: asked for more clearly, still optional. */}
+                {kind === "bug" && !email.trim() ? (
+                  <span className="text-[11px] font-medium text-mm-text-primary">{t("emailAsk")}</span>
+                ) : (
+                  <span className="text-[11px] font-normal text-muted-foreground">{t("emailHint")}</span>
+                )}
               </label>
               <div>
                 <div className="flex items-start gap-2 text-[13px]">

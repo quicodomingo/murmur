@@ -22,6 +22,7 @@
   "optional": "(optional)",
   "emailPlaceholder": "name@example.com",
   "emailHint": "Only to answer you. If you leave it empty, the message arrives without knowing who sent it.",
+  "emailAsk": "If you'd like us to help you fix it, leave your email. We'll only use it to answer you.",
   "log": "Attach Murmur's log from the last 24 hours",
   "showLog": "Show it",
   "hideLog": "Hide it",

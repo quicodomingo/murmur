@@ -22,6 +22,7 @@
   "optional": "(aukerakoa)",
   "emailPlaceholder": "izena@adibidea.eus",
   "emailHint": "Erantzuteko bakarrik. Hutsik uzten baduzu, mezua nork bidali duen jakin gabe iritsiko da.",
+  "emailAsk": "Konpontzen laguntzea nahi baduzu, utzi zure helbide elektronikoa. Erantzuteko bakarrik erabiliko dugu.",
   "log": "Erantsi Murmur-en azken 24 orduetako erregistroa",
   "showLog": "Erakutsi",
   "hideLog": "Ezkutatu",

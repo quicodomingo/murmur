@@ -5,7 +5,7 @@
 ## Com funciona
 
 - **D'on s'hi arriba:** menú Ajuda › «Envia un comentari…» (al Mac), Configuració › General › Ajuda (a tots els sistemes) i, als avisos d'error, el botó discret «Explica'ns què ha passat», que l'obre amb l'error ja enganxat.
-- **La finestra** (`FeedbackDialog.tsx`): el tipus (Alguna cosa no va, Una idea, Una altra cosa), el missatge (de 10 a 5.000 caràcters), el correu opcional per respondre i la casella, desmarcada, «Adjunta el registre de Murmur de les últimes 24 hores», que es pot llegir abans («Mostra'l»). Una línia amb un núvol diu exactament què més s'hi afegeix. ⌘↩ envia.
+- **La finestra** (`FeedbackDialog.tsx`): el tipus (Alguna cosa no va, Una idea, Una altra cosa), el missatge (de 10 a 5.000 caràcters), el correu opcional per respondre (si és «Alguna cosa no va» i no l'han posat, una línia més visible el demana: «Si vols que t'ajudem a arreglar-ho, deixa'ns el correu») i la casella, desmarcada, «Adjunta el registre de Murmur de les últimes 24 hores», que es pot llegir abans («Mostra'l»). Una línia amb un núvol diu exactament què més s'hi afegeix. ⌘↩ envia.
 - **L'app** (`feedback.rs`) ho envia al Worker per HTTPS, només en prémer «Envia». Sense connexió es desa a `feedback-outbox/` (a la carpeta de dades) i s'envia sol el proper cop que s'obre Murmur amb connexió. Si el Worker diu que és massa (429), es torna a provar més endavant; si el refusa, es llença.
 - **El Worker** (`feedback/`) ho comprova, ho desa a D1 i ho reenvia per correu amb Cloudflare Email Routing, amb el registre com a fitxer adjunt i, si hi ha correu, com a «Respon a». Límits: 5 missatges per hora des d'una mateixa adreça i 500 al dia en total. L'adreça IP no es desa: només un resum (SHA-256 amb una sal secreta), per comptar-los.
 

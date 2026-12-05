@@ -22,6 +22,7 @@
   "optional": "(opcional)",
   "emailPlaceholder": "nom@exemple.cat",
   "emailHint": "Només per respondre't. Si el deixes buit, el missatge arriba sense saber qui l'envia.",
+  "emailAsk": "Si vols que t'ajudem a arreglar-ho, deixa'ns el correu. Només el farem servir per respondre't.",
   "log": "Adjunta el registre de Murmur de les últimes 24 hores",
   "showLog": "Mostra'l",
   "hideLog": "Amaga'l",
