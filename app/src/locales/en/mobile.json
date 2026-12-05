@@ -332,6 +332,7 @@
     "email": "Your email (optional)",
     "emailPlaceholder": "name@example.com",
     "emailHint": "Only to answer you. If you leave it empty, the message arrives without knowing who sent it.",
+    "emailAsk": "If you'd like us to help you fix it, leave your email. We'll only use it to answer you.",
     "goesWith": "Sent with it: {{details}}",
     "never": "Never anything from your meetings: no titles, text, names or audio.",
     "tooShort": "A little more, please",

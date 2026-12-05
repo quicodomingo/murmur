@@ -29,6 +29,7 @@
     <string name="feedback_cancel">Cancel</string>
     <string name="feedback_close">Close</string>
     <string name="feedback_email">Your email (optional)</string>
+    <string name="feedback_emailAsk">If you\'d like us to help you fix it, leave your email. We\'ll only use it to answer you.</string>
     <string name="feedback_emailHint">Only to answer you. If you leave it empty, the message arrives without knowing who sent it.</string>
     <string name="feedback_emailPlaceholder">name@example.com</string>
     <string name="feedback_failed">It couldn\'t be sent. Try again in a while.</string>

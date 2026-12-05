@@ -29,6 +29,7 @@
     <string name="feedback_cancel">Cancel·la</string>
     <string name="feedback_close">Tanca</string>
     <string name="feedback_email">El teu correu (opcional)</string>
+    <string name="feedback_emailAsk">Si vols que t\'ajudem a arreglar-ho, deixa\'ns el correu. Només el farem servir per respondre\'t.</string>
     <string name="feedback_emailHint">Només per respondre\'t. Si el deixes buit, el missatge arriba sense saber qui l\'envia.</string>
     <string name="feedback_emailPlaceholder">nom@exemple.cat</string>
     <string name="feedback_failed">No s\'ha pogut enviar. Torna-ho a provar d\'aquí a una estona.</string>

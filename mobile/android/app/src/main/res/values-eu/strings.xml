@@ -29,6 +29,7 @@
     <string name="feedback_cancel">Utzi</string>
     <string name="feedback_close">Itxi</string>
     <string name="feedback_email">Zure helbide elektronikoa (aukerakoa)</string>
+    <string name="feedback_emailAsk">Konpontzen laguntzea nahi baduzu, utzi zure helbide elektronikoa. Erantzuteko bakarrik erabiliko dugu.</string>
     <string name="feedback_emailHint">Erantzuteko bakarrik. Hutsik uzten baduzu, mezua nork bidali duen jakin gabe iritsiko da.</string>
     <string name="feedback_emailPlaceholder">izena@adibidea.eus</string>
     <string name="feedback_failed">Ezin izan da bidali. Saiatu berriro geroxeago.</string>

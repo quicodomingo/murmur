@@ -29,6 +29,7 @@
     <string name="feedback_cancel">Cancelar</string>
     <string name="feedback_close">Cerrar</string>
     <string name="feedback_email">Tu correo (opcional)</string>
+    <string name="feedback_emailAsk">Si quieres que te ayudemos a arreglarlo, déjanos tu correo. Solo lo usaremos para responderte.</string>
     <string name="feedback_emailHint">Solo para responderte. Si lo dejas vacío, el mensaje llega sin saber quién lo envía.</string>
     <string name="feedback_emailPlaceholder">nombre@ejemplo.es</string>
     <string name="feedback_failed">No se ha podido enviar. Vuelve a intentarlo dentro de un rato.</string>

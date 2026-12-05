@@ -186,7 +186,12 @@ struct FeedbackSheet: View {
                         .textInputAutocapitalization(.never).autocorrectionDisabled()
                         .padding(12)
                         .background(palette.fillSubtle, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-                    Text(L("feedback.emailHint")).font(.system(size: 13)).foregroundStyle(palette.textSecondary)
+                    // Something isn't working and there's no way to answer: asked for more clearly, still optional.
+                    if kind == "bug" && email.trimmingCharacters(in: .whitespaces).isEmpty {
+                        Text(L("feedback.emailAsk")).font(.system(size: 13, weight: .medium)).foregroundStyle(palette.textPrimary)
+                    } else {
+                        Text(L("feedback.emailHint")).font(.system(size: 13)).foregroundStyle(palette.textSecondary)
+                    }
                 }
 
                 VStack(alignment: .leading, spacing: 6) {

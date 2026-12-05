@@ -332,6 +332,7 @@
     "email": "Zure helbide elektronikoa (aukerakoa)",
     "emailPlaceholder": "izena@adibidea.eus",
     "emailHint": "Erantzuteko bakarrik. Hutsik uzten baduzu, mezua nork bidali duen jakin gabe iritsiko da.",
+    "emailAsk": "Konpontzen laguntzea nahi baduzu, utzi zure helbide elektronikoa. Erantzuteko bakarrik erabiliko dugu.",
     "goesWith": "Honekin batera bidaltzen da: {{details}}",
     "never": "Bileretako ezer ez inoiz: ez izenbururik, ez testurik, ez izenik, ez audiorik.",
     "tooShort": "Pixka bat gehiago, mesedez",

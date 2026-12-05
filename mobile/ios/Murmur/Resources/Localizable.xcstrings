@@ -610,6 +610,35 @@
         }
       }
     },
+    "feedback.emailAsk": {
+      "extractionState": "manual",
+      "localizations": {
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si vols que t'ajudem a arreglar-ho, deixa'ns el correu. Només el farem servir per respondre't."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si quieres que te ayudemos a arreglarlo, déjanos tu correo. Solo lo usaremos para responderte."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you'd like us to help you fix it, leave your email. We'll only use it to answer you."
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konpontzen laguntzea nahi baduzu, utzi zure helbide elektronikoa. Erantzuteko bakarrik erabiliko dugu."
+          }
+        }
+      }
+    },
     "feedback.emailHint": {
       "extractionState": "manual",
       "localizations": {

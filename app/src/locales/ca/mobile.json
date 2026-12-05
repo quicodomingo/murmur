@@ -332,6 +332,7 @@
     "email": "El teu correu (opcional)",
     "emailPlaceholder": "nom@exemple.cat",
     "emailHint": "Només per respondre't. Si el deixes buit, el missatge arriba sense saber qui l'envia.",
+    "emailAsk": "Si vols que t'ajudem a arreglar-ho, deixa'ns el correu. Només el farem servir per respondre't.",
     "goesWith": "S'hi afegeix: {{details}}",
     "never": "Mai res de les reunions: ni títols, ni text, ni noms, ni àudio.",
     "tooShort": "Una mica més, si us plau",
