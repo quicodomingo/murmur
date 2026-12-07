@@ -174,6 +174,23 @@ pub const BASQUE: OptionalModel = OptionalModel {
     ],
 };
 
+/// What the phone needs to transcribe live: AINA's Conformer in int8, voice activity and TitaNet
+/// (183 MB). The iPhone has them in the app; Android downloads them the first time it opens,
+/// because Google Play caps an app at 200 MB. Not in `ALL`: the computer uses the full ones.
+pub const PHONE: OptionalModel = OptionalModel {
+    id: "phone",
+    dir: "",
+    required: true,
+    files: &[
+        ModelFile { name: "conformer-ca-es-sherpa/encoder.int8.onnx", url: Some("https://huggingface.co/quicodomingo/murmur-models/resolve/main/conformer-ca-es-sherpa/encoder.int8.onnx"), bytes: 137_421_298, sha256: "1ddf969643c7174424709c2e9bfc1d4a57cf11588102ee680164e051f6493f7b" },
+        ModelFile { name: "conformer-ca-es-sherpa/decoder.int8.onnx", url: Some("https://huggingface.co/quicodomingo/murmur-models/resolve/main/conformer-ca-es-sherpa/decoder.int8.onnx"), bytes: 3_464_344, sha256: "a6453fc579a36afcc26fea99a31a7a70135bee4e6c7370cbc37af40c9b446b0c" },
+        ModelFile { name: "conformer-ca-es-sherpa/joiner.int8.onnx", url: Some("https://huggingface.co/quicodomingo/murmur-models/resolve/main/conformer-ca-es-sherpa/joiner.int8.onnx"), bytes: 913_589, sha256: "ef69fefc38781a2bbcba2c6ef339fa82e555c57639b27864fa29475da94e5250" },
+        ModelFile { name: "conformer-ca-es-sherpa/tokens.txt", url: Some(CONFORMER_URL_TOKENS), bytes: 1_955, sha256: "0451223f8209d957022aa856857a470731b2dbbcf2ea39e83dee2f298d45682c" },
+        ModelFile { name: "silero_vad.onnx", url: Some("https://huggingface.co/quicodomingo/murmur-models/resolve/main/silero_vad.onnx"), bytes: 643_854, sha256: "9e2449e1087496d8d4caba907f23e0bd3f78d91fa552479bb9c23ac09cbb1fd6" },
+        ModelFile { name: "nemo_en_titanet_small.onnx", url: Some("https://huggingface.co/quicodomingo/murmur-models/resolve/main/nemo_en_titanet_small.onnx"), bytes: 40_257_283, sha256: "ad4a1802485d8b34c722d2a9d04249662f2ece5d28a7a039063ca22f515a789e" },
+    ],
+};
+
 /// The same Basque model in int8 (142 MB instead of 499), for the phone, which downloads it when
 /// someone picks Basque (it isn't in the app). Not in `ALL`: the computer uses the full one.
 pub const BASQUE_INT8: OptionalModel = OptionalModel {

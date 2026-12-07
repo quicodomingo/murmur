@@ -257,7 +257,9 @@ Entre reunions (bloc 5):
     - [ ] 6. Configuració (euskera, «Envia un comentari», la teva veu, estadístiques).
     - [ ] 7. Connectar amb l'ordinador, sincronitzar i la portada.
     - [ ] 8. Plegables.
-    - [ ] Els models es baixen en obrir l'app el primer cop, com l'euskera a l'iPhone.
+    - [x] Els models es baixen en obrir l'app el primer cop (183 MB), com l'euskera a l'iPhone.
+    - [x] La primera versió de prova (1.0-prova1, APK a mà) amb el registre de diagnòstic i «Envia el registre».
+    - [ ] Provar-la en un mòbil de 64 bits de gamma mitjana (Redmi Note 13 Pro 5G): velocitat, pantalla apagada, bateria.
   - [ ] Les edicions després de revisar en tots dos sentits (avui el mòbil només conserva el títol i els noms que hi canvies).
   - [ ] iPad i iPhone Duo.
   - [ ] Android (`mobile/android/`, en curs; què hi ha i què falta a [`docs/MOBIL.md`](MOBIL.md#android-on-som)):

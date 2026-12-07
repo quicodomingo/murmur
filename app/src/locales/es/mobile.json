@@ -309,7 +309,19 @@
     "record": "Grabar",
     "rec": "REC",
     "saved": "Reunión guardada",
-    "open": "Abrir"
+    "open": "Abrir",
+    "sendLog": "Enviar el registro",
+    "logSubject": "Registro de Murmur para Android",
+    "more": "Más opciones",
+    "version": "Versión {{version}}",
+    "modelsTitle": "Antes de empezar",
+    "modelsText": "Murmur transcribe en el teléfono, sin conexión. Para ello necesita sus modelos de voz, que se descargan una sola vez.",
+    "modelsSize": "{{size}}. Mejor con wifi.",
+    "modelsDownload": "Descargar",
+    "modelsDownloading": "Descargando… {{percent}} %",
+    "modelsStop": "Detener",
+    "modelsFailed": "No se han podido descargar. Comprueba la conexión y vuelve a intentarlo: seguirá donde se había quedado.",
+    "modelsRetry": "Volver a intentarlo"
   },
   "feedback": {
     "title": "Enviar un comentario",

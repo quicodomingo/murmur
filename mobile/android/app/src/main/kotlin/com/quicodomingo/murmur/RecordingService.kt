@@ -35,10 +35,30 @@ class RecordingService : Service() {
 
     override fun onBind(intent: Intent?): IBinder? = null
 
+    /** The screen going off and on, for the diagnostic log (where Android may silence the microphone). */
+    private val screen = object : android.content.BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) = DiagLog.log("screen ${if (intent.action == Intent.ACTION_SCREEN_OFF) "off" else "on"}")
+    }
+    /** A line of the diagnostic log a minute. */
+    private val minute = object : Runnable {
+        override fun run() {
+            if (!running) return
+            store.diagnose(this@RecordingService)
+            main.postDelayed(this, 60_000)
+        }
+    }
+
     override fun onCreate() {
         super.onCreate()
         store = Store.get(this)
         channel(this)
+        DiagLog.log("service created")
+    }
+
+    /** Swiped away from the recent apps: the service carries on, but some phones kill it here. */
+    override fun onTaskRemoved(rootIntent: Intent?) {
+        DiagLog.log("task removed from recents (recording ${running})")
+        super.onTaskRemoved(rootIntent)
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -63,6 +83,9 @@ class RecordingService : Service() {
             .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "Murmur:recording").apply { acquire(6 * 60 * 60 * 1000L) }
         running = true
         mic = Thread(::listen, "murmur-mic").apply { priority = Thread.MAX_PRIORITY; start() }
+        registerReceiver(screen, android.content.IntentFilter().apply { addAction(Intent.ACTION_SCREEN_OFF); addAction(Intent.ACTION_SCREEN_ON) })
+        main.postDelayed(minute, 60_000)
+        DiagLog.log("service recording · ${DiagLog.phone(this)}")
     }
 
     /** The microphone's thread: 16 kHz mono floats in 100 ms pieces, straight to the store's queue. */
@@ -75,14 +98,18 @@ class RecordingService : Service() {
                 AudioFormat.ENCODING_PCM_FLOAT, maxOf(min, rate * 4))
         }.getOrNull()
         if (record == null || record.state != AudioRecord.STATE_INITIALIZED) {
+            DiagLog.log("microphone failed to open")
             main.post { store.error = getString(R.string.mic_denied); store.discard(); finish() }
             return
         }
         record.startRecording()
+        DiagLog.log("microphone open (${record.routedDevice?.productName ?: "default"})")
         val piece = FloatArray(rate / 10)
+        var errors = 0
         try {
             while (running) {
                 val n = record.read(piece, 0, piece.size, AudioRecord.READ_BLOCKING)
+                if (n < 0 && errors++ < 5) DiagLog.log("microphone read error $n")
                 if (n <= 0 || store.isPaused) continue
                 store.push(piece.copyOf(n))
             }
@@ -112,6 +139,9 @@ class RecordingService : Service() {
     }
 
     private fun finish() {
+        if (running) DiagLog.log("service finishing")
+        runCatching { unregisterReceiver(screen) }
+        main.removeCallbacks(minute)
         running = false
         store.onLiveChanged = null
         wakeLock?.takeIf { it.isHeld }?.release()
@@ -120,6 +150,8 @@ class RecordingService : Service() {
     }
 
     override fun onDestroy() {
+        DiagLog.log("service destroyed (recording $running)")
+        runCatching { unregisterReceiver(screen) }
         running = false
         wakeLock?.takeIf { it.isHeld }?.release()
         super.onDestroy()

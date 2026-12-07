@@ -309,7 +309,19 @@
     "record": "Grabatu",
     "rec": "REC",
     "saved": "Bilera gorde da",
-    "open": "Ireki"
+    "open": "Ireki",
+    "sendLog": "Bidali erregistroa",
+    "logSubject": "Murmur Androiderako erregistroa",
+    "more": "Aukera gehiago",
+    "version": "Bertsioa: {{version}}",
+    "modelsTitle": "Hasi aurretik",
+    "modelsText": "Murmurrek telefonoan transkribatzen du, konexiorik gabe. Horretarako ahots-ereduak behar ditu, eta behin bakarrik deskargatzen dira.",
+    "modelsSize": "{{size}}. Hobe wifiarekin.",
+    "modelsDownload": "Deskargatu",
+    "modelsDownloading": "Deskargatzen… {{percent}} %",
+    "modelsStop": "Gelditu",
+    "modelsFailed": "Ezin izan dira deskargatu. Egiaztatu konexioa eta saiatu berriro: utzitako lekutik jarraituko du.",
+    "modelsRetry": "Saiatu berriro"
   },
   "feedback": {
     "title": "Bidali iruzkin bat",

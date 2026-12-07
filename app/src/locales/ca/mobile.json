@@ -309,7 +309,19 @@
     "record": "Grava",
     "rec": "REC",
     "saved": "Reunió desada",
-    "open": "Obre"
+    "open": "Obre",
+    "sendLog": "Envia el registre",
+    "logSubject": "Registre de Murmur per a Android",
+    "more": "Més opcions",
+    "version": "Versió {{version}}",
+    "modelsTitle": "Abans de començar",
+    "modelsText": "Murmur transcriu al telèfon, sense connexió. Per fer-ho necessita els seus models de veu, que es baixen una sola vegada.",
+    "modelsSize": "{{size}}. Millor amb wifi.",
+    "modelsDownload": "Descarrega",
+    "modelsDownloading": "Baixant… {{percent}} %",
+    "modelsStop": "Atura",
+    "modelsFailed": "No s'han pogut baixar. Comprova la connexió i torna-ho a provar: continuarà on s'havia quedat.",
+    "modelsRetry": "Torna-ho a provar"
   },
   "feedback": {
     "title": "Envia un comentari",

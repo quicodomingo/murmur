@@ -232,6 +232,20 @@ impl Murmur {
         model.download(&self.downloaded_models(), &self.cancel_download, |_, _| {}).map_err(Into::into)
     }
 
+    /// The models every meeting needs (the Conformer, voice activity, TitaNet): in the iPhone's
+    /// app already; Android downloads them the first time (`download_app_models`).
+    pub fn app_models_status(&self) -> ModelStatus {
+        let s = murmur_core::models::PHONE.status(&self.models_dir);
+        ModelStatus { downloadable: !s.installed || s.downloaded < s.bytes, installed: s.installed, bytes: s.bytes, downloaded: s.downloaded }
+    }
+
+    /// Downloads them into the models folder, resuming and checking each file's SHA-256, as
+    /// `download_model`. Blocks; `cancel_model_download` stops it.
+    pub fn download_app_models(&self) -> Result<()> {
+        self.cancel_download.store(false, std::sync::atomic::Ordering::SeqCst);
+        murmur_core::models::PHONE.download(&self.models_dir, &self.cancel_download, |_, _| {}).map_err(Into::into)
+    }
+
     pub fn cancel_model_download(&self) {
         self.cancel_download.store(true, std::sync::atomic::Ordering::SeqCst);
     }
@@ -692,6 +706,9 @@ mod tests {
         assert!(eu.downloadable && !eu.installed && eu.downloaded == 0);
         assert_eq!(eu.bytes, 141_801_357);
         assert!(matches!(m.start("Bilera".into(), "eu-es".into(), true, 0.0), Err(MurmurError::ModelMissing)));
+        // The app's own models: in the iPhone's app; Android downloads them (183 MB) the first time.
+        let base = m.app_models_status();
+        assert!(!base.installed && base.bytes == 182_702_323);
         // Preparing for it isn't an error: it just waits.
         assert!(m.prepare("eu-es".into()).is_ok());
         let _ = std::fs::remove_dir_all(&dir);

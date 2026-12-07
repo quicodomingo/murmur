@@ -221,7 +221,9 @@ Compilar: cal l'Android SDK i l'NDK (d'Android Studio), `cargo install cargo-ndk
 cd mobile/android && ./gradlew assembleDebug
 ```
 
-Els models no hi van a dins: en desenvolupament es copien a la carpeta privada de l'app (`files/models`) amb `adb push` i `run-as`, els mateixos que porta l'app de l'iPhone a `mobile/ios/Murmur/Resources/models`.
+Els models no hi van a dins (Google Play limita l'app a 200 MB): la primera vegada que s'obre, l'app els baixa de `quicodomingo/murmur-models` (`models::PHONE`, 183 MB: el Conformer en int8, el VAD i TitaNet) a `files/models`, amb represa i SHA-256 (`downloadAppModels`), amb una pantalla «Abans de començar» amb el progrés i Atura. En desenvolupament també es poden copiar amb `adb push` i `run-as`.
+
+**Les versions de prova** (`versionName` «1.0-provaN», signades amb la clau de depuració) s'instal·len a mà amb l'APK de `./gradlew assembleRelease` (només arm64). Porten un registre de diagnòstic (`DiagLog.kt`, `files/logs/murmur.log`, que gira a 512 KB) que la persona envia des del menú «…» › «Envia el registre»: el telèfon (marca, model, Android, memòria), la descàrrega dels models, cada gravació (començar, pausa, aturar, desar), una línia per minut (temps gravat, quant va endarrerit el motor, nivell màxim del micròfon, bateria, pantalla, temperatura, estalvi de bateria i si l'app està optimitzada), la pantalla que s'apaga i s'encén, i per què va acabar el procés anterior (`ApplicationExitInfo`: falta de memòria, el gestor de bateria del fabricant, una fallada…). Mai res de les reunions. En obrir-se, també refà les gravacions tallades (`recoverRecording`).
 
 Qualsevol canvi a `mobile/ffi` el comparteix l'app de l'iPhone publicada: ha de continuar compilant i aparellant-se amb l'iPhone.
 

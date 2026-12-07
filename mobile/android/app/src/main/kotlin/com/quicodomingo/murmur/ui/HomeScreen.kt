@@ -125,12 +125,13 @@ fun HomeScreen(store: Store, onOpen: (String) -> Unit, onOpenLive: () -> Unit, o
         store.savedNotice = null
         if (result == SnackbarResult.ActionPerformed) onOpen(id)
     }
+    val needsModels = store.models?.installed == false
     val empty = live == null && sections.isEmpty() && store.ready
 
     Scaffold(
         containerColor = c.background,
         snackbarHost = { SnackbarHost(snackbar) { Snackbar(it, shape = RoundedCornerShape(4.dp)) } },
-        floatingActionButton = { RecordButton(store, onNew, onOpenLive) },
+        floatingActionButton = { if (!needsModels) RecordButton(store, onNew, onOpenLive) },
         bottomBar = { if (empty) StartChips(store) },
     ) { padding ->
         Box(Modifier.fillMaxSize().padding(padding)) {
@@ -161,8 +162,9 @@ fun HomeScreen(store: Store, onOpen: (String) -> Unit, onOpenLive: () -> Unit, o
                 }
             }
             if (empty) Empty(Modifier.align(Alignment.Center))
+            if (needsModels) ModelsScreen(store, Modifier.align(Alignment.Center))
             // The engine takes a few seconds to load on slow phones: the mark, breathing, rather than an empty list.
-            AnimatedVisibility(!store.ready && store.error == null, Modifier.align(Alignment.Center), enter = fadeIn(), exit = fadeOut(tween(250))) {
+            AnimatedVisibility(!store.ready && store.error == null && !needsModels, Modifier.align(Alignment.Center), enter = fadeIn(), exit = fadeOut(tween(250))) {
                 Loading()
             }
         }
@@ -201,10 +203,59 @@ private fun group(rows: List<MeetingRow>): List<Pair<Day, List<MeetingRow>>> {
 @Composable
 private fun BrandBar() {
     val c = LocalPalette.current
+    val context = LocalContext.current
+    var menu by remember { mutableStateOf(false) }
+    val version = remember { runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull() ?: "" }
     Row(Modifier.fillMaxWidth().height(64.dp), verticalAlignment = Alignment.CenterVertically) {
         Logo(Modifier.size(32.dp), corner = 8.dp)
         Spacer(Modifier.width(10.dp))
-        Text("murmur", color = c.textPrimary, fontSize = 24.sp, fontFamily = BrandFont, fontWeight = FontWeight.Bold, letterSpacing = (-0.5).sp)
+        Text("murmur", color = c.textPrimary, fontSize = 24.sp, fontFamily = BrandFont, fontWeight = FontWeight.Bold, letterSpacing = (-0.5).sp, modifier = Modifier.weight(1f))
+        // Until Configuració exists (ANDROID.md phase 6): the version and the diagnostic log for the test builds.
+        Box {
+            IconButton({ menu = true }) { Icon(painterResource(R.drawable.ic_more), stringResource(R.string.android_more), tint = c.textPrimary) }
+            DropdownMenu(menu, { menu = false }, containerColor = c.background) {
+                DropdownMenuItem({ Text(stringResource(R.string.android_sendLog), color = c.textPrimary) }, {
+                    menu = false
+                    com.quicodomingo.murmur.DiagLog.shareIntent(context)?.let { context.startActivity(it) }
+                })
+                DropdownMenuItem({ Text(stringResource(R.string.android_version, version), color = c.textSecondary, fontSize = 13.sp) }, {}, enabled = false)
+            }
+        }
+    }
+}
+
+/**
+ * The first time: the speech models (183 MB) don't fit in the app, so they're downloaded once,
+ * with the progress and Atura, and a retry that carries on where it stopped.
+ */
+@Composable
+private fun ModelsScreen(store: Store, modifier: Modifier) {
+    val c = LocalPalette.current
+    val status = store.models ?: return
+    val size = android.text.format.Formatter.formatShortFileSize(LocalContext.current, status.bytes.toLong())
+    val percent = if (status.bytes.toLong() > 0) (status.downloaded.toDouble() / status.bytes.toDouble() * 100).toInt() else 0
+    Column(modifier.fillMaxWidth().padding(horizontal = 32.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        Text(stringResource(R.string.android_modelsTitle), color = c.textPrimary, fontSize = 28.sp, lineHeight = 34.sp, textAlign = TextAlign.Center)
+        Text(stringResource(R.string.android_modelsText), color = c.textSecondary, fontSize = 16.sp, lineHeight = 23.sp, textAlign = TextAlign.Center)
+        Text(stringResource(R.string.android_modelsSize, size), color = c.textTertiary, fontSize = 13.sp, textAlign = TextAlign.Center)
+        Spacer(Modifier.height(8.dp))
+        if (store.downloadingModels) {
+            androidx.compose.material3.LinearProgressIndicator(
+                progress = { percent / 100f }, color = c.textPrimary, trackColor = c.fillSubtle,
+                modifier = Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(3.dp)),
+            )
+            Text(stringResource(R.string.android_modelsDownloading, percent.toString()), color = c.textSecondary, fontSize = 14.sp, style = Tabular)
+            TextButton({ store.stopModelsDownload() }) { Text(stringResource(R.string.android_modelsStop), color = c.textPrimary) }
+        } else {
+            if (store.modelsFailed) Text(stringResource(R.string.android_modelsFailed), color = c.recordingLabel, fontSize = 14.sp, textAlign = TextAlign.Center)
+            androidx.compose.material3.Button(
+                { store.downloadModels() },
+                colors = androidx.compose.material3.ButtonDefaults.buttonColors(containerColor = c.accent, contentColor = c.onAccent),
+                shape = RoundedCornerShape(16.dp), modifier = Modifier.height(56.dp),
+            ) {
+                Text(stringResource(if (store.modelsFailed || status.downloaded.toLong() > 0) R.string.android_modelsRetry else R.string.android_modelsDownload), fontSize = 15.sp, fontWeight = FontWeight.Medium)
+            }
+        }
     }
 }
 

@@ -309,7 +309,19 @@
     "record": "Record",
     "rec": "REC",
     "saved": "Meeting saved",
-    "open": "Open"
+    "open": "Open",
+    "sendLog": "Send the log",
+    "logSubject": "Murmur for Android log",
+    "more": "More options",
+    "version": "Version {{version}}",
+    "modelsTitle": "Before you start",
+    "modelsText": "Murmur transcribes on your phone, offline. To do it, it needs its speech models, which download just once.",
+    "modelsSize": "{{size}}. Better on Wi-Fi.",
+    "modelsDownload": "Download",
+    "modelsDownloading": "Downloading… {{percent}} %",
+    "modelsStop": "Stop",
+    "modelsFailed": "They couldn't be downloaded. Check your connection and try again: it will carry on where it stopped.",
+    "modelsRetry": "Try again"
   },
   "feedback": {
     "title": "Send Feedback",

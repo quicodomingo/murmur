@@ -118,12 +118,99 @@ class Store(private val context: Context) {
     /** A meeting just saved, for the list's "Reunió desada" with "Obre" (taken when shown). */
     var savedNotice by mutableStateOf<String?>(null)
 
+    /** The speech models (183 MB), downloaded the first time: null while unknown. */
+    var models by mutableStateOf<uniffi.murmur_mobile.ModelStatus?>(null)
+        private set
+    var downloadingModels by mutableStateOf(false)
+        private set
+    var modelsFailed by mutableStateOf(false)
+        private set
+
+    /** Samples the microphone has given and the engine has gone through: the gap is how far behind it is. */
+    private val heard = java.util.concurrent.atomic.AtomicLong()
+    private val processed = java.util.concurrent.atomic.AtomicLong()
+    /** The loudest piece since the last diagnostic line (0: the microphone gave silence). */
+    @Volatile var peak = 0f
+
     init {
+        DiagLog.init(context)
+        context.registerComponentCallbacks(object : android.content.ComponentCallbacks2 {
+            override fun onTrimMemory(level: Int) = DiagLog.log("trim memory $level")
+            override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {}
+            @Deprecated("Deprecated in Java") override fun onLowMemory() = DiagLog.log("low memory")
+        })
         engineThread.execute {
-            runCatching { Murmur(modelsDir.path, dataDir.path).also { it.prepare(language) } }
-                .onSuccess { e -> engine = e; main.post { ready = true; reload() } }
-                .onFailure { e -> main.post { error = e.message } }
+            runCatching { Murmur(modelsDir.path, dataDir.path) }
+                .onSuccess { e ->
+                    engine = e
+                    val status = e.appModelsStatus()
+                    DiagLog.log("models ${if (status.installed) "installed" else "missing (${status.downloaded}/${status.bytes} bytes)"}")
+                    main.post { models = status }
+                    if (status.installed) load(e)
+                }
+                .onFailure { e -> DiagLog.log("engine failed: ${e.message}"); main.post { error = e.message } }
         }
+    }
+
+    /** On the engine's thread: the models into memory, and any recording cut off (the app was killed) made a meeting again. */
+    private fun load(e: Murmur) {
+        val t = System.currentTimeMillis()
+        runCatching { e.prepare(language) }
+            .onFailure { err -> DiagLog.log("prepare failed: ${err.message}"); main.post { error = err.message }; return }
+        DiagLog.log("engine ready in ${System.currentTimeMillis() - t} ms")
+        main.post { ready = true; reload() }
+        val unfinished = runCatching { e.unfinishedRecordings() }.getOrDefault(emptyList())
+        if (unfinished.isNotEmpty()) DiagLog.log("unfinished recordings at start: ${unfinished.size} (the app was closed while recording)")
+        for (r in unfinished) {
+            val title = context.getString(R.string.rec_defaultTitle,
+                java.time.Instant.ofEpochMilli(r.createdAt.toLong()).atZone(java.time.ZoneId.systemDefault()).toLocalTime()
+                    .format(java.time.format.DateTimeFormatter.ofLocalizedTime(java.time.format.FormatStyle.SHORT)))
+            val t2 = System.currentTimeMillis()
+            val ok = runCatching { e.recoverRecording(r.id, title, language, moreInRoom) }.getOrDefault(false)
+            DiagLog.log("recovered a cut recording: $ok in ${System.currentTimeMillis() - t2} ms")
+            main.post { reload() }
+        }
+    }
+
+    /** Downloads the speech models (resuming a partial download), following it on disk twice a second. */
+    fun downloadModels() {
+        val e = engine ?: return
+        if (downloadingModels) return
+        downloadingModels = true
+        modelsFailed = false
+        DiagLog.log("models download started")
+        val t = System.currentTimeMillis()
+        val poll = object : Runnable {
+            override fun run() {
+                if (!downloadingModels) return
+                models = e.appModelsStatus()
+                main.postDelayed(this, 500)
+            }
+        }
+        main.post(poll)
+        Thread({
+            val result = runCatching { e.downloadAppModels() }
+            val status = e.appModelsStatus()
+            DiagLog.log("models download ${if (status.installed) "done in ${(System.currentTimeMillis() - t) / 1000} s" else "failed: ${result.exceptionOrNull()?.message}"}")
+            main.post {
+                downloadingModels = false
+                models = status
+                modelsFailed = !status.installed
+            }
+            if (status.installed) engineThread.execute { load(e) }
+        }, "murmur-models").start()
+    }
+
+    fun stopModelsDownload() {
+        engine?.cancelModelDownload()
+    }
+
+    /** A line of the minute-by-minute diagnostic while recording: how far behind the engine is, and the phone. */
+    fun diagnose(context: Context) {
+        val live = live ?: return
+        val behind = (heard.get() - processed.get()) / 16_000.0
+        DiagLog.log("recording ${"%.0f".format(java.util.Locale.ROOT, seconds)} s · engine behind ${"%.1f".format(java.util.Locale.ROOT, behind)} s · lines ${live.lines.size} · peak level ${"%.3f".format(java.util.Locale.ROOT, peak)}${if (live.paused) " · paused" else ""} · ${DiagLog.phone(context)}")
+        peak = 0f
     }
 
     /** Goes up on every reload, so an open meeting reads itself again (names, speakers). */
@@ -173,6 +260,8 @@ class Store(private val context: Context) {
         val room = moreInRoom
         engineThread.execute {
             val result = runCatching { engine.start(title, language, room, every) }
+            heard.set(0); processed.set(0)
+            DiagLog.log(result.fold({ "recording started (language $language, more in room $room, partials every $every s)" }, { "recording failed to start: ${it.message}" }))
             main.post {
                 result.onSuccess { id ->
                     live = LiveMeeting(id, title) { seconds }.also { m ->
@@ -194,6 +283,8 @@ class Store(private val context: Context) {
         var sum = 0f
         for (s in samples) sum += s * s
         val rms = if (samples.isEmpty()) 0f else kotlin.math.sqrt(sum / samples.size)
+        if (rms > peak) peak = rms
+        heard.addAndGet(samples.size.toLong())
         main.post {
             if (live?.paused == false) {
                 seconds += samples.size / 16_000.0
@@ -201,7 +292,9 @@ class Store(private val context: Context) {
             }
         }
         engineThread.execute {
-            val update = runCatching { engine.push(samples.asList()) }.getOrNull() ?: return@execute
+            val update = runCatching { engine.push(samples.asList()) }.getOrNull()
+            processed.addAndGet(samples.size.toLong())
+            if (update == null) return@execute
             main.post {
                 val current = live ?: return@post
                 current.lines.addAll(update.finals)
@@ -217,6 +310,7 @@ class Store(private val context: Context) {
     fun togglePause() {
         val current = live ?: return
         current.paused = !current.paused
+        DiagLog.log(if (current.paused) "paused" else "resumed")
         if (!current.paused) runStartedAt = System.currentTimeMillis() - (seconds * 1000).toLong()
         level = 0f
         onLiveChanged?.invoke()
@@ -314,8 +408,12 @@ class Store(private val context: Context) {
         if (stopping) return done(null)
         stopping = true
         val extra = extra(current)
+        val behind = (heard.get() - processed.get()) / 16_000.0
+        DiagLog.log("stopping at ${"%.0f".format(java.util.Locale.ROOT, seconds)} s, ${current.lines.size} lines, engine ${"%.1f".format(java.util.Locale.ROOT, behind)} s behind")
+        val t = System.currentTimeMillis()
         engineThread.execute {
             val result = runCatching { engine.stop(extra) }
+            DiagLog.log(result.fold({ "saved in ${System.currentTimeMillis() - t} ms" }, { "save failed: ${it.message}" }))
             main.post {
                 stopping = false
                 justSaved = result.getOrNull()
@@ -333,6 +431,7 @@ class Store(private val context: Context) {
     fun discard() {
         val engine = engine ?: return
         if (live == null) return
+        DiagLog.log("discarded at ${"%.0f".format(java.util.Locale.ROOT, seconds)} s")
         engineThread.execute {
             runCatching { engine.discard() }
             main.post { live = null; reload(); onLiveChanged?.invoke() }

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- What the FileProvider can hand out: only the camera's folder in the cache. -->
+<!-- What the FileProvider can hand out: the camera's folder and the log to send, in the cache. -->
 <paths>
     <cache-path name="camera" path="camera/" />
+    <cache-path name="share" path="share/" />
 </paths>

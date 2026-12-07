@@ -12,7 +12,8 @@ android {
         minSdk = 28
         targetSdk = 37
         versionCode = 1
-        versionName = "1.0"
+        // Test builds sent by hand (an APK to install): "-prova N" until Google Play.
+        versionName = "1.0-prova1"
     }
 
     buildTypes {
@@ -24,6 +25,9 @@ android {
         }
         release {
             isMinifyEnabled = false
+            // The test APKs, installed by hand, are signed with the debug key; Google Play will
+            // need the upload key (kept out of the repository).
+            signingConfig = signingConfigs.getByName("debug")
             ndk { abiFilters += listOf("arm64-v8a") }
         }
     }
