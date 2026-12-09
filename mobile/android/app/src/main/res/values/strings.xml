@@ -183,6 +183,7 @@
     <string name="pair_title">Connect your computer</string>
     <string name="pair_unreachable">Can\'t find the computer. Check both are on the same Wi-Fi.</string>
     <string name="rec_back">Back to the list</string>
+    <string name="rec_backToLive">Back to Live</string>
     <string name="rec_closedText">Open the app: the meeting is recovered from the audio it had.</string>
     <string name="rec_closedTitle">Murmur closed and isn\'t recording</string>
     <string name="rec_defaultTitle">%1$s meeting</string>

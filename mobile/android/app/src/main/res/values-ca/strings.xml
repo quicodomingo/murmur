@@ -183,6 +183,7 @@
     <string name="pair_title">Connecta l\'ordinador</string>
     <string name="pair_unreachable">No trobo l\'ordinador. Comprova que tots dos són a la mateixa wifi.</string>
     <string name="rec_back">Torna a la llista</string>
+    <string name="rec_backToLive">Torna al directe</string>
     <string name="rec_closedText">Obre l\'app: la reunió es recupera amb l\'àudio que tenia.</string>
     <string name="rec_closedTitle">Murmur s\'ha tancat i ja no grava</string>
     <string name="rec_defaultTitle">Reunió de les %1$s</string>

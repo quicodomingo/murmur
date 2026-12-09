@@ -246,11 +246,12 @@ Entre reunions (bloc 5):
   - [x] Enviar la 1.1.2 a Apple (la 1.1.1 es va retirar de la revisió).
   - [x] Si iOS tanca l'app a mitja gravació, en tornar-la a obrir la reunió es refà amb el seu àudio (la mateixa transcripció del directe, les fotos hi tornen; les notes es perden), i la Live Activity que s'havia quedat penjada es tanca.
   - [ ] Provar la trucada i la recuperació a l'iPhone de debò.
+  - [x] Mentre graves, la transcripció deixa de seguir el directe si la toques o hi fas scroll, i «Torna al directe» la hi torna (iPhone; a l'ordinador, també en editar una frase o el títol).
   - [x] La 1.2 de l'iPhone: l'euskera en proves (el model es baixa en triar-lo) i la interfície en euskera, «Envia un comentari», les barres de nivell suaus i el «…» a la frase provisional.
   - [ ] Gravar en euskera mentre el model es baixa, i transcriure-ho en acabar (com l'ordinador).
   - [ ] Android amb el disseny propi (`docs/design/android/ANDROID.md`), per fases:
     - [x] 1. Llista, cerca, botó «Grava» i «Gravant», avís en desar.
-    - [ ] 2. Gravació: barra flotant, Atura armat, pestanyes i notes (i les barres suaus, el «…», les trucades i recuperar les gravacions tallades).
+    - [ ] 2. Gravació: barra flotant, Atura armat, pestanyes i notes (i les barres suaus, el «…», les trucades, recuperar les gravacions tallades, i que el text deixi de seguir el directe en tocar-lo o fer scroll, amb «Torna al directe»).
     - [ ] 3. Parlants, selecció i lliscar per eliminar (i «Murmur, sóc…»).
     - [ ] 4. Arrencada, benvinguda, permisos, notificació d'Android 16 i gest enrere.
     - [ ] 5. Tessel·la i widgets.

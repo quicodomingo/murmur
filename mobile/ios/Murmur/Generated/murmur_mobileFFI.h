@@ -258,6 +258,11 @@ void uniffi_murmur_mobile_fn_free_murmur(uint64_t handle, RustCallStatus *_Nonnu
 uint64_t uniffi_murmur_mobile_fn_constructor_murmur_new(RustBuffer models_dir, RustBuffer data_dir, RustCallStatus *_Nonnull out_status
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_MURMUR_MOBILE_FN_METHOD_MURMUR_APP_MODELS_STATUS
+#define UNIFFI_FFIDEF_UNIFFI_MURMUR_MOBILE_FN_METHOD_MURMUR_APP_MODELS_STATUS
+RustBuffer uniffi_murmur_mobile_fn_method_murmur_app_models_status(uint64_t ptr, RustCallStatus *_Nonnull out_status
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_MURMUR_MOBILE_FN_METHOD_MURMUR_CANCEL_MODEL_DOWNLOAD
 #define UNIFFI_FFIDEF_UNIFFI_MURMUR_MOBILE_FN_METHOD_MURMUR_CANCEL_MODEL_DOWNLOAD
 void uniffi_murmur_mobile_fn_method_murmur_cancel_model_download(uint64_t ptr, RustCallStatus *_Nonnull out_status
@@ -281,6 +286,11 @@ void uniffi_murmur_mobile_fn_method_murmur_delete_voice(uint64_t ptr, RustCallSt
 #ifndef UNIFFI_FFIDEF_UNIFFI_MURMUR_MOBILE_FN_METHOD_MURMUR_DISCARD
 #define UNIFFI_FFIDEF_UNIFFI_MURMUR_MOBILE_FN_METHOD_MURMUR_DISCARD
 void uniffi_murmur_mobile_fn_method_murmur_discard(uint64_t ptr, RustCallStatus *_Nonnull out_status
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_MURMUR_MOBILE_FN_METHOD_MURMUR_DOWNLOAD_APP_MODELS
+#define UNIFFI_FFIDEF_UNIFFI_MURMUR_MOBILE_FN_METHOD_MURMUR_DOWNLOAD_APP_MODELS
+void uniffi_murmur_mobile_fn_method_murmur_download_app_models(uint64_t ptr, RustCallStatus *_Nonnull out_status
 );
 #endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_MURMUR_MOBILE_FN_METHOD_MURMUR_DOWNLOAD_MODEL
@@ -701,6 +711,12 @@ uint16_t uniffi_murmur_mobile_checksum_func_read_pairing_code(void
     
 );
 #endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_MURMUR_MOBILE_CHECKSUM_METHOD_MURMUR_APP_MODELS_STATUS
+#define UNIFFI_FFIDEF_UNIFFI_MURMUR_MOBILE_CHECKSUM_METHOD_MURMUR_APP_MODELS_STATUS
+uint16_t uniffi_murmur_mobile_checksum_method_murmur_app_models_status(void
+    
+);
+#endif
 #ifndef UNIFFI_FFIDEF_UNIFFI_MURMUR_MOBILE_CHECKSUM_METHOD_MURMUR_CANCEL_MODEL_DOWNLOAD
 #define UNIFFI_FFIDEF_UNIFFI_MURMUR_MOBILE_CHECKSUM_METHOD_MURMUR_CANCEL_MODEL_DOWNLOAD
 uint16_t uniffi_murmur_mobile_checksum_method_murmur_cancel_model_download(void
@@ -728,6 +744,12 @@ uint16_t uniffi_murmur_mobile_checksum_method_murmur_delete_voice(void
 #ifndef UNIFFI_FFIDEF_UNIFFI_MURMUR_MOBILE_CHECKSUM_METHOD_MURMUR_DISCARD
 #define UNIFFI_FFIDEF_UNIFFI_MURMUR_MOBILE_CHECKSUM_METHOD_MURMUR_DISCARD
 uint16_t uniffi_murmur_mobile_checksum_method_murmur_discard(void
+    
+);
+#endif
+#ifndef UNIFFI_FFIDEF_UNIFFI_MURMUR_MOBILE_CHECKSUM_METHOD_MURMUR_DOWNLOAD_APP_MODELS
+#define UNIFFI_FFIDEF_UNIFFI_MURMUR_MOBILE_CHECKSUM_METHOD_MURMUR_DOWNLOAD_APP_MODELS
+uint16_t uniffi_murmur_mobile_checksum_method_murmur_download_app_models(void
     
 );
 #endif

@@ -49,7 +49,8 @@
     "stopConfirm": "Tap to stop",
     "saving": "Saving…",
     "closedTitle": "Murmur closed and isn't recording",
-    "closedText": "Open the app: the meeting is recovered from the audio it had."
+    "closedText": "Open the app: the meeting is recovered from the audio it had.",
+    "backToLive": "Back to Live"
   },
   "notes": {
     "placeholder": "Write a note…",

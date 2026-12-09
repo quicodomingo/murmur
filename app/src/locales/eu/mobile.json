@@ -49,7 +49,8 @@
     "stopConfirm": "Sakatu gelditzeko",
     "saving": "Gordetzen…",
     "closedTitle": "Murmur itxi egin da eta ez dago grabatzen",
-    "closedText": "Ireki aplikazioa: bilera zuen audioarekin berreskuratuko da."
+    "closedText": "Ireki aplikazioa: bilera zuen audioarekin berreskuratuko da.",
+    "backToLive": "Itzuli zuzenekora"
   },
   "notes": {
     "placeholder": "Idatzi ohar bat…",

@@ -183,6 +183,7 @@
     <string name="pair_title">Conectar el ordenador</string>
     <string name="pair_unreachable">No encuentro el ordenador. Comprueba que los dos están en la misma wifi.</string>
     <string name="rec_back">Vuelve a la lista</string>
+    <string name="rec_backToLive">Volver al directo</string>
     <string name="rec_closedText">Abre la app: la reunión se recupera con el audio que tenía.</string>
     <string name="rec_closedTitle">Murmur se ha cerrado y ya no graba</string>
     <string name="rec_defaultTitle">Reunión de las %1$s</string>

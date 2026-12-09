@@ -12,6 +12,11 @@ struct RecordingView: View {
     @Environment(\.colorScheme) private var scheme
     var done: (String?) -> Void
     @State private var tab: MeetingTab = .transcript
+    /// The transcript follows the live text until you scroll it or tap it (to fix a speaker, say):
+    /// text moving under your finger is hard to touch. "Torna al directe" brings it back.
+    @State private var following = true
+    /// The finger is on the transcript: a scroll back to the bottom by hand follows again.
+    @State private var dragging = false
     @FocusState private var editing: UUID?
     @State private var camera = false
     @State private var stopping = false
@@ -187,9 +192,43 @@ struct RecordingView: View {
                 // The column is always the full width: rows coming and going never resize it.
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, 20).padding(.top, 8)
+                .simultaneousGesture(TapGesture().onEnded { following = false })
             }
-            .onChange(of: live?.lines.count) { _, _ in withAnimation(.easeOut(duration: 0.25)) { proxy.scrollTo("end", anchor: .bottom) } }
-            .onChange(of: live?.partial) { _, _ in proxy.scrollTo("end", anchor: .bottom) }
+            .onScrollPhaseChange { _, phase in
+                dragging = phase == .interacting
+                if phase == .interacting { following = false }
+            }
+            .onScrollGeometryChange(for: Bool.self) { geo in
+                geo.contentOffset.y + geo.containerSize.height >= geo.contentSize.height - 60
+            } action: { _, atBottom in
+                if atBottom && dragging { following = true }
+            }
+            .onChange(of: live?.lines.count) { _, _ in
+                guard following else { return }
+                withAnimation(.easeOut(duration: 0.25)) { proxy.scrollTo("end", anchor: .bottom) }
+            }
+            .onChange(of: live?.partial) { _, _ in if following { proxy.scrollTo("end", anchor: .bottom) } }
+            .overlay(alignment: .bottom) {
+                if !following {
+                    Button {
+                        following = true
+                        withAnimation(.easeOut(duration: 0.3)) { proxy.scrollTo("end", anchor: .bottom) }
+                    } label: {
+                        Label(L("rec.backToLive"), systemImage: "arrow.down")
+                            .font(.system(size: 14, weight: .medium))
+                            .padding(.horizontal, 14).frame(minHeight: 36)
+                            .background(palette.recordingPill, in: Capsule())
+                            .overlay(Capsule().strokeBorder(palette.recordingPillBorder))
+                            .foregroundStyle(palette.onRecordingPill)
+                            .shadow(color: .black.opacity(0.18), radius: 4, y: 2)
+                            .contentShape(Capsule())
+                    }
+                    .buttonStyle(.plain)
+                    .padding(.bottom, 12)
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+                }
+            }
+            .animation(.easeOut(duration: 0.2), value: following)
         }
     }
 

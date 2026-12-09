@@ -183,6 +183,7 @@
     <string name="pair_title">Konektatu ordenagailua</string>
     <string name="pair_unreachable">Ez dut ordenagailua aurkitzen. Egiaztatu biak wifi berean daudela.</string>
     <string name="rec_back">Itzuli zerrendara</string>
+    <string name="rec_backToLive">Itzuli zuzenekora</string>
     <string name="rec_closedText">Ireki aplikazioa: bilera zuen audioarekin berreskuratuko da.</string>
     <string name="rec_closedTitle">Murmur itxi egin da eta ez dago grabatzen</string>
     <string name="rec_defaultTitle">%1$setako bilera</string>

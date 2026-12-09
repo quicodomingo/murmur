@@ -102,8 +102,11 @@ export function Transcript(props: Props) {
     if (row && box && r && (r.top < box.top + 40 || r.bottom > box.bottom - 40)) row.scrollIntoView({ block: "center", behavior: "smooth" });
   }, [heard, player.playing]);
   const scroller = useRef<HTMLDivElement>(null);
-  // Follow the live text until the user scrolls up; "Torna al directe" brings it back.
+  // Follow the live text until the user scrolls up or starts editing (a line, the title): the text
+  // moving under the cursor makes a word hard to fix. "Torna al directe" brings it back.
   const following = useRef(true);
+  /** A line or the title is being edited: scrolling back to the bottom doesn't resume following. */
+  const editing = useRef(false);
   const [detached, setDetached] = useState(false);
   /** A scroll we started (smooth): ignore its intermediate positions. */
   const programmatic = useRef(false);
@@ -141,6 +144,8 @@ export function Transcript(props: Props) {
     if (!el) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     programmatic.current = !reduce;
+    // Chosen over the line being edited: following again until the next scroll or edit.
+    editing.current = false;
     following.current = true;
     setDetached(false);
     el.scrollTo({ top: el.scrollHeight, behavior: reduce ? "auto" : "smooth" });
@@ -159,10 +164,21 @@ export function Transcript(props: Props) {
             if (atBottom) programmatic.current = false;
             return;
           }
-          following.current = atBottom;
-          setDetached(!atBottom);
+          following.current = atBottom && !editing.current;
+          setDetached(!following.current);
         }}
         onWheel={() => (programmatic.current = false)}
+        onFocusCapture={(e) => {
+          if (!(e.target instanceof HTMLTextAreaElement)) return;
+          editing.current = true;
+          if (recording) {
+            following.current = false;
+            setDetached(true);
+          }
+        }}
+        onBlurCapture={(e) => {
+          if (e.target instanceof HTMLTextAreaElement) editing.current = false;
+        }}
       >
         <article className={cn("mx-auto max-w-[680px]", props.compact ? "pb-16 pl-8 pr-4 pt-4" : "px-10 pb-24 pt-14")}>
           <TitleInput title={meeting.title} onChange={props.onTitle} compact={props.compact} />

@@ -4728,6 +4728,35 @@
         }
       }
     },
+    "rec.backToLive": {
+      "extractionState": "manual",
+      "localizations": {
+        "ca": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Torna al directe"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volver al directo"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back to Live"
+          }
+        },
+        "eu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Itzuli zuzenekora"
+          }
+        }
+      }
+    },
     "rec.closedText": {
       "extractionState": "manual",
       "localizations": {

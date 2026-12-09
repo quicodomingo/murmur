@@ -49,7 +49,8 @@
     "stopConfirm": "Toca para detener",
     "saving": "Guardando…",
     "closedTitle": "Murmur se ha cerrado y ya no graba",
-    "closedText": "Abre la app: la reunión se recupera con el audio que tenía."
+    "closedText": "Abre la app: la reunión se recupera con el audio que tenía.",
+    "backToLive": "Volver al directo"
   },
   "notes": {
     "placeholder": "Escribe una nota…",

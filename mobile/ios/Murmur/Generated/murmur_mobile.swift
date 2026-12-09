@@ -635,6 +635,12 @@ fileprivate struct FfiConverterData: FfiConverterRustBuffer {
 
 public protocol MurmurProtocol: AnyObject, Sendable {
     
+    /**
+     * The models every meeting needs (the Conformer, voice activity, TitaNet): in the iPhone's
+     * app already; Android downloads them the first time (`download_app_models`).
+     */
+    func appModelsStatus()  -> ModelStatus
+    
     func cancelModelDownload() 
     
     func deleteMeeting(id: String) throws 
@@ -651,6 +657,12 @@ public protocol MurmurProtocol: AnyObject, Sendable {
      * Throws the recording away: nothing is saved, and its audio and photos are deleted.
      */
     func discard() throws 
+    
+    /**
+     * Downloads them into the models folder, resuming and checking each file's SHA-256, as
+     * `download_model`. Blocks; `cancel_model_download` stops it.
+     */
+    func downloadAppModels() throws 
     
     /**
      * Downloads the model of `language` (Basque), resuming a partial one and checking each
@@ -874,6 +886,19 @@ public convenience init(modelsDir: String, dataDir: String)throws  {
     
 
     
+    /**
+     * The models every meeting needs (the Conformer, voice activity, TitaNet): in the iPhone's
+     * app already; Android downloads them the first time (`download_app_models`).
+     */
+open func appModelsStatus() -> ModelStatus  {
+    return try!  FfiConverterTypeModelStatus_lift(try! rustCall() {
+        uniffiCallStatus in
+    uniffi_murmur_mobile_fn_method_murmur_app_models_status(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+})
+}
+    
 open func cancelModelDownload()  {try! rustCall() {
         uniffiCallStatus in
     uniffi_murmur_mobile_fn_method_murmur_cancel_model_download(
@@ -918,6 +943,18 @@ open func deleteVoice()throws   {try rustCallWithError(FfiConverterTypeMurmurErr
 open func discard()throws   {try rustCallWithError(FfiConverterTypeMurmurError_lift) {
         uniffiCallStatus in
     uniffi_murmur_mobile_fn_method_murmur_discard(
+            self.uniffiCloneHandle(),uniffiCallStatus
+    )
+}
+}
+    
+    /**
+     * Downloads them into the models folder, resuming and checking each file's SHA-256, as
+     * `download_model`. Blocks; `cancel_model_download` stops it.
+     */
+open func downloadAppModels()throws   {try rustCallWithError(FfiConverterTypeMurmurError_lift) {
+        uniffiCallStatus in
+    uniffi_murmur_mobile_fn_method_murmur_download_app_models(
             self.uniffiCloneHandle(),uniffiCallStatus
     )
 }
@@ -2426,6 +2463,9 @@ private let initializationResult: InitializationResult = {
     if (uniffi_murmur_mobile_checksum_func_read_pairing_code() != 22571) {
         return InitializationResult.apiChecksumMismatch
     }
+    if (uniffi_murmur_mobile_checksum_method_murmur_app_models_status() != 43040) {
+        return InitializationResult.apiChecksumMismatch
+    }
     if (uniffi_murmur_mobile_checksum_method_murmur_cancel_model_download() != 32271) {
         return InitializationResult.apiChecksumMismatch
     }
@@ -2439,6 +2479,9 @@ private let initializationResult: InitializationResult = {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_murmur_mobile_checksum_method_murmur_discard() != 35759) {
+        return InitializationResult.apiChecksumMismatch
+    }
+    if (uniffi_murmur_mobile_checksum_method_murmur_download_app_models() != 579) {
         return InitializationResult.apiChecksumMismatch
     }
     if (uniffi_murmur_mobile_checksum_method_murmur_download_model() != 813) {
