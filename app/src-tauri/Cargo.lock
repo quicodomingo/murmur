@@ -6546,7 +6546,7 @@ dependencies = [
 
 [[package]]
 name = "transcriptor"
-version = "0.19.6"
+version = "0.19.7"
 dependencies = [
  "anyhow",
  "base64 0.22.1",
