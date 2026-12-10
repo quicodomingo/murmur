@@ -6,6 +6,42 @@
   "dontShow": "Ez erakutsi berriro",
   "ok": "Ados",
   "releases": {
+    "0.19.7": [
+      {
+        "title": "Berritasunak, beti eskura",
+        "text": "Orain bertsio guztien berritasunak berriro ikus ditzakezu «Murmur-i buruz» ataletik, bertsio-zenbakiaren ondoan, eta Ezarpenak › Orokorra ataletik.",
+        "link": "general",
+        "linkLabel": "Ezarpenak › Orokorra"
+      }
+    ],
+    "0.19.6": [
+      {
+        "title": "Murmur ez da gehiago blokeatzen mikrofonoa isiltzen denean",
+        "text": "Grabatzen ari zinela mikrofonoak segundo batzuetan soinurik ematen ez bazuen (entzungailuak deskonektatzean, bideodei batek hartzean), Murmur blokeatu eta grabatzeari utz ziezaiokeen. Orain abisatu egiten du eta grabatzen jarraitzen du."
+      }
+    ],
+    "0.19.5": [
+      {
+        "title": "Zuzendu grabatzen ari zarela, testua mugitu gabe",
+        "text": "Grabatzen ari zarela esaldi bat edo izenburua zuzentzeko klik egiten baduzu, testuak zuzenekoari jarraitzeari uzten dio eta geldi geratzen da. Amaitzean, «Itzuli zuzenekora» botoiak amaierara eramango zaitu berriro."
+      }
+    ],
+    "0.19.4": [
+      {
+        "title": "Laburpenak ez ditu gehiago 8 GB-ko ordenagailuak izozten",
+        "text": "Memoria gutxiko ordenagailu batean, laburpena idazteak denbora batez izoztuta utz zezakeen. Orain ereduak txartel grafikoa erabiltzen du kabitzen den neurrian, eta nahikoa ez badago, prozesadorearekin egiten du."
+      },
+      {
+        "title": "Helbide elektronikoa, zerbaitek huts egiten duenean",
+        "text": "Akats bati buruzko iruzkin bat bidaltzean, Murmurrek zure helbide elektronikoa eskatzen dizu, xehetasunak galdetu ahal izateko. Aukerakoa da oraindik ere."
+      }
+    ],
+    "0.19.3": [
+      {
+        "title": "Murmurrek ezagutzen zaitu beste norbaitek lehenago hitz egin arren",
+        "text": "Zure ahotsa gordeta baduzu, «Zu» zara lehen esalditik, nahiz eta bilera beste norbaitek «kaixo» labur batekin hasi."
+      }
+    ],
     "0.19.2": [
       {
         "title": "Euskara, probetan",

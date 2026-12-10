@@ -6,6 +6,42 @@
   "dontShow": "No volver a mostrar",
   "ok": "Entendido",
   "releases": {
+    "0.19.7": [
+      {
+        "title": "Las novedades, siempre a mano",
+        "text": "Ahora puedes volver a ver las novedades de todas las versiones desde «Acerca de Murmur», junto al número de versión, y desde Configuración › General.",
+        "link": "general",
+        "linkLabel": "Configuración › General"
+      }
+    ],
+    "0.19.6": [
+      {
+        "title": "Murmur ya no se cuelga si el micrófono se calla",
+        "text": "Si el micrófono dejaba de dar sonido unos segundos mientras grababas (unos auriculares que se desconectan, una videollamada que lo coge), Murmur se podía quedar colgado y dejar de grabar. Ahora lo avisa y sigue grabando."
+      }
+    ],
+    "0.19.5": [
+      {
+        "title": "Corregir mientras grabas, sin que el texto se mueva",
+        "text": "Si haces clic en una frase o en el título para corregirlos mientras grabas, el texto deja de seguir el directo y se queda quieto. Cuando acabes, «Volver al directo» lo vuelve a llevar al final."
+      }
+    ],
+    "0.19.4": [
+      {
+        "title": "El resumen ya no congela los ordenadores de 8 GB",
+        "text": "En un ordenador con poca memoria, escribir el resumen podía dejarlo congelado un rato. Ahora el modelo solo usa la gráfica hasta donde cabe, y si no hay suficiente, lo hace con el procesador."
+      },
+      {
+        "title": "El correo, cuando algo no va",
+        "text": "Al enviar un comentario sobre un error, Murmur te pide el correo para que podamos preguntarte los detalles. Sigue siendo opcional."
+      }
+    ],
+    "0.19.3": [
+      {
+        "title": "Murmur te reconoce aunque hable primero otra persona",
+        "text": "Con tu voz guardada, eres «Tú» desde la primera frase, aunque la reunión la empiece otra persona con un «hola» corto."
+      }
+    ],
     "0.19.2": [
       {
         "title": "El euskera, en pruebas",

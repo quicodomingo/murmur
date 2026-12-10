@@ -4,9 +4,14 @@ import i18n, { t } from "./i18n";
 /**
  * "Novetats de Murmur": what each version brings, shown once after updating. The dates live
  * here; the text, in every language, in `locales/<language>/whatsnew.json` (`releases.<version>`).
- * A version with no notes shows nothing.
+ * Every version brings at least one, also the ones that only fix something.
  */
 export const RELEASES: { version: string; date: string }[] = [
+  { version: "0.19.7", date: "2026-12-10" },
+  { version: "0.19.6", date: "2026-12-10" },
+  { version: "0.19.5", date: "2026-12-09" },
+  { version: "0.19.4", date: "2026-12-05" },
+  { version: "0.19.3", date: "2026-12-01" },
   { version: "0.19.2", date: "2026-12-01" },
   { version: "0.19.1", date: "2026-11-25" },
   { version: "0.18.0", date: "2026-11-23" },

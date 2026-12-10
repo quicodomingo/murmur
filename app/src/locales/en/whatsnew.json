@@ -6,6 +6,42 @@
   "dontShow": "Don't show this again",
   "ok": "Got It",
   "releases": {
+    "0.19.7": [
+      {
+        "title": "What's new, always at hand",
+        "text": "You can now see every version's notes again from «About Murmur», next to the version number, and from Settings › General.",
+        "link": "general",
+        "linkLabel": "Settings › General"
+      }
+    ],
+    "0.19.6": [
+      {
+        "title": "Murmur no longer hangs when the microphone goes quiet",
+        "text": "If the microphone stopped sending sound for a few seconds while you recorded (headphones disconnecting, a video call taking it), Murmur could hang and stop recording. Now it tells you and keeps recording."
+      }
+    ],
+    "0.19.5": [
+      {
+        "title": "Fix things while recording, without the text moving",
+        "text": "If you click a sentence or the title to fix it while recording, the text stops following the live transcript and stays still. When you're done, «Back to Live» takes you to the end again."
+      }
+    ],
+    "0.19.4": [
+      {
+        "title": "The summary no longer freezes 8 GB computers",
+        "text": "On a computer with little memory, writing the summary could freeze it for a while. Now the model only uses the graphics chip as far as it fits, and falls back to the processor if there isn't enough."
+      },
+      {
+        "title": "Your email, when something's wrong",
+        "text": "When you send feedback about a problem, Murmur asks for your email so we can ask you for details. It's still optional."
+      }
+    ],
+    "0.19.3": [
+      {
+        "title": "Murmur knows you even if someone else speaks first",
+        "text": "With your voice saved, you're «You» from the first sentence, even when someone else opens the meeting with a short «hello»."
+      }
+    ],
     "0.19.2": [
       {
         "title": "Basque, in beta",

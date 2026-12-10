@@ -6,6 +6,42 @@
   "dontShow": "No ho tornis a mostrar",
   "ok": "Entesos",
   "releases": {
+    "0.19.7": [
+      {
+        "title": "Les novetats, sempre a mà",
+        "text": "Ara pots tornar a veure les novetats de totes les versions des de «Quant a Murmur», al costat del número de versió, i des de Configuració › General.",
+        "link": "general",
+        "linkLabel": "Configuració › General"
+      }
+    ],
+    "0.19.6": [
+      {
+        "title": "Murmur ja no es penja si el micròfon calla",
+        "text": "Si el micròfon deixava de donar so uns segons mentre gravaves (uns auriculars que es desconnecten, una videotrucada que el pren), Murmur es podia quedar penjat i deixar de gravar. Ara l'avisa i continua gravant."
+      }
+    ],
+    "0.19.5": [
+      {
+        "title": "Corregir mentre graves, sense que el text es mogui",
+        "text": "Si fas clic en una frase o en el títol per corregir-los mentre graves, el text deixa de seguir el directe i es queda quiet. Quan acabis, «Torna al directe» el torna a portar al final."
+      }
+    ],
+    "0.19.4": [
+      {
+        "title": "El resum ja no congela els ordinadors de 8 GB",
+        "text": "En un ordinador amb poca memòria, escriure el resum podia deixar-lo glaçat una estona. Ara el model només fa servir la gràfica fins on hi cap, i si no n'hi ha prou, ho fa amb el processador."
+      },
+      {
+        "title": "El correu, quan alguna cosa no va",
+        "text": "En enviar un comentari sobre un error, Murmur et demana el correu perquè et puguem preguntar els detalls. Continua sent opcional."
+      }
+    ],
+    "0.19.3": [
+      {
+        "title": "Murmur et reconeix encara que parli primer una altra persona",
+        "text": "Amb la teva veu desada, ets «Tu» des de la primera frase, encara que la reunió la comenci una altra persona amb un «hola» curt."
+      }
+    ],
     "0.19.2": [
       {
         "title": "L'euskera, en proves",

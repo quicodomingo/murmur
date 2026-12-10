@@ -165,6 +165,17 @@ export default function App() {
   const [showShare, setShowShare] = useState(false);
   const [settingsTab, setSettingsTab] = useState<SettingsTab | undefined>();
   const [whatsNew, setWhatsNew] = useState<{ releases: WhatsNewRelease[]; manual: boolean; version: string } | null>(null);
+  /** Every version's notes, asked for (Configuració › General › "Mostra-les", or "Quant a Murmur"); `close` closes where it was asked from. */
+  const showAllWhatsNew = (close: () => void) => {
+    getVersion()
+      .then((version) => {
+        const releases = releasesBetween(null, version);
+        if (!releases.length) return;
+        close();
+        setWhatsNew({ releases, manual: true, version });
+      })
+      .catch(() => {});
+  };
   const [showAbout, setShowAbout] = useState(false);
   /** "Envia un comentari", and the error it came from. */
   const [feedback, setFeedback] = useState<{ open: boolean; context?: string }>({ open: false });
@@ -1914,16 +1925,7 @@ export default function App() {
           setShowSettings(false);
           setUpdates((u) => ({ run: u.run + 1, manual: true }));
         }}
-        onShowWhatsNew={() => {
-          getVersion()
-            .then((version) => {
-              const releases = releasesBetween(null, version);
-              if (!releases.length) return;
-              setShowSettings(false);
-              setWhatsNew({ releases, manual: true, version });
-            })
-            .catch(() => {});
-        }}
+        onShowWhatsNew={() => showAllWhatsNew(() => setShowSettings(false))}
         initialTab={settingsTab}
         meeting={meeting && meeting.status === "done" && meeting.utterances.length ? meeting : null}
       />
@@ -1942,7 +1944,7 @@ export default function App() {
           }}
         />
       )}
-      <AboutDialog open={showAbout} onOpenChange={setShowAbout} />
+      <AboutDialog open={showAbout} onOpenChange={setShowAbout} onShowWhatsNew={() => showAllWhatsNew(() => setShowAbout(false))} />
       <MissingLanguageDialog
         language={missing?.language ?? null}
         fallback={missing?.fallback ?? "ca-es"}

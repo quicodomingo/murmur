@@ -113,7 +113,16 @@ function ExternalLink({ url, children, className }: { url: string; children: Rea
   );
 }
 
-export function AboutDialog({ open: visible, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
+export function AboutDialog({
+  open: visible,
+  onOpenChange,
+  onShowWhatsNew,
+}: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  /** "Novetats": every version's notes (WhatsNewDialog), as Configuració › General's "Mostra-les". */
+  onShowWhatsNew: () => void;
+}) {
   const { t } = useTranslation("about");
   const [version, setVersion] = useState<string | null>(null);
   const [allLicenses, setAllLicenses] = useState(false);
@@ -133,7 +142,17 @@ export function AboutDialog({ open: visible, onOpenChange }: { open: boolean; on
           <LogoIcon size={104} shadow />
           <DialogTitle className="sr-only">{t("title")}</DialogTitle>
           <Wordmark className="mt-[18px]" />
-          <div className="mt-2 text-[13px] text-muted-foreground">{version ? t("version", { version }) : "\u00a0"}</div>
+          <div className="mt-2 flex items-center gap-1.5 text-[13px] text-muted-foreground">
+            <span>{version ? t("version", { version }) : "\u00a0"}</span>
+            {version && (
+              <>
+                <span aria-hidden>·</span>
+                <button type="button" onClick={onShowWhatsNew} className="cursor-pointer text-mm-link hover:underline focus-visible:outline-2 focus-visible:outline-ring">
+                  {t("whatsNew")}
+                </button>
+              </>
+            )}
+          </div>
           <DialogDescription className="mt-3.5 max-w-[460px] text-[15px] leading-normal text-foreground">
             {t("description")}
           </DialogDescription>

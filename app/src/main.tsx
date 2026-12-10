@@ -51,7 +51,7 @@ ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
     {devLabel === "whatsnew" ? (
       <WhatsNewDialog releases={releasesBetween(null, "999.0.0")} manual={false} onLink={() => {}} onClose={() => {}} />
     ) : devLabel === "about" ? (
-      <AboutDialog open onOpenChange={() => {}} />
+      <AboutDialog open onOpenChange={() => {}} onShowWhatsNew={() => {}} />
     ) : devLabel === "after" ? (
       <AfterPreview />
     ) : devLabel === "onboarding" ? (

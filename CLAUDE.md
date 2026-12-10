@@ -82,11 +82,10 @@ Tot el procés és a `docs/PUBLICAR.md`. Els passos que és fàcil d'oblidar:
   - Si la resposta és sí i la variable no és `true`, posa-la amb `gh variable set PC_RELEASE --body true --repo quicodomingo/murmur` abans de `publish.sh`. Després, recorda a l'usuari que ha d'aprovar dues vegades a Actions › Publica (abans de compilar i abans de publicar).
   - Si és no i la variable és `true`, treu-la amb `gh variable delete PC_RELEASE --repo quicodomingo/murmur`. Només es publica el Mac.
 
-- **Si la versió porta canvis visibles, s'escriuen les novetats** que l'app mostra després d'actualitzar:
+- **Cada versió porta les seves novetats**, també les que només corregeixen alguna cosa: l'app les mostra després d'actualitzar, i es poden tornar a veure a Configuració › General › «Mostra-les» i a «Quant a Murmur»:
   - La versió i la data van a `RELEASES` (`app/src/lib/whatsnew.ts`).
-  - De 2 a 5 novetats van a `app/src/locales/{ca,es,en}/whatsnew.json` › `releases` › `"<versió>"`. Cadascuna té `title`, un `text` d'una o dues frases i, si cal, un `link` a una pestanya de la configuració amb el seu `linkLabel`. Sense icones. Només una novetat molt important pot portar una imatge (`image` i, si cal, `imageDark`: un fitxer de `app/public/whatsnew/` d'uns 880×400 px).
+  - D'1 a 5 novetats van a `app/src/locales/{ca,es,en,eu}/whatsnew.json` › `releases` › `"<versió>"`. Cadascuna té `title`, un `text` d'una o dues frases i, si cal, un `link` a una pestanya de la configuració amb el seu `linkLabel`. Sense icones. Només una novetat molt important pot portar una imatge (`image` i, si cal, `imageDark`: un fitxer de `app/public/whatsnew/` d'uns 880×400 px).
   - Les `RELEASE_NOTES` de `publish.sh` són una frase de resum d'aquestes novetats.
-  - Una correcció petita pot anar sense novetats, i llavors no surt res.
 
 ## Preferències personals
 
