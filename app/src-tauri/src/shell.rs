@@ -99,7 +99,12 @@ fn shell(app: &AppHandle) -> tauri::State<'_, Shell> {
 
 fn set_tray(app: &AppHandle, state: TrayState) {
     let shell = shell(app);
-    if let Some(tray) = shell.tray.lock().unwrap().as_ref() {
+    // Copies out of the locks: changing the tray or a menu waits for the main thread, and a lock
+    // held meanwhile froze Murmur when the main thread wanted it too (a recording thread losing
+    // the microphone while the alert closed).
+    let tray = shell.tray.lock().unwrap().clone();
+    let start_item = shell.start_item.lock().unwrap().clone();
+    if let Some(tray) = tray.as_ref() {
         let (bytes, template) = match state {
             TrayState::Idle => (TRAY_IDLE, true),
             TrayState::Alert => (TRAY_ALERT, true),
@@ -115,7 +120,7 @@ fn set_tray(app: &AppHandle, state: TrayState) {
             _ => "Murmur",
         }));
     }
-    if let Some(item) = shell.start_item.lock().unwrap().as_ref() {
+    if let Some(item) = start_item.as_ref() {
         let _ = item.set_text(if matches!(state, TrayState::Recording) { tr!("tray_stop") } else { tr!("tray_start") });
     }
 }
@@ -127,7 +132,8 @@ pub fn keep_label(app: &AppHandle, item: &MenuItem<tauri::Wry>, key: &'static st
 
 /// After a change of interface language: the menus and the tray in the new one.
 pub fn retranslate(app: &AppHandle) {
-    for (item, key) in shell(app).labels.lock().unwrap().iter() {
+    let labels = shell(app).labels.lock().unwrap().clone();
+    for (item, key) in labels.iter() {
         let _ = item.set_text(crate::i18n::t(key));
     }
     refresh_tray(app);
@@ -158,11 +164,24 @@ pub fn show_main(app: &AppHandle) {
 pub fn set_recording(app: &AppHandle, recording: bool) {
     shell(app).recording.store(recording, Ordering::Relaxed);
     crate::gate::set_recording(recording);
-    if recording {
-        hide_toast(app);
+    on_main(app, move |app| {
+        if recording {
+            hide_toast(app);
+        }
+        show_indicator(app, recording && shell(app).indicator.load(Ordering::Relaxed));
+        refresh_tray(app);
+    });
+}
+
+/// Windows, the tray and menus change on the main thread, and from any other thread Tauri waits
+/// for it. A thread that can't wait (the recording's, the meeting and calendar watchers) hands
+/// the change over instead and carries on; on the main thread it runs now. A recording thread
+/// that waited for the main thread froze Murmur and stopped the recording (2026-12-10).
+fn on_main(app: &AppHandle, f: impl FnOnce(&AppHandle) + Send + 'static) {
+    let handle = app.clone();
+    if let Err(e) = app.run_on_main_thread(move || f(&handle)) {
+        log::warn!("main thread: {e}");
     }
-    show_indicator(app, recording && shell(app).indicator.load(Ordering::Relaxed));
-    refresh_tray(app);
 }
 
 /// The pill on the right edge of the screen while recording: open Murmur, take a screenshot or stop.
@@ -284,6 +303,10 @@ pub fn toast_continue(app: AppHandle) {
 /// The microphone went quiet while recording (lib.rs), or came back. With Murmur not in front,
 /// the alert says so, since the meeting is being lost; it goes away by itself once it's back.
 pub fn mic_lost(app: &AppHandle, lost: bool) {
+    on_main(app, move |app| mic_lost_now(app, lost));
+}
+
+fn mic_lost_now(app: &AppHandle, lost: bool) {
     if lost {
         let focused = app.get_webview_window("main").is_some_and(|w| w.is_focused().unwrap_or(false) && w.is_visible().unwrap_or(false));
         if !focused {
@@ -485,13 +508,14 @@ pub fn setup(app: &tauri::App) -> tauri::Result<()> {
             let calendar_shown = shell.toast.lock().unwrap().as_ref().is_some_and(|t| t.kind == "calendar");
             if let Some(subtitle) = &shown {
                 if !active || !users.iter().any(|u| subtitle.starts_with(u.as_str())) {
-                    hide_toast(&app);
+                    on_main(&app, hide_toast);
                 }
             }
             if active && !calendar_shown {
                 let dismissed = shell.dismissed.lock().unwrap().clone();
                 if let Some(name) = users.difference(&previous).find(|n| !dismissed.iter().any(|d| d.starts_with(n.as_str()))) {
-                    show_toast(&app, "detected", tr!("toast_detected").into(), tr!("toast_mic_user", name = name), None, TOAST_SECONDS, None);
+                    let subtitle = tr!("toast_mic_user", name = name);
+                    on_main(&app, move |app| show_toast(app, "detected", tr!("toast_detected").into(), subtitle, None, TOAST_SECONDS, None));
                 }
             }
             previous = users;
@@ -510,7 +534,7 @@ pub fn setup(app: &tauri::App) -> tauri::Result<()> {
         let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0.0, |d| d.as_secs_f64() * 1000.0);
         // Until a minute after it starts, at least half a minute.
         let seconds = (((event.start - now) / 1000.0 + CALENDAR_LATE_S).max(30.0)) as u32;
-        show_toast(&app, "calendar", event.title, event.platform.unwrap_or_default(), Some(event.start), seconds, None);
+        on_main(&app, move |app| show_toast(app, "calendar", event.title, event.platform.unwrap_or_default(), Some(event.start), seconds, None));
     });
     Ok(())
 }
